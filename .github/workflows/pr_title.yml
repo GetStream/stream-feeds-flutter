@@ -58,6 +58,6 @@ jobs:
   # checks that the entries went under `## Upcoming` rather than into a section
   # for a version that is already published.
   changelog_placement:
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     steps:
       - uses: GetStream/verify-semantic-changelog-update/placement@566b49e5ce5f180280336053428f7e2338a4d496 # v1.1.0
