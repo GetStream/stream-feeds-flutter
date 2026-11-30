@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: 📝 Check Changelog Update
-        uses: GetStream/verify-semantic-changelog-update@7d3372949806499bfe1354e61b52e6690912a699 # main
+        uses: GetStream/verify-semantic-changelog-update@566b49e5ce5f180280336053428f7e2338a4d496 # v1.1.0
         with:
           scopes: |
             {
