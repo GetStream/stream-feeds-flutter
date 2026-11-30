@@ -104,39 +104,30 @@ class Activity with Disposable {
     super.dispose();
   }
 
-  /// Fetches the activity data from the server.
+  /// Fetches this activity from the server.
   ///
-  /// By default this also loads the first page of the activity's comments into
-  /// [ActivityState.comments], at the same time as the activity itself. Pass
-  /// `withComments: false` to fetch only the activity; the comments can still
-  /// be loaded later with [queryComments].
+  /// When [includeComments] is true, also loads the first page of comments into
+  /// [ActivityState.comments]; otherwise load them later with [queryComments].
   ///
-  /// Returns a [Result] containing [ActivityData] or an error. It is the result
-  /// of the activity request only: failing to load the comments does not fail
-  /// it.
+  /// Returns a [Result] containing [ActivityData] or an error. Failing to load
+  /// the comments does not fail the result.
   Future<Result<ActivityData>> get({
-    bool withComments = true,
+    bool includeComments = true,
   }) async {
-    // The activity is applied as soon as it arrives, without waiting for the
-    // comments.
     final activityRequest = activitiesRepository
         .getActivity(activityId)
         .then((result) => result.onSuccess(_onActivityFetched));
-    // Runs at the same time as the activity request; the comment list puts the
-    // comments into the state itself.
-    final commentsRequest = withComments ? queryComments() : null;
+    final commentsRequest = includeComments ? queryComments() : null;
 
-    // Wait for both together, so an error in either one reaches the caller
-    // instead of being reported as uncaught while the other is still running.
+    // Awaiting both together keeps a failure in one from going uncaught.
     await Future.wait([activityRequest, ?commentsRequest]);
 
     return activityRequest;
   }
 
   void _onActivityFetched(ActivityData activity) {
-    // Update this activity's state right away (events are delivered
-    // asynchronously), and let other states that hold it know as well.
-    _stateNotifier.onActivityUpdated(activity);
+    // The activity may be disposed while the request is in flight.
+    if (_stateNotifier.mounted) _stateNotifier.onActivityUpdated(activity);
     _eventsEmitter.tryEmit(
       ActivityUpdated(scope: FidScope.unknown, activity: activity),
     );

@@ -96,10 +96,10 @@ void main() {
     );
 
     activityTest(
-      'get(withComments: false) fetches only the activity',
+      'get(includeComments: false) fetches only the activity',
       build: (client) => client.activity(activityId: activityId, fid: fid),
       body: (tester) async {
-        final result = await tester.get(withComments: false);
+        final result = await tester.get(includeComments: false);
 
         expect(result.getOrNull()?.id, activityId);
         expect(tester.activityState.activity?.id, activityId);

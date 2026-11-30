@@ -138,12 +138,11 @@ final class ActivityTester extends BaseTester<Activity> {
   /// Call this in event tests to set up initial state before emitting events.
   /// Skip this in API tests that only verify method calls.
   ///
-  /// Parameters:
-  /// - [withComments]: Passed on to [Activity.get]
-  /// - [modifyResponse]: Optional function to customize the activity response
-  /// - [modifyCommentsResponse]: Optional function to customize the comments response
+  /// The activity and comments responses can be customized with
+  /// [modifyResponse] and [modifyCommentsResponse]. [includeComments] is passed
+  /// on to [Activity.get].
   Future<Result<ActivityData>> get({
-    bool withComments = true,
+    bool includeComments = true,
     ActivityResponse Function(ActivityResponse)? modifyResponse,
     GetCommentsResponse Function(GetCommentsResponse)? modifyCommentsResponse,
   }) {
@@ -180,7 +179,7 @@ final class ActivityTester extends BaseTester<Activity> {
       },
     );
 
-    return activity.get(withComments: withComments);
+    return activity.get(includeComments: includeComments);
   }
 }
 
