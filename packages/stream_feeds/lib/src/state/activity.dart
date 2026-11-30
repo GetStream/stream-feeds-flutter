@@ -109,29 +109,29 @@ class Activity with Disposable {
   /// When [includeComments] is true, also loads the first page of comments;
   /// otherwise load them later with [queryComments].
   ///
-  /// Returns a [Result] containing [ActivityData] or an error.
+  /// Returns a [Result] containing [ActivityData] or an error. A failure to
+  /// load the comments does not fail the returned result.
   Future<Result<ActivityData>> get({
     bool includeComments = true,
   }) async {
-    final activityRequest = activitiesRepository
-        .getActivity(activityId)
-        .then((result) => result.onSuccess(_onActivityFetched));
+    // Query the comments in parallel (state will be updated automatically)
     final commentsRequest = includeComments ? queryComments() : null;
 
-    // Awaiting both together keeps a failure in one from going uncaught.
-    await Future.wait([activityRequest, ?commentsRequest]);
+    final result = await activitiesRepository.getActivity(activityId);
 
-    return activityRequest;
-  }
+    result.onSuccess((activity) {
+      _eventsEmitter.tryEmit(
+        ActivityUpdated(scope: FidScope.unknown, activity: activity),
+      );
 
-  void _onActivityFetched(ActivityData activity) {
-    _eventsEmitter.tryEmit(
-      ActivityUpdated(scope: FidScope.unknown, activity: activity),
-    );
+      if (activity.currentFeed case final feed?) {
+        capabilitiesRepository.cacheCapabilitiesForFeeds([feed]);
+      }
+    });
 
-    if (activity.currentFeed case final feed?) {
-      capabilitiesRepository.cacheCapabilitiesForFeeds([feed]);
-    }
+    await commentsRequest;
+
+    return result;
   }
 
   /// Submits feedback for this activity.
