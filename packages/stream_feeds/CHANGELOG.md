@@ -1,3 +1,9 @@
+## Upcoming
+
+### ✨ Features
+
+- `Activity.get()` takes `includeComments`; pass `false` to fetch the activity without its comments
+
 ## 0.6.2
 
 ### 🐛 Bug Fixes
