@@ -104,13 +104,12 @@ class Activity with Disposable {
     super.dispose();
   }
 
-  /// Fetches this activity from the server.
+  /// Fetches the activity data from the server.
   ///
-  /// When [includeComments] is true, also loads the first page of comments into
-  /// [ActivityState.comments]; otherwise load them later with [queryComments].
+  /// When [includeComments] is true, also loads the first page of comments;
+  /// otherwise load them later with [queryComments].
   ///
-  /// Returns a [Result] containing [ActivityData] or an error. Failing to load
-  /// the comments does not fail the result.
+  /// Returns a [Result] containing [ActivityData] or an error.
   Future<Result<ActivityData>> get({
     bool includeComments = true,
   }) async {
@@ -126,8 +125,6 @@ class Activity with Disposable {
   }
 
   void _onActivityFetched(ActivityData activity) {
-    // The activity may be disposed while the request is in flight.
-    if (_stateNotifier.mounted) _stateNotifier.onActivityUpdated(activity);
     _eventsEmitter.tryEmit(
       ActivityUpdated(scope: FidScope.unknown, activity: activity),
     );

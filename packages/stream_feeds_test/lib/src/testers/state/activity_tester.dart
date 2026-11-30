@@ -138,9 +138,10 @@ final class ActivityTester extends BaseTester<Activity> {
   /// Call this in event tests to set up initial state before emitting events.
   /// Skip this in API tests that only verify method calls.
   ///
-  /// The activity and comments responses can be customized with
-  /// [modifyResponse] and [modifyCommentsResponse]. [includeComments] is passed
-  /// on to [Activity.get].
+  /// Parameters:
+  /// - [includeComments]: Passed on to [Activity.get]
+  /// - [modifyResponse]: Optional function to customize the activity response
+  /// - [modifyCommentsResponse]: Optional function to customize the comments response
   Future<Result<ActivityData>> get({
     bool includeComments = true,
     ActivityResponse Function(ActivityResponse)? modifyResponse,
