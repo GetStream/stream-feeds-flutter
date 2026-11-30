@@ -11,10 +11,14 @@ on:
     paths:
       - .github/workflows/copilot-setup-steps.yml
 
+permissions:
+  contents: read
+
 jobs:
   # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
   copilot-setup-steps:
     runs-on: { group: github-public-amd64 }
+    timeout-minutes: 20
 
     # Set the permissions to the lowest permissions possible needed for the steps.
     # Copilot will be given its own token for its operations.
@@ -23,19 +27,15 @@ jobs:
       contents: read
 
     steps:
-      # Checkout the repository code.
       # Note: fetch-depth is overridden by Copilot to allow rollback commits.
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: 📚 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Install Flutter SDK (stable channel) which includes Dart SDK.
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
 
-      # Install Melos for monorepo management.
-      - name: Install Melos
+      - name: 📦 Install Tools
         run: flutter pub global activate melos
 
-      # Bootstrap all packages and sync dependencies from melos.yaml.
-      - name: Bootstrap Workspace
+      - name: 🧩 Bootstrap Workspace
         run: melos bootstrap --verbose

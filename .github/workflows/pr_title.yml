@@ -7,7 +7,7 @@ on:
       - synchronize
     branches:
       - main
-        
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -17,11 +17,15 @@ permissions:
   pull-requests: read
 
 jobs:
+  # No `name:` on the jobs here: the ruleset requires them by job ID.
   conventional_pr_title:
-    runs-on: { group: github-public-amd64 }
+    runs-on:
+      group: github-public-amd64
+    timeout-minutes: 5
     steps:
-      - uses: amannn/action-semantic-pull-request@v5.5.3
-        with: 
+      - name: 🏷️ Check PR Title
+        uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
+        with:
           scopes: |
             llc
             repo
@@ -32,9 +36,12 @@ jobs:
 
   semantic_changelog_update:
     needs: conventional_pr_title # Trigger after the [conventional_pr_title] completes
-    runs-on: { group: github-public-amd64 }
+    runs-on:
+      group: github-public-amd64
+    timeout-minutes: 5
     steps:
-      - uses: GetStream/verify-semantic-changelog-update@main
+      - name: 📝 Check Changelog Update
+        uses: GetStream/verify-semantic-changelog-update@7d3372949806499bfe1354e61b52e6690912a699 # main
         with:
           scopes: |
             {

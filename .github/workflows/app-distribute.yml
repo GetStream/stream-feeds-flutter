@@ -29,34 +29,39 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build_and_deploy_web:
     name: Build and Deploy Dogfooding Web
-    runs-on: { group: github-public-amd64 }
+    # Static IPs: flutter-gh-pages pushes the build to gh-pages with git.
+    runs-on:
+      group: github-public-amd64
     timeout-minutes: 10
     if: ${{ github.event_name == 'push' || github.event_name == 'release'  || inputs.build_web == true }}
+    permissions:
+      contents: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - name: 📚 Checkout
+        # Keeps its credentials: flutter-gh-pages pushes with them.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           cache: true
           channel: ${{ env.FLUTTER_CHANNEL }}
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache-key: flutter-:os:-:channel:-:version:-:arch:-:hash:-${{ hashFiles('**/pubspec.lock') }}
 
-      - name: Install Tools
+      - name: 📦 Install Tools
         run: flutter pub global activate melos
 
-      - name: Bootstrap Workspace
+      - name: 🧩 Bootstrap Workspace
         run: melos bootstrap
 
-      - name: Build and Deploy
-        uses: bluefireteam/flutter-gh-pages@v9
+      - name: 🚀 Deploy
+        uses: bluefireteam/flutter-gh-pages@cf4a9312849577dbfd9df8f3d63d12ef6b09898e # v9
         with:
           baseHref: /stream-feeds-flutter/
           workingDir: sample_app
