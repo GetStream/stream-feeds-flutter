@@ -106,8 +106,17 @@ class Activity with Disposable {
 
   /// Fetches the activity data from the server.
   ///
-  /// Returns a [Result] containing [ActivityData] or an error.
-  Future<Result<ActivityData>> get() async {
+  /// When [includeComments] is true, also loads the first page of comments;
+  /// otherwise load them later with [queryComments].
+  ///
+  /// Returns a [Result] containing [ActivityData] or an error. A failure to
+  /// load the comments does not fail the returned result.
+  Future<Result<ActivityData>> get({
+    bool includeComments = true,
+  }) async {
+    // Query the comments in parallel (state will be updated automatically)
+    final commentsRequest = includeComments ? queryComments() : null;
+
     final result = await activitiesRepository.getActivity(activityId);
 
     result.onSuccess((activity) {
@@ -120,8 +129,7 @@ class Activity with Disposable {
       }
     });
 
-    // Query the comments as well (state will be updated automatically)
-    await queryComments();
+    await commentsRequest;
 
     return result;
   }
