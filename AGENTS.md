@@ -513,3 +513,12 @@ melos run clean:flutter
 9. **Sync dependencies** via `melos bootstrap` after changes
 10. **Check `.cursorrules`** for detailed implementation patterns
 
+## CI Runners
+
+The `GetStream` organization's IP allow list refuses every GitHub API call made with a token from GitHub's standard
+runners, reads included, and pushes with git. Checking out and OIDC (Codecov, pub.dev, the web deploys) work there. So
+jobs that only check out, build and test run on `ubuntu-latest`; jobs that call the API or push run on the static-IP
+group (`github-public-amd64`), billed per minute, and stay small — do the heavy work in a free job and hand the result
+over. Path gates use stream-core-flutter's reusable `detect_changes.yml`; a gate's dependent job still runs when the
+gate fails, since a skipped required check passes. Every action is pinned to a commit SHA with its version in a
+comment, which Dependabot keeps current.
