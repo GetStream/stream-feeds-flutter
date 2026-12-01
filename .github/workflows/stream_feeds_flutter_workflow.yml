@@ -2,7 +2,6 @@ name: stream_feed_flutter_workflow
 
 env:
   FLUTTER_CHANNEL: stable
-  ENV_PROPERTIES: ${{ secrets.ENV_PROPERTIES }}
 
 on:
   pull_request:
@@ -21,77 +20,85 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
+  # No `name:` on the jobs here: the ruleset requires them by job ID.
   analyze:
     timeout-minutes: 15
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: read
       # Codecov authenticates the coverage upload with a GitHub OIDC token.
       id-token: write
     steps:
-      - name: Git Checkout
-        uses: actions/checkout@v3
+      - name: 📚 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           cache: true
           cache-key: flutter-:os:-:channel:-:version:-:arch:-:hash:-${{ hashFiles('**/pubspec.lock') }}
           channel: ${{ env.FLUTTER_CHANNEL }}
 
-      - name: Install Tools
+      - name: 📦 Install Tools
         run: |
           flutter pub global activate melos
-          flutter pub global activate remove_from_coverage
+          flutter pub global activate remove_from_coverage 2.0.0
 
-      - name: Bootstrap Workspace
+      - name: 🧩 Bootstrap Workspace
         run: melos bootstrap --verbose
 
-      - name: Dart Analyze
+      - name: 🔍 Dart Analyze
         run: melos run analyze
 
-      - name: Check formatting
+      - name: 🎨 Check Formatting
         run: melos run format:verify
 
-      ## Test and coverage reporting
-      - name: "Flutter Test"
+      - name: 🧪 Flutter Test
         run: melos run test:all
-      - name: "Collect Coverage"
+
+      - name: 📊 Collect Coverage
         run: melos run coverage:ignore-file --no-select
-      - name: "Upload Coverage"
-        uses: codecov/codecov-action@v5
+
+      - name: 📤 Upload Coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
           files: packages/*/coverage/lcov.info
+          disable_search: true
 
   build:
     timeout-minutes: 30
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-latest
     steps:
-      - name: Git Checkout
-        uses: actions/checkout@v3
+      - name: 📚 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      # Android lint in the sample app's AGP fails on Java 17.
+      - name: ☕ Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           cache: true
           cache-key: flutter-:os:-:channel:-:version:-:arch:-:hash:-${{ hashFiles('**/pubspec.lock') }}
           channel: ${{ env.FLUTTER_CHANNEL }}
 
-      - name: Install Tools
+      - name: 📦 Install Tools
         run: flutter pub global activate melos
 
-      - name: Bootstrap Workspace
+      - name: 🧩 Bootstrap Workspace
         run: melos bootstrap --verbose
 
-      - name: Build APK
+      - name: 🏗️ Build
         working-directory: sample_app
         run: flutter build apk --release --verbose
