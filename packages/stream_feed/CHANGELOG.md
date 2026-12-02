@@ -1,3 +1,7 @@
+## 0.7.0+1
+
+- Discontinued: this package is no longer maintained. Use [stream_feeds](https://pub.dev/packages/stream_feeds) instead.
+
 ## 0.7.0
 - [Breaking] Rewrote the SDK for feeds V3.
 
