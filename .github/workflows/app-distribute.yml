@@ -34,7 +34,7 @@ permissions:
 jobs:
   build_web:
     name: Build Dogfooding Web
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     if: ${{ github.event_name == 'push' || github.event_name == 'release'  || inputs.build_web == true }}
     steps:
