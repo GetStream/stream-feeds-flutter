@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:stream_feeds/src/client/feeds_client_impl.dart';
 import 'package:stream_feeds/stream_feeds.dart';
 import 'package:stream_feeds_test/stream_feeds_test.dart';
 
@@ -22,6 +23,27 @@ StreamFeedsClient _client({StreamLogConfig? logConfig}) {
     tokenProvider: TokenProvider.static(generateTestUserToken('luke_skywalker')),
     config: FeedsConfig(logConfig: logConfig),
   );
+}
+
+/// Answers every request locally, so a request goes through the client's interceptors without a network.
+final class _OkAdapter implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<List<int>>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    return ResponseBody.fromString(
+      '{"duration":"0ms"}',
+      200,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }
 
 List<String> capturePrints(void Function() body) {
@@ -70,6 +92,29 @@ void main() {
         expect(printed, isEmpty);
       },
     );
+
+    test('reports a request without the user token', () async {
+      final mine = _RecordingLogHandler();
+      final token = generateTestUserToken('luke_skywalker');
+      final client = StreamFeedsClientImpl(
+        apiKey: 'apiKey',
+        user: const User(id: 'luke_skywalker'),
+        tokenProvider: TokenProvider.static(token),
+        config: FeedsConfig(
+          logConfig: StreamLogConfig(priority: StreamLogPriority.verbose, handler: mine),
+        ),
+      );
+      addTearDown(client.dispose);
+      addTearDown(StreamLogger.reset);
+      client.httpClient.httpClientAdapter = _OkAdapter();
+
+      await client.httpClient.get<dynamic>('/api/v2/app');
+
+      final logged = mine.messages.join('\n');
+      expect(logged, contains('Authorization'));
+      expect(logged, contains('<redacted>'));
+      expect(logged, isNot(contains(token.rawValue)));
+    });
 
     test('installs the handler and priority the app asked for', () {
       final mine = _RecordingLogHandler();

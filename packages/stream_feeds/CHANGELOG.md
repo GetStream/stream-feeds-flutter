@@ -4,6 +4,10 @@
 
 - `Activity.get()` takes `includeComments`; pass `false` to fetch the activity without its comments
 
+### 🐞 Bug Fixes
+
+- Request logs show the `Authorization` header as `<redacted>` instead of the user's token. `stream_core` now resolves to 0.5.3 or later (`^0.5.3`)
+
 ## 0.6.2
 
 ### 🐛 Bug Fixes
