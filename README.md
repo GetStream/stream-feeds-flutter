@@ -4,6 +4,12 @@ This is the official Flutter SDK for StreamFeeds, a platform for building apps w
 
 For detailed examples and supported features, please check out our [docs](https://getstream.io/activity-feeds/docs/flutter/).
 
+## Quick Links
+
+- [AI Agent Skills](https://getstream.io/agent-skills/docs/skills/stream-flutter/) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
+- [Documentation](https://getstream.io/activity-feeds/docs/flutter/)
+
 ## What is Stream?
 
 Stream allows developers to rapidly deploy scalable feeds, chat messaging and video with an industry leading 99.999% uptime SLA guarantee.
