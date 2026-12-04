@@ -4,6 +4,19 @@ This is the official Flutter SDK for StreamFeeds, a platform for building apps w
 
 For detailed examples and supported features, please check out our [docs](https://getstream.io/activity-feeds/docs/flutter/).
 
+## Current Version
+
+The SDK is pre-1.0, and **0.x** releases are the current versions. They support Activity Feeds V3. Read the [documentation](https://getstream.io/activity-feeds/docs/flutter/), and find the latest release on the [releases page](https://github.com/GetStream/stream-feeds-flutter/releases).
+
+Newer features include:
+
+- **Polls** in activities
+- **Bookmarks** and bookmark folders
+- **Notification feeds**
+- **Collections**: enrich activities with shared data
+- **Push notification preferences**
+- **Activity feedback**: hide activities or show fewer like them
+
 ## Quick Links
 
 - [AI Agent Skills](https://getstream.io/agent-skills/docs/skills/stream-flutter/) for Claude Code, Cursor, and Codex
