@@ -16,16 +16,6 @@ mixin _$ImportBlockListRequest {
   int? get chunkSize;
   List<String> get items;
 
-  /// Create a copy of ImportBlockListRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $ImportBlockListRequestCopyWith<ImportBlockListRequest> get copyWith =>
-      _$ImportBlockListRequestCopyWithImpl<ImportBlockListRequest>(
-        this as ImportBlockListRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$ImportBlockListRequest {
   @override
   String toString() {
     return 'ImportBlockListRequest(chunkSize: $chunkSize, items: $items)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $ImportBlockListRequestCopyWith<$Res> {
-  factory $ImportBlockListRequestCopyWith(
-    ImportBlockListRequest value,
-    $Res Function(ImportBlockListRequest) _then,
-  ) = _$ImportBlockListRequestCopyWithImpl;
-  @useResult
-  $Res call({int? chunkSize, List<String> items});
-}
-
-/// @nodoc
-class _$ImportBlockListRequestCopyWithImpl<$Res> implements $ImportBlockListRequestCopyWith<$Res> {
-  _$ImportBlockListRequestCopyWithImpl(this._self, this._then);
-
-  final ImportBlockListRequest _self;
-  final $Res Function(ImportBlockListRequest) _then;
-
-  /// Create a copy of ImportBlockListRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? chunkSize = freezed, Object? items = null}) {
-    return _then(
-      ImportBlockListRequest(
-        chunkSize: freezed == chunkSize
-            ? _self.chunkSize
-            : chunkSize // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        items: null == items
-            ? _self.items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-      ),
-    );
   }
 }

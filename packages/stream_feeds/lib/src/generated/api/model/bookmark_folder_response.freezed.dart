@@ -20,16 +20,6 @@ mixin _$BookmarkFolderResponse {
   DateTime get updatedAt;
   UserResponse get user;
 
-  /// Create a copy of BookmarkFolderResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $BookmarkFolderResponseCopyWith<BookmarkFolderResponse> get copyWith =>
-      _$BookmarkFolderResponseCopyWithImpl<BookmarkFolderResponse>(
-        this as BookmarkFolderResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -57,72 +47,5 @@ mixin _$BookmarkFolderResponse {
   @override
   String toString() {
     return 'BookmarkFolderResponse(createdAt: $createdAt, custom: $custom, id: $id, name: $name, updatedAt: $updatedAt, user: $user)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $BookmarkFolderResponseCopyWith<$Res> {
-  factory $BookmarkFolderResponseCopyWith(
-    BookmarkFolderResponse value,
-    $Res Function(BookmarkFolderResponse) _then,
-  ) = _$BookmarkFolderResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime createdAt,
-    Map<String, Object?>? custom,
-    String id,
-    String name,
-    DateTime updatedAt,
-    UserResponse user,
-  });
-}
-
-/// @nodoc
-class _$BookmarkFolderResponseCopyWithImpl<$Res> implements $BookmarkFolderResponseCopyWith<$Res> {
-  _$BookmarkFolderResponseCopyWithImpl(this._self, this._then);
-
-  final BookmarkFolderResponse _self;
-  final $Res Function(BookmarkFolderResponse) _then;
-
-  /// Create a copy of BookmarkFolderResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdAt = null,
-    Object? custom = freezed,
-    Object? id = null,
-    Object? name = null,
-    Object? updatedAt = null,
-    Object? user = null,
-  }) {
-    return _then(
-      BookmarkFolderResponse(
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        user: null == user
-            ? _self.user
-            : user // ignore: cast_nullable_to_non_nullable
-                  as UserResponse,
-      ),
-    );
   }
 }

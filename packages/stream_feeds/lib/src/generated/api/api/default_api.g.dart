@@ -20,14 +20,16 @@ class _DefaultApi extends DefaultApi {
 
   final ParseErrorLogger? errorLogger;
 
-  Future<AcceptFeedMemberInviteResponse> _acceptFeedMemberInvite({
+  Future<AcceptFeedMemberInviteResponse> __acceptFeedMemberInvite({
     required String feedId,
     required String feedGroupId,
+    required Map<String, Object?> body,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<AcceptFeedMemberInviteResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -50,12 +52,17 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<AcceptFeedMemberInviteResponse>> acceptFeedMemberInvite({
+  Future<Result<AcceptFeedMemberInviteResponse>> _acceptFeedMemberInvite({
     required String feedId,
     required String feedGroupId,
+    required Map<String, Object?> body,
   }) {
     return _ResultCallAdapter<AcceptFeedMemberInviteResponse>().adapt(
-      () => _acceptFeedMemberInvite(feedId: feedId, feedGroupId: feedGroupId),
+      () => __acceptFeedMemberInvite(
+        feedId: feedId,
+        feedGroupId: feedGroupId,
+        body: body,
+      ),
     );
   }
 
@@ -2007,11 +2014,15 @@ class _DefaultApi extends DefaultApi {
     );
   }
 
-  Future<QueueResponse> _deleteQueue({required String id}) async {
+  Future<QueueResponse> __deleteQueue({
+    required String id,
+    required Map<String, Object?> body,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<QueueResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -2034,9 +2045,12 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<QueueResponse>> deleteQueue({required String id}) {
+  Future<Result<QueueResponse>> _deleteQueue({
+    required String id,
+    required Map<String, Object?> body,
+  }) {
     return _ResultCallAdapter<QueueResponse>().adapt(
-      () => _deleteQueue(id: id),
+      () => __deleteQueue(id: id, body: body),
     );
   }
 
@@ -4462,14 +4476,16 @@ class _DefaultApi extends DefaultApi {
     );
   }
 
-  Future<RejectFeedMemberInviteResponse> _rejectFeedMemberInvite({
+  Future<RejectFeedMemberInviteResponse> __rejectFeedMemberInvite({
     required String feedGroupId,
     required String feedId,
+    required Map<String, Object?> body,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<RejectFeedMemberInviteResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -4492,12 +4508,17 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<RejectFeedMemberInviteResponse>> rejectFeedMemberInvite({
+  Future<Result<RejectFeedMemberInviteResponse>> _rejectFeedMemberInvite({
     required String feedGroupId,
     required String feedId,
+    required Map<String, Object?> body,
   }) {
     return _ResultCallAdapter<RejectFeedMemberInviteResponse>().adapt(
-      () => _rejectFeedMemberInvite(feedGroupId: feedGroupId, feedId: feedId),
+      () => __rejectFeedMemberInvite(
+        feedGroupId: feedGroupId,
+        feedId: feedId,
+        body: body,
+      ),
     );
   }
 
@@ -4582,9 +4603,10 @@ class _DefaultApi extends DefaultApi {
     );
   }
 
-  Future<RestoreActivityResponse> _restoreActivity({
+  Future<RestoreActivityResponse> __restoreActivity({
     required String id,
     bool? enrichOwnFields,
+    required Map<String, Object?> body,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -4592,7 +4614,8 @@ class _DefaultApi extends DefaultApi {
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<RestoreActivityResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -4615,20 +4638,29 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<RestoreActivityResponse>> restoreActivity({
+  Future<Result<RestoreActivityResponse>> _restoreActivity({
     required String id,
     bool? enrichOwnFields,
+    required Map<String, Object?> body,
   }) {
     return _ResultCallAdapter<RestoreActivityResponse>().adapt(
-      () => _restoreActivity(id: id, enrichOwnFields: enrichOwnFields),
+      () => __restoreActivity(
+        id: id,
+        enrichOwnFields: enrichOwnFields,
+        body: body,
+      ),
     );
   }
 
-  Future<RestoreCommentResponse> _restoreComment({required String id}) async {
+  Future<RestoreCommentResponse> __restoreComment({
+    required String id,
+    required Map<String, Object?> body,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<RestoreCommentResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -4651,9 +4683,12 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<RestoreCommentResponse>> restoreComment({required String id}) {
+  Future<Result<RestoreCommentResponse>> _restoreComment({
+    required String id,
+    required Map<String, Object?> body,
+  }) {
     return _ResultCallAdapter<RestoreCommentResponse>().adapt(
-      () => _restoreComment(id: id),
+      () => __restoreComment(id: id, body: body),
     );
   }
 
@@ -4976,9 +5011,10 @@ class _DefaultApi extends DefaultApi {
     );
   }
 
-  Future<UnbanResponse> _unban({
+  Future<UnbanResponse> __unban({
     required String targetUserId,
     String? channelCid,
+    required Map<String, Object?> body,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -4987,7 +5023,8 @@ class _DefaultApi extends DefaultApi {
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
     final _options = _setStreamType<Result<UnbanResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -5010,12 +5047,17 @@ class _DefaultApi extends DefaultApi {
   }
 
   @override
-  Future<Result<UnbanResponse>> unban({
+  Future<Result<UnbanResponse>> _unban({
     required String targetUserId,
     String? channelCid,
+    required Map<String, Object?> body,
   }) {
     return _ResultCallAdapter<UnbanResponse>().adapt(
-      () => _unban(targetUserId: targetUserId, channelCid: channelCid),
+      () => __unban(
+        targetUserId: targetUserId,
+        channelCid: channelCid,
+        body: body,
+      ),
     );
   }
 

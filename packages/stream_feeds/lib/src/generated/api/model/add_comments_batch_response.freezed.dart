@@ -16,16 +16,6 @@ mixin _$AddCommentsBatchResponse {
   List<CommentResponse> get comments;
   String get duration;
 
-  /// Create a copy of AddCommentsBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddCommentsBatchResponseCopyWith<AddCommentsBatchResponse> get copyWith =>
-      _$AddCommentsBatchResponseCopyWithImpl<AddCommentsBatchResponse>(
-        this as AddCommentsBatchResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$AddCommentsBatchResponse {
   @override
   String toString() {
     return 'AddCommentsBatchResponse(comments: $comments, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddCommentsBatchResponseCopyWith<$Res> {
-  factory $AddCommentsBatchResponseCopyWith(
-    AddCommentsBatchResponse value,
-    $Res Function(AddCommentsBatchResponse) _then,
-  ) = _$AddCommentsBatchResponseCopyWithImpl;
-  @useResult
-  $Res call({List<CommentResponse> comments, String duration});
-}
-
-/// @nodoc
-class _$AddCommentsBatchResponseCopyWithImpl<$Res> implements $AddCommentsBatchResponseCopyWith<$Res> {
-  _$AddCommentsBatchResponseCopyWithImpl(this._self, this._then);
-
-  final AddCommentsBatchResponse _self;
-  final $Res Function(AddCommentsBatchResponse) _then;
-
-  /// Create a copy of AddCommentsBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? comments = null, Object? duration = null}) {
-    return _then(
-      AddCommentsBatchResponse(
-        comments: null == comments
-            ? _self.comments
-            : comments // ignore: cast_nullable_to_non_nullable
-                  as List<CommentResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

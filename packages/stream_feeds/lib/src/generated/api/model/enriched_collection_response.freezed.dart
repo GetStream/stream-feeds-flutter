@@ -21,16 +21,6 @@ mixin _$EnrichedCollectionResponse {
   DateTime? get updatedAt;
   String? get userId;
 
-  /// Create a copy of EnrichedCollectionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $EnrichedCollectionResponseCopyWith<EnrichedCollectionResponse> get copyWith =>
-      _$EnrichedCollectionResponseCopyWithImpl<EnrichedCollectionResponse>(
-        this as EnrichedCollectionResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -60,78 +50,5 @@ mixin _$EnrichedCollectionResponse {
   @override
   String toString() {
     return 'EnrichedCollectionResponse(createdAt: $createdAt, custom: $custom, id: $id, name: $name, status: $status, updatedAt: $updatedAt, userId: $userId)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $EnrichedCollectionResponseCopyWith<$Res> {
-  factory $EnrichedCollectionResponseCopyWith(
-    EnrichedCollectionResponse value,
-    $Res Function(EnrichedCollectionResponse) _then,
-  ) = _$EnrichedCollectionResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime? createdAt,
-    Map<String, Object?>? custom,
-    String id,
-    String name,
-    EnrichedCollectionResponseStatus status,
-    DateTime? updatedAt,
-    String? userId,
-  });
-}
-
-/// @nodoc
-class _$EnrichedCollectionResponseCopyWithImpl<$Res> implements $EnrichedCollectionResponseCopyWith<$Res> {
-  _$EnrichedCollectionResponseCopyWithImpl(this._self, this._then);
-
-  final EnrichedCollectionResponse _self;
-  final $Res Function(EnrichedCollectionResponse) _then;
-
-  /// Create a copy of EnrichedCollectionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdAt = freezed,
-    Object? custom = freezed,
-    Object? id = null,
-    Object? name = null,
-    Object? status = null,
-    Object? updatedAt = freezed,
-    Object? userId = freezed,
-  }) {
-    return _then(
-      EnrichedCollectionResponse(
-        createdAt: freezed == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _self.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as EnrichedCollectionResponseStatus,
-        updatedAt: freezed == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        userId: freezed == userId
-            ? _self.userId
-            : userId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

@@ -16,15 +16,6 @@ mixin _$StoriesConfig {
   bool? get skipWatched;
   bool? get trackWatched;
 
-  /// Create a copy of StoriesConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $StoriesConfigCopyWith<StoriesConfig> get copyWith => _$StoriesConfigCopyWithImpl<StoriesConfig>(
-    this as StoriesConfig,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -40,42 +31,5 @@ mixin _$StoriesConfig {
   @override
   String toString() {
     return 'StoriesConfig(skipWatched: $skipWatched, trackWatched: $trackWatched)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $StoriesConfigCopyWith<$Res> {
-  factory $StoriesConfigCopyWith(
-    StoriesConfig value,
-    $Res Function(StoriesConfig) _then,
-  ) = _$StoriesConfigCopyWithImpl;
-  @useResult
-  $Res call({bool? skipWatched, bool? trackWatched});
-}
-
-/// @nodoc
-class _$StoriesConfigCopyWithImpl<$Res> implements $StoriesConfigCopyWith<$Res> {
-  _$StoriesConfigCopyWithImpl(this._self, this._then);
-
-  final StoriesConfig _self;
-  final $Res Function(StoriesConfig) _then;
-
-  /// Create a copy of StoriesConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? skipWatched = freezed, Object? trackWatched = freezed}) {
-    return _then(
-      StoriesConfig(
-        skipWatched: freezed == skipWatched
-            ? _self.skipWatched
-            : skipWatched // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        trackWatched: freezed == trackWatched
-            ? _self.trackWatched
-            : trackWatched // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
   }
 }

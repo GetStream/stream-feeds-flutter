@@ -17,16 +17,6 @@ mixin _$AIVideoConfigResponse {
   bool get enabled;
   List<AWSRekognitionRule> get rules;
 
-  /// Create a copy of AIVideoConfigResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AIVideoConfigResponseCopyWith<AIVideoConfigResponse> get copyWith =>
-      _$AIVideoConfigResponseCopyWithImpl<AIVideoConfigResponse>(
-        this as AIVideoConfigResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -48,50 +38,5 @@ mixin _$AIVideoConfigResponse {
   @override
   String toString() {
     return 'AIVideoConfigResponse(async: $async, enabled: $enabled, rules: $rules)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AIVideoConfigResponseCopyWith<$Res> {
-  factory $AIVideoConfigResponseCopyWith(
-    AIVideoConfigResponse value,
-    $Res Function(AIVideoConfigResponse) _then,
-  ) = _$AIVideoConfigResponseCopyWithImpl;
-  @useResult
-  $Res call({bool? async, bool enabled, List<AWSRekognitionRule> rules});
-}
-
-/// @nodoc
-class _$AIVideoConfigResponseCopyWithImpl<$Res> implements $AIVideoConfigResponseCopyWith<$Res> {
-  _$AIVideoConfigResponseCopyWithImpl(this._self, this._then);
-
-  final AIVideoConfigResponse _self;
-  final $Res Function(AIVideoConfigResponse) _then;
-
-  /// Create a copy of AIVideoConfigResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? async = freezed,
-    Object? enabled = null,
-    Object? rules = null,
-  }) {
-    return _then(
-      AIVideoConfigResponse(
-        async: freezed == async
-            ? _self.async
-            : async // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        enabled: null == enabled
-            ? _self.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        rules: null == rules
-            ? _self.rules
-            : rules // ignore: cast_nullable_to_non_nullable
-                  as List<AWSRekognitionRule>,
-      ),
-    );
   }
 }

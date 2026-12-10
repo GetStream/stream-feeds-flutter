@@ -16,16 +16,6 @@ mixin _$CreateFeedsBatchResponse {
   String get duration;
   List<FeedResponse> get feeds;
 
-  /// Create a copy of CreateFeedsBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $CreateFeedsBatchResponseCopyWith<CreateFeedsBatchResponse> get copyWith =>
-      _$CreateFeedsBatchResponseCopyWithImpl<CreateFeedsBatchResponse>(
-        this as CreateFeedsBatchResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$CreateFeedsBatchResponse {
   @override
   String toString() {
     return 'CreateFeedsBatchResponse(duration: $duration, feeds: $feeds)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $CreateFeedsBatchResponseCopyWith<$Res> {
-  factory $CreateFeedsBatchResponseCopyWith(
-    CreateFeedsBatchResponse value,
-    $Res Function(CreateFeedsBatchResponse) _then,
-  ) = _$CreateFeedsBatchResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration, List<FeedResponse> feeds});
-}
-
-/// @nodoc
-class _$CreateFeedsBatchResponseCopyWithImpl<$Res> implements $CreateFeedsBatchResponseCopyWith<$Res> {
-  _$CreateFeedsBatchResponseCopyWithImpl(this._self, this._then);
-
-  final CreateFeedsBatchResponse _self;
-  final $Res Function(CreateFeedsBatchResponse) _then;
-
-  /// Create a copy of CreateFeedsBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null, Object? feeds = null}) {
-    return _then(
-      CreateFeedsBatchResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        feeds: null == feeds
-            ? _self.feeds
-            : feeds // ignore: cast_nullable_to_non_nullable
-                  as List<FeedResponse>,
-      ),
-    );
   }
 }

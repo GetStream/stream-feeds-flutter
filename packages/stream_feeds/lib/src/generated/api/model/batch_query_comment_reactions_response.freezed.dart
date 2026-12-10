@@ -18,16 +18,6 @@ mixin _$BatchQueryCommentReactionsResponse {
   String? get prev;
   List<FeedsReactionResponse> get reactions;
 
-  /// Create a copy of BatchQueryCommentReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $BatchQueryCommentReactionsResponseCopyWith<BatchQueryCommentReactionsResponse> get copyWith =>
-      _$BatchQueryCommentReactionsResponseCopyWithImpl<BatchQueryCommentReactionsResponse>(
-        this as BatchQueryCommentReactionsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,61 +41,5 @@ mixin _$BatchQueryCommentReactionsResponse {
   @override
   String toString() {
     return 'BatchQueryCommentReactionsResponse(duration: $duration, next: $next, prev: $prev, reactions: $reactions)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $BatchQueryCommentReactionsResponseCopyWith<$Res> {
-  factory $BatchQueryCommentReactionsResponseCopyWith(
-    BatchQueryCommentReactionsResponse value,
-    $Res Function(BatchQueryCommentReactionsResponse) _then,
-  ) = _$BatchQueryCommentReactionsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    String? next,
-    String? prev,
-    List<FeedsReactionResponse> reactions,
-  });
-}
-
-/// @nodoc
-class _$BatchQueryCommentReactionsResponseCopyWithImpl<$Res>
-    implements $BatchQueryCommentReactionsResponseCopyWith<$Res> {
-  _$BatchQueryCommentReactionsResponseCopyWithImpl(this._self, this._then);
-
-  final BatchQueryCommentReactionsResponse _self;
-  final $Res Function(BatchQueryCommentReactionsResponse) _then;
-
-  /// Create a copy of BatchQueryCommentReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? reactions = null,
-  }) {
-    return _then(
-      BatchQueryCommentReactionsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reactions: null == reactions
-            ? _self.reactions
-            : reactions // ignore: cast_nullable_to_non_nullable
-                  as List<FeedsReactionResponse>,
-      ),
-    );
   }
 }

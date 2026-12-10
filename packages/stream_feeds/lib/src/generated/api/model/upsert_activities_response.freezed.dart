@@ -17,16 +17,6 @@ mixin _$UpsertActivitiesResponse {
   String get duration;
   int? get mentionNotificationsCreated;
 
-  /// Create a copy of UpsertActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpsertActivitiesResponseCopyWith<UpsertActivitiesResponse> get copyWith =>
-      _$UpsertActivitiesResponseCopyWithImpl<UpsertActivitiesResponse>(
-        this as UpsertActivitiesResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -55,54 +45,5 @@ mixin _$UpsertActivitiesResponse {
   @override
   String toString() {
     return 'UpsertActivitiesResponse(activities: $activities, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpsertActivitiesResponseCopyWith<$Res> {
-  factory $UpsertActivitiesResponseCopyWith(
-    UpsertActivitiesResponse value,
-    $Res Function(UpsertActivitiesResponse) _then,
-  ) = _$UpsertActivitiesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    List<ActivityResponse> activities,
-    String duration,
-    int? mentionNotificationsCreated,
-  });
-}
-
-/// @nodoc
-class _$UpsertActivitiesResponseCopyWithImpl<$Res> implements $UpsertActivitiesResponseCopyWith<$Res> {
-  _$UpsertActivitiesResponseCopyWithImpl(this._self, this._then);
-
-  final UpsertActivitiesResponse _self;
-  final $Res Function(UpsertActivitiesResponse) _then;
-
-  /// Create a copy of UpsertActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activities = null,
-    Object? duration = null,
-    Object? mentionNotificationsCreated = freezed,
-  }) {
-    return _then(
-      UpsertActivitiesResponse(
-        activities: null == activities
-            ? _self.activities
-            : activities // ignore: cast_nullable_to_non_nullable
-                  as List<ActivityResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        mentionNotificationsCreated: freezed == mentionNotificationsCreated
-            ? _self.mentionNotificationsCreated
-            : mentionNotificationsCreated // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
   }
 }

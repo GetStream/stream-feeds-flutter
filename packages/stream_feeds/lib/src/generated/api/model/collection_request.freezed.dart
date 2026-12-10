@@ -17,15 +17,6 @@ mixin _$CollectionRequest {
   String? get id;
   String get name;
 
-  /// Create a copy of CollectionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $CollectionRequestCopyWith<CollectionRequest> get copyWith => _$CollectionRequestCopyWithImpl<CollectionRequest>(
-    this as CollectionRequest,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -47,50 +38,5 @@ mixin _$CollectionRequest {
   @override
   String toString() {
     return 'CollectionRequest(custom: $custom, id: $id, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $CollectionRequestCopyWith<$Res> {
-  factory $CollectionRequestCopyWith(
-    CollectionRequest value,
-    $Res Function(CollectionRequest) _then,
-  ) = _$CollectionRequestCopyWithImpl;
-  @useResult
-  $Res call({Map<String, Object?> custom, String? id, String name});
-}
-
-/// @nodoc
-class _$CollectionRequestCopyWithImpl<$Res> implements $CollectionRequestCopyWith<$Res> {
-  _$CollectionRequestCopyWithImpl(this._self, this._then);
-
-  final CollectionRequest _self;
-  final $Res Function(CollectionRequest) _then;
-
-  /// Create a copy of CollectionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? custom = null,
-    Object? id = freezed,
-    Object? name = null,
-  }) {
-    return _then(
-      CollectionRequest(
-        custom: null == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>,
-        id: freezed == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        name: null == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

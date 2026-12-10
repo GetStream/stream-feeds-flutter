@@ -18,15 +18,6 @@ mixin _$RankingConfig {
   String? get score;
   String? get type;
 
-  /// Create a copy of RankingConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $RankingConfigCopyWith<RankingConfig> get copyWith => _$RankingConfigCopyWithImpl<RankingConfig>(
-    this as RankingConfig,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -50,60 +41,5 @@ mixin _$RankingConfig {
   @override
   String toString() {
     return 'RankingConfig(defaults: $defaults, functions: $functions, score: $score, type: $type)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $RankingConfigCopyWith<$Res> {
-  factory $RankingConfigCopyWith(
-    RankingConfig value,
-    $Res Function(RankingConfig) _then,
-  ) = _$RankingConfigCopyWithImpl;
-  @useResult
-  $Res call({
-    Map<String, Object?>? defaults,
-    Map<String, DecayFunctionConfig>? functions,
-    String? score,
-    String? type,
-  });
-}
-
-/// @nodoc
-class _$RankingConfigCopyWithImpl<$Res> implements $RankingConfigCopyWith<$Res> {
-  _$RankingConfigCopyWithImpl(this._self, this._then);
-
-  final RankingConfig _self;
-  final $Res Function(RankingConfig) _then;
-
-  /// Create a copy of RankingConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? defaults = freezed,
-    Object? functions = freezed,
-    Object? score = freezed,
-    Object? type = freezed,
-  }) {
-    return _then(
-      RankingConfig(
-        defaults: freezed == defaults
-            ? _self.defaults
-            : defaults // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        functions: freezed == functions
-            ? _self.functions
-            : functions // ignore: cast_nullable_to_non_nullable
-                  as Map<String, DecayFunctionConfig>?,
-        score: freezed == score
-            ? _self.score
-            : score // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

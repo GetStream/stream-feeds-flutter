@@ -16,16 +16,6 @@ mixin _$UpdateBookmarkResponse {
   BookmarkResponse get bookmark;
   String get duration;
 
-  /// Create a copy of UpdateBookmarkResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateBookmarkResponseCopyWith<UpdateBookmarkResponse> get copyWith =>
-      _$UpdateBookmarkResponseCopyWithImpl<UpdateBookmarkResponse>(
-        this as UpdateBookmarkResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$UpdateBookmarkResponse {
   @override
   String toString() {
     return 'UpdateBookmarkResponse(bookmark: $bookmark, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateBookmarkResponseCopyWith<$Res> {
-  factory $UpdateBookmarkResponseCopyWith(
-    UpdateBookmarkResponse value,
-    $Res Function(UpdateBookmarkResponse) _then,
-  ) = _$UpdateBookmarkResponseCopyWithImpl;
-  @useResult
-  $Res call({BookmarkResponse bookmark, String duration});
-}
-
-/// @nodoc
-class _$UpdateBookmarkResponseCopyWithImpl<$Res> implements $UpdateBookmarkResponseCopyWith<$Res> {
-  _$UpdateBookmarkResponseCopyWithImpl(this._self, this._then);
-
-  final UpdateBookmarkResponse _self;
-  final $Res Function(UpdateBookmarkResponse) _then;
-
-  /// Create a copy of UpdateBookmarkResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? bookmark = null, Object? duration = null}) {
-    return _then(
-      UpdateBookmarkResponse(
-        bookmark: null == bookmark
-            ? _self.bookmark
-            : bookmark // ignore: cast_nullable_to_non_nullable
-                  as BookmarkResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

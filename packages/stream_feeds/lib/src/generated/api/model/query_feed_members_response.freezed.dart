@@ -18,16 +18,6 @@ mixin _$QueryFeedMembersResponse {
   String? get next;
   String? get prev;
 
-  /// Create a copy of QueryFeedMembersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryFeedMembersResponseCopyWith<QueryFeedMembersResponse> get copyWith =>
-      _$QueryFeedMembersResponseCopyWithImpl<QueryFeedMembersResponse>(
-        this as QueryFeedMembersResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$QueryFeedMembersResponse {
   @override
   String toString() {
     return 'QueryFeedMembersResponse(duration: $duration, members: $members, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryFeedMembersResponseCopyWith<$Res> {
-  factory $QueryFeedMembersResponseCopyWith(
-    QueryFeedMembersResponse value,
-    $Res Function(QueryFeedMembersResponse) _then,
-  ) = _$QueryFeedMembersResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    List<FeedMemberResponse> members,
-    String? next,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryFeedMembersResponseCopyWithImpl<$Res> implements $QueryFeedMembersResponseCopyWith<$Res> {
-  _$QueryFeedMembersResponseCopyWithImpl(this._self, this._then);
-
-  final QueryFeedMembersResponse _self;
-  final $Res Function(QueryFeedMembersResponse) _then;
-
-  /// Create a copy of QueryFeedMembersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? members = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryFeedMembersResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        members: null == members
-            ? _self.members
-            : members // ignore: cast_nullable_to_non_nullable
-                  as List<FeedMemberResponse>,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

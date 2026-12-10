@@ -18,16 +18,6 @@ mixin _$FeedsNotificationComment {
   String get id;
   String get userId;
 
-  /// Create a copy of FeedsNotificationComment
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FeedsNotificationCommentCopyWith<FeedsNotificationComment> get copyWith =>
-      _$FeedsNotificationCommentCopyWithImpl<FeedsNotificationComment>(
-        this as FeedsNotificationComment,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$FeedsNotificationComment {
   @override
   String toString() {
     return 'FeedsNotificationComment(attachments: $attachments, comment: $comment, id: $id, userId: $userId)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FeedsNotificationCommentCopyWith<$Res> {
-  factory $FeedsNotificationCommentCopyWith(
-    FeedsNotificationComment value,
-    $Res Function(FeedsNotificationComment) _then,
-  ) = _$FeedsNotificationCommentCopyWithImpl;
-  @useResult
-  $Res call({
-    List<Attachment>? attachments,
-    String comment,
-    String id,
-    String userId,
-  });
-}
-
-/// @nodoc
-class _$FeedsNotificationCommentCopyWithImpl<$Res> implements $FeedsNotificationCommentCopyWith<$Res> {
-  _$FeedsNotificationCommentCopyWithImpl(this._self, this._then);
-
-  final FeedsNotificationComment _self;
-  final $Res Function(FeedsNotificationComment) _then;
-
-  /// Create a copy of FeedsNotificationComment
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? attachments = freezed,
-    Object? comment = null,
-    Object? id = null,
-    Object? userId = null,
-  }) {
-    return _then(
-      FeedsNotificationComment(
-        attachments: freezed == attachments
-            ? _self.attachments
-            : attachments // ignore: cast_nullable_to_non_nullable
-                  as List<Attachment>?,
-        comment: null == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as String,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        userId: null == userId
-            ? _self.userId
-            : userId // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

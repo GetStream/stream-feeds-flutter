@@ -3579,7 +3579,7 @@ void main() {
               createdAt: initialFollow.createdAt,
               custom: const {'updated': true},
               followerRole: initialFollow.followerRole,
-              pushPreference: FollowResponsePushPreference.fromJson(
+              pushPreference: FollowResponsePushPreference(
                 initialFollow.pushPreference,
               ),
               requestAcceptedAt: initialFollow.requestAcceptedAt,
@@ -5717,7 +5717,7 @@ void main() {
               createDefaultActivityResponse(
                 id: 'activity-1',
                 feeds: [feedId.rawValue],
-                restrictReplies: ActivityResponseRestrictReplies.fromJson(
+                restrictReplies: const ActivityResponseRestrictReplies(
                   'some_future_value',
                 ),
               ),

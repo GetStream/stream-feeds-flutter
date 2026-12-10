@@ -19,16 +19,6 @@ mixin _$NotificationParentActivity {
   String? get type;
   String? get userId;
 
-  /// Create a copy of NotificationParentActivity
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $NotificationParentActivityCopyWith<NotificationParentActivity> get copyWith =>
-      _$NotificationParentActivityCopyWithImpl<NotificationParentActivity>(
-        this as NotificationParentActivity,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -57,66 +47,5 @@ mixin _$NotificationParentActivity {
   @override
   String toString() {
     return 'NotificationParentActivity(attachments: $attachments, id: $id, text: $text, type: $type, userId: $userId)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $NotificationParentActivityCopyWith<$Res> {
-  factory $NotificationParentActivityCopyWith(
-    NotificationParentActivity value,
-    $Res Function(NotificationParentActivity) _then,
-  ) = _$NotificationParentActivityCopyWithImpl;
-  @useResult
-  $Res call({
-    List<Attachment>? attachments,
-    String id,
-    String? text,
-    String? type,
-    String? userId,
-  });
-}
-
-/// @nodoc
-class _$NotificationParentActivityCopyWithImpl<$Res> implements $NotificationParentActivityCopyWith<$Res> {
-  _$NotificationParentActivityCopyWithImpl(this._self, this._then);
-
-  final NotificationParentActivity _self;
-  final $Res Function(NotificationParentActivity) _then;
-
-  /// Create a copy of NotificationParentActivity
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? attachments = freezed,
-    Object? id = null,
-    Object? text = freezed,
-    Object? type = freezed,
-    Object? userId = freezed,
-  }) {
-    return _then(
-      NotificationParentActivity(
-        attachments: freezed == attachments
-            ? _self.attachments
-            : attachments // ignore: cast_nullable_to_non_nullable
-                  as List<Attachment>?,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        text: freezed == text
-            ? _self.text
-            : text // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        type: freezed == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        userId: freezed == userId
-            ? _self.userId
-            : userId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

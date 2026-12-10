@@ -23,15 +23,6 @@ mixin _$FeedMemberResponse {
   DateTime get updatedAt;
   UserResponse get user;
 
-  /// Create a copy of FeedMemberResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FeedMemberResponseCopyWith<FeedMemberResponse> get copyWith => _$FeedMemberResponseCopyWithImpl<FeedMemberResponse>(
-    this as FeedMemberResponse,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -65,90 +56,5 @@ mixin _$FeedMemberResponse {
   @override
   String toString() {
     return 'FeedMemberResponse(createdAt: $createdAt, custom: $custom, inviteAcceptedAt: $inviteAcceptedAt, inviteRejectedAt: $inviteRejectedAt, membershipLevel: $membershipLevel, role: $role, status: $status, updatedAt: $updatedAt, user: $user)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FeedMemberResponseCopyWith<$Res> {
-  factory $FeedMemberResponseCopyWith(
-    FeedMemberResponse value,
-    $Res Function(FeedMemberResponse) _then,
-  ) = _$FeedMemberResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime createdAt,
-    Map<String, Object?>? custom,
-    DateTime? inviteAcceptedAt,
-    DateTime? inviteRejectedAt,
-    MembershipLevelResponse? membershipLevel,
-    String role,
-    FeedMemberResponseStatus status,
-    DateTime updatedAt,
-    UserResponse user,
-  });
-}
-
-/// @nodoc
-class _$FeedMemberResponseCopyWithImpl<$Res> implements $FeedMemberResponseCopyWith<$Res> {
-  _$FeedMemberResponseCopyWithImpl(this._self, this._then);
-
-  final FeedMemberResponse _self;
-  final $Res Function(FeedMemberResponse) _then;
-
-  /// Create a copy of FeedMemberResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdAt = null,
-    Object? custom = freezed,
-    Object? inviteAcceptedAt = freezed,
-    Object? inviteRejectedAt = freezed,
-    Object? membershipLevel = freezed,
-    Object? role = null,
-    Object? status = null,
-    Object? updatedAt = null,
-    Object? user = null,
-  }) {
-    return _then(
-      FeedMemberResponse(
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        inviteAcceptedAt: freezed == inviteAcceptedAt
-            ? _self.inviteAcceptedAt
-            : inviteAcceptedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        inviteRejectedAt: freezed == inviteRejectedAt
-            ? _self.inviteRejectedAt
-            : inviteRejectedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        membershipLevel: freezed == membershipLevel
-            ? _self.membershipLevel
-            : membershipLevel // ignore: cast_nullable_to_non_nullable
-                  as MembershipLevelResponse?,
-        role: null == role
-            ? _self.role
-            : role // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _self.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as FeedMemberResponseStatus,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        user: null == user
-            ? _self.user
-            : user // ignore: cast_nullable_to_non_nullable
-                  as UserResponse,
-      ),
-    );
   }
 }

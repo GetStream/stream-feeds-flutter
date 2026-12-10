@@ -18,16 +18,6 @@ mixin _$NotificationComment {
   String get id;
   String get userId;
 
-  /// Create a copy of NotificationComment
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $NotificationCommentCopyWith<NotificationComment> get copyWith =>
-      _$NotificationCommentCopyWithImpl<NotificationComment>(
-        this as NotificationComment,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$NotificationComment {
   @override
   String toString() {
     return 'NotificationComment(attachments: $attachments, comment: $comment, id: $id, userId: $userId)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $NotificationCommentCopyWith<$Res> {
-  factory $NotificationCommentCopyWith(
-    NotificationComment value,
-    $Res Function(NotificationComment) _then,
-  ) = _$NotificationCommentCopyWithImpl;
-  @useResult
-  $Res call({
-    List<Attachment>? attachments,
-    String comment,
-    String id,
-    String userId,
-  });
-}
-
-/// @nodoc
-class _$NotificationCommentCopyWithImpl<$Res> implements $NotificationCommentCopyWith<$Res> {
-  _$NotificationCommentCopyWithImpl(this._self, this._then);
-
-  final NotificationComment _self;
-  final $Res Function(NotificationComment) _then;
-
-  /// Create a copy of NotificationComment
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? attachments = freezed,
-    Object? comment = null,
-    Object? id = null,
-    Object? userId = null,
-  }) {
-    return _then(
-      NotificationComment(
-        attachments: freezed == attachments
-            ? _self.attachments
-            : attachments // ignore: cast_nullable_to_non_nullable
-                  as List<Attachment>?,
-        comment: null == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as String,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        userId: null == userId
-            ? _self.userId
-            : userId // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

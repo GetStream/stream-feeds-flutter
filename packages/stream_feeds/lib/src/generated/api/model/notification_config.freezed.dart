@@ -17,15 +17,6 @@ mixin _$NotificationConfig {
   bool? get trackRead;
   bool? get trackSeen;
 
-  /// Create a copy of NotificationConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $NotificationConfigCopyWith<NotificationConfig> get copyWith => _$NotificationConfigCopyWithImpl<NotificationConfig>(
-    this as NotificationConfig,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -43,50 +34,5 @@ mixin _$NotificationConfig {
   @override
   String toString() {
     return 'NotificationConfig(deduplicationWindow: $deduplicationWindow, trackRead: $trackRead, trackSeen: $trackSeen)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $NotificationConfigCopyWith<$Res> {
-  factory $NotificationConfigCopyWith(
-    NotificationConfig value,
-    $Res Function(NotificationConfig) _then,
-  ) = _$NotificationConfigCopyWithImpl;
-  @useResult
-  $Res call({String? deduplicationWindow, bool? trackRead, bool? trackSeen});
-}
-
-/// @nodoc
-class _$NotificationConfigCopyWithImpl<$Res> implements $NotificationConfigCopyWith<$Res> {
-  _$NotificationConfigCopyWithImpl(this._self, this._then);
-
-  final NotificationConfig _self;
-  final $Res Function(NotificationConfig) _then;
-
-  /// Create a copy of NotificationConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? deduplicationWindow = freezed,
-    Object? trackRead = freezed,
-    Object? trackSeen = freezed,
-  }) {
-    return _then(
-      NotificationConfig(
-        deduplicationWindow: freezed == deduplicationWindow
-            ? _self.deduplicationWindow
-            : deduplicationWindow // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        trackRead: freezed == trackRead
-            ? _self.trackRead
-            : trackRead // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        trackSeen: freezed == trackSeen
-            ? _self.trackSeen
-            : trackSeen // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
   }
 }

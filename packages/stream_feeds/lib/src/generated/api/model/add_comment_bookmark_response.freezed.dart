@@ -16,16 +16,6 @@ mixin _$AddCommentBookmarkResponse {
   BookmarkResponse get bookmark;
   String get duration;
 
-  /// Create a copy of AddCommentBookmarkResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddCommentBookmarkResponseCopyWith<AddCommentBookmarkResponse> get copyWith =>
-      _$AddCommentBookmarkResponseCopyWithImpl<AddCommentBookmarkResponse>(
-        this as AddCommentBookmarkResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$AddCommentBookmarkResponse {
   @override
   String toString() {
     return 'AddCommentBookmarkResponse(bookmark: $bookmark, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddCommentBookmarkResponseCopyWith<$Res> {
-  factory $AddCommentBookmarkResponseCopyWith(
-    AddCommentBookmarkResponse value,
-    $Res Function(AddCommentBookmarkResponse) _then,
-  ) = _$AddCommentBookmarkResponseCopyWithImpl;
-  @useResult
-  $Res call({BookmarkResponse bookmark, String duration});
-}
-
-/// @nodoc
-class _$AddCommentBookmarkResponseCopyWithImpl<$Res> implements $AddCommentBookmarkResponseCopyWith<$Res> {
-  _$AddCommentBookmarkResponseCopyWithImpl(this._self, this._then);
-
-  final AddCommentBookmarkResponse _self;
-  final $Res Function(AddCommentBookmarkResponse) _then;
-
-  /// Create a copy of AddCommentBookmarkResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? bookmark = null, Object? duration = null}) {
-    return _then(
-      AddCommentBookmarkResponse(
-        bookmark: null == bookmark
-            ? _self.bookmark
-            : bookmark // ignore: cast_nullable_to_non_nullable
-                  as BookmarkResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

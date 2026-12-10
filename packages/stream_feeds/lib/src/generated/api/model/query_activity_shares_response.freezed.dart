@@ -18,16 +18,6 @@ mixin _$QueryActivitySharesResponse {
   String? get prev;
   List<ShareResponse> get shares;
 
-  /// Create a copy of QueryActivitySharesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryActivitySharesResponseCopyWith<QueryActivitySharesResponse> get copyWith =>
-      _$QueryActivitySharesResponseCopyWithImpl<QueryActivitySharesResponse>(
-        this as QueryActivitySharesResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$QueryActivitySharesResponse {
   @override
   String toString() {
     return 'QueryActivitySharesResponse(duration: $duration, next: $next, prev: $prev, shares: $shares)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryActivitySharesResponseCopyWith<$Res> {
-  factory $QueryActivitySharesResponseCopyWith(
-    QueryActivitySharesResponse value,
-    $Res Function(QueryActivitySharesResponse) _then,
-  ) = _$QueryActivitySharesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    String? next,
-    String? prev,
-    List<ShareResponse> shares,
-  });
-}
-
-/// @nodoc
-class _$QueryActivitySharesResponseCopyWithImpl<$Res> implements $QueryActivitySharesResponseCopyWith<$Res> {
-  _$QueryActivitySharesResponseCopyWithImpl(this._self, this._then);
-
-  final QueryActivitySharesResponse _self;
-  final $Res Function(QueryActivitySharesResponse) _then;
-
-  /// Create a copy of QueryActivitySharesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? shares = null,
-  }) {
-    return _then(
-      QueryActivitySharesResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        shares: null == shares
-            ? _self.shares
-            : shares // ignore: cast_nullable_to_non_nullable
-                  as List<ShareResponse>,
-      ),
-    );
   }
 }

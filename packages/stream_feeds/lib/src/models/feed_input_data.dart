@@ -117,5 +117,5 @@ extension FeedVisibilityMapper on FeedVisibility {
   /// Both sides are `String`-backed, so the value is sent as-is — a caller can
   /// pass a visibility this client version doesn't declare and it still reaches
   /// the API intact.
-  FeedInputVisibility toRequest() => FeedInputVisibility.fromJson(value);
+  FeedInputVisibility toRequest() => FeedInputVisibility(value);
 }

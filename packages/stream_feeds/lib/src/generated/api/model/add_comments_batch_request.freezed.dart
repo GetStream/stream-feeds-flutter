@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$AddCommentsBatchRequest {
   List<AddCommentRequest> get comments;
 
-  /// Create a copy of AddCommentsBatchRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddCommentsBatchRequestCopyWith<AddCommentsBatchRequest> get copyWith =>
-      _$AddCommentsBatchRequestCopyWithImpl<AddCommentsBatchRequest>(
-        this as AddCommentsBatchRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$AddCommentsBatchRequest {
   @override
   String toString() {
     return 'AddCommentsBatchRequest(comments: $comments)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddCommentsBatchRequestCopyWith<$Res> {
-  factory $AddCommentsBatchRequestCopyWith(
-    AddCommentsBatchRequest value,
-    $Res Function(AddCommentsBatchRequest) _then,
-  ) = _$AddCommentsBatchRequestCopyWithImpl;
-  @useResult
-  $Res call({List<AddCommentRequest> comments});
-}
-
-/// @nodoc
-class _$AddCommentsBatchRequestCopyWithImpl<$Res> implements $AddCommentsBatchRequestCopyWith<$Res> {
-  _$AddCommentsBatchRequestCopyWithImpl(this._self, this._then);
-
-  final AddCommentsBatchRequest _self;
-  final $Res Function(AddCommentsBatchRequest) _then;
-
-  /// Create a copy of AddCommentsBatchRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? comments = null}) {
-    return _then(
-      AddCommentsBatchRequest(
-        comments: null == comments
-            ? _self.comments
-            : comments // ignore: cast_nullable_to_non_nullable
-                  as List<AddCommentRequest>,
-      ),
-    );
   }
 }

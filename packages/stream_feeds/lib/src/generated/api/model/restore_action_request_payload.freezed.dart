@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$RestoreActionRequestPayload {
   String? get decisionReason;
 
-  /// Create a copy of RestoreActionRequestPayload
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $RestoreActionRequestPayloadCopyWith<RestoreActionRequestPayload> get copyWith =>
-      _$RestoreActionRequestPayloadCopyWithImpl<RestoreActionRequestPayload>(
-        this as RestoreActionRequestPayload,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$RestoreActionRequestPayload {
   @override
   String toString() {
     return 'RestoreActionRequestPayload(decisionReason: $decisionReason)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $RestoreActionRequestPayloadCopyWith<$Res> {
-  factory $RestoreActionRequestPayloadCopyWith(
-    RestoreActionRequestPayload value,
-    $Res Function(RestoreActionRequestPayload) _then,
-  ) = _$RestoreActionRequestPayloadCopyWithImpl;
-  @useResult
-  $Res call({String? decisionReason});
-}
-
-/// @nodoc
-class _$RestoreActionRequestPayloadCopyWithImpl<$Res> implements $RestoreActionRequestPayloadCopyWith<$Res> {
-  _$RestoreActionRequestPayloadCopyWithImpl(this._self, this._then);
-
-  final RestoreActionRequestPayload _self;
-  final $Res Function(RestoreActionRequestPayload) _then;
-
-  /// Create a copy of RestoreActionRequestPayload
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? decisionReason = freezed}) {
-    return _then(
-      RestoreActionRequestPayload(
-        decisionReason: freezed == decisionReason
-            ? _self.decisionReason
-            : decisionReason // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

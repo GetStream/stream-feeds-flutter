@@ -1,3 +1,12 @@
+## Upcoming
+
+### 💥 BREAKING CHANGES
+
+- The generated API models (`ActivityResponse`, `QueryActivitiesResponse`, `AddActivityRequest`, …) no longer have `copyWith`. Construct a new instance instead
+- Generated enum types (`FeedInputVisibility`, `AddActivityRequestVisibility`, …) have a public constructor and no `fromJson`/`toJson`: use `FeedInputVisibility('value')` instead of `FeedInputVisibility.fromJson('value')`
+- `WSEvent.fromJson` returns the event itself and `WSEvent` is sealed, so `.wrapped` is gone
+- `ChannelConfigWithInfoAutomod.aI` is renamed to `ai`
+
 ## 0.6.3
 
 ### ✨ Features

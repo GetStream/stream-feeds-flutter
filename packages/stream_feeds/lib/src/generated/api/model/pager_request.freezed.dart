@@ -17,15 +17,6 @@ mixin _$PagerRequest {
   String? get next;
   String? get prev;
 
-  /// Create a copy of PagerRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $PagerRequestCopyWith<PagerRequest> get copyWith => _$PagerRequestCopyWithImpl<PagerRequest>(
-    this as PagerRequest,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -42,50 +33,5 @@ mixin _$PagerRequest {
   @override
   String toString() {
     return 'PagerRequest(limit: $limit, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $PagerRequestCopyWith<$Res> {
-  factory $PagerRequestCopyWith(
-    PagerRequest value,
-    $Res Function(PagerRequest) _then,
-  ) = _$PagerRequestCopyWithImpl;
-  @useResult
-  $Res call({int? limit, String? next, String? prev});
-}
-
-/// @nodoc
-class _$PagerRequestCopyWithImpl<$Res> implements $PagerRequestCopyWith<$Res> {
-  _$PagerRequestCopyWithImpl(this._self, this._then);
-
-  final PagerRequest _self;
-  final $Res Function(PagerRequest) _then;
-
-  /// Create a copy of PagerRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? limit = freezed,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      PagerRequest(
-        limit: freezed == limit
-            ? _self.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }
