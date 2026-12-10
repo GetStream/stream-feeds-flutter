@@ -8,9 +8,7 @@ part of 'ban_request.dart';
 
 BanRequest _$BanRequestFromJson(Map<String, dynamic> json) => BanRequest(
   channelCid: json['channel_cid'] as String?,
-  deleteMessages: json['delete_messages'] == null
-      ? null
-      : BanRequestDeleteMessages.fromJson(json['delete_messages'] as String),
+  deleteMessages: json['delete_messages'] as BanRequestDeleteMessages?,
   ipBan: json['ip_ban'] as bool?,
   reason: json['reason'] as String?,
   shadow: json['shadow'] as bool?,
@@ -20,7 +18,7 @@ BanRequest _$BanRequestFromJson(Map<String, dynamic> json) => BanRequest(
 
 Map<String, dynamic> _$BanRequestToJson(BanRequest instance) => <String, dynamic>{
   'channel_cid': instance.channelCid,
-  'delete_messages': instance.deleteMessages?.toJson(),
+  'delete_messages': instance.deleteMessages,
   'ip_ban': instance.ipBan,
   'reason': instance.reason,
   'shadow': instance.shadow,

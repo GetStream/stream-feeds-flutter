@@ -16,16 +16,6 @@ mixin _$UpdateBookmarkFolderRequest {
   Map<String, Object?>? get custom;
   String? get name;
 
-  /// Create a copy of UpdateBookmarkFolderRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateBookmarkFolderRequestCopyWith<UpdateBookmarkFolderRequest> get copyWith =>
-      _$UpdateBookmarkFolderRequestCopyWithImpl<UpdateBookmarkFolderRequest>(
-        this as UpdateBookmarkFolderRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$UpdateBookmarkFolderRequest {
   @override
   String toString() {
     return 'UpdateBookmarkFolderRequest(custom: $custom, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateBookmarkFolderRequestCopyWith<$Res> {
-  factory $UpdateBookmarkFolderRequestCopyWith(
-    UpdateBookmarkFolderRequest value,
-    $Res Function(UpdateBookmarkFolderRequest) _then,
-  ) = _$UpdateBookmarkFolderRequestCopyWithImpl;
-  @useResult
-  $Res call({Map<String, Object?>? custom, String? name});
-}
-
-/// @nodoc
-class _$UpdateBookmarkFolderRequestCopyWithImpl<$Res> implements $UpdateBookmarkFolderRequestCopyWith<$Res> {
-  _$UpdateBookmarkFolderRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateBookmarkFolderRequest _self;
-  final $Res Function(UpdateBookmarkFolderRequest) _then;
-
-  /// Create a copy of UpdateBookmarkFolderRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? custom = freezed, Object? name = freezed}) {
-    return _then(
-      UpdateBookmarkFolderRequest(
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

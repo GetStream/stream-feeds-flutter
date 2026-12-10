@@ -116,7 +116,7 @@ ActivityResponse createDefaultActivityResponse({
       (prev, curr) => prev
         ..update(
           curr.type,
-          (it) => it.copyWith(
+          (it) => FeedsReactionGroupResponse(
             count: it.count + 1,
             firstReactionAt: [it.firstReactionAt, curr.createdAt].min,
             lastReactionAt: [it.lastReactionAt, curr.createdAt].max,
@@ -324,7 +324,7 @@ CommentResponse createDefaultCommentResponse({
       (prev, curr) => prev
         ..update(
           curr.type,
-          (it) => it.copyWith(
+          (it) => FeedsReactionGroupResponse(
             count: it.count + 1,
             firstReactionAt: [it.firstReactionAt, curr.createdAt].min,
             lastReactionAt: [it.lastReactionAt, curr.createdAt].max,

@@ -18,16 +18,6 @@ mixin _$SubmitActionResponse {
   String get duration;
   ReviewQueueItemResponse? get item;
 
-  /// Create a copy of SubmitActionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $SubmitActionResponseCopyWith<SubmitActionResponse> get copyWith =>
-      _$SubmitActionResponseCopyWithImpl<SubmitActionResponse>(
-        this as SubmitActionResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -46,60 +36,5 @@ mixin _$SubmitActionResponse {
   @override
   String toString() {
     return 'SubmitActionResponse(appealItem: $appealItem, autoRestoreWarning: $autoRestoreWarning, duration: $duration, item: $item)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $SubmitActionResponseCopyWith<$Res> {
-  factory $SubmitActionResponseCopyWith(
-    SubmitActionResponse value,
-    $Res Function(SubmitActionResponse) _then,
-  ) = _$SubmitActionResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    AppealItemResponse? appealItem,
-    String? autoRestoreWarning,
-    String duration,
-    ReviewQueueItemResponse? item,
-  });
-}
-
-/// @nodoc
-class _$SubmitActionResponseCopyWithImpl<$Res> implements $SubmitActionResponseCopyWith<$Res> {
-  _$SubmitActionResponseCopyWithImpl(this._self, this._then);
-
-  final SubmitActionResponse _self;
-  final $Res Function(SubmitActionResponse) _then;
-
-  /// Create a copy of SubmitActionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? appealItem = freezed,
-    Object? autoRestoreWarning = freezed,
-    Object? duration = null,
-    Object? item = freezed,
-  }) {
-    return _then(
-      SubmitActionResponse(
-        appealItem: freezed == appealItem
-            ? _self.appealItem
-            : appealItem // ignore: cast_nullable_to_non_nullable
-                  as AppealItemResponse?,
-        autoRestoreWarning: freezed == autoRestoreWarning
-            ? _self.autoRestoreWarning
-            : autoRestoreWarning // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        item: freezed == item
-            ? _self.item
-            : item // ignore: cast_nullable_to_non_nullable
-                  as ReviewQueueItemResponse?,
-      ),
-    );
   }
 }

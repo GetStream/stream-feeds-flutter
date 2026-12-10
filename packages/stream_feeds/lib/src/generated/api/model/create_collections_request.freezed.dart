@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$CreateCollectionsRequest {
   List<CollectionRequest> get collections;
 
-  /// Create a copy of CreateCollectionsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $CreateCollectionsRequestCopyWith<CreateCollectionsRequest> get copyWith =>
-      _$CreateCollectionsRequestCopyWithImpl<CreateCollectionsRequest>(
-        this as CreateCollectionsRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,38 +35,5 @@ mixin _$CreateCollectionsRequest {
   @override
   String toString() {
     return 'CreateCollectionsRequest(collections: $collections)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $CreateCollectionsRequestCopyWith<$Res> {
-  factory $CreateCollectionsRequestCopyWith(
-    CreateCollectionsRequest value,
-    $Res Function(CreateCollectionsRequest) _then,
-  ) = _$CreateCollectionsRequestCopyWithImpl;
-  @useResult
-  $Res call({List<CollectionRequest> collections});
-}
-
-/// @nodoc
-class _$CreateCollectionsRequestCopyWithImpl<$Res> implements $CreateCollectionsRequestCopyWith<$Res> {
-  _$CreateCollectionsRequestCopyWithImpl(this._self, this._then);
-
-  final CreateCollectionsRequest _self;
-  final $Res Function(CreateCollectionsRequest) _then;
-
-  /// Create a copy of CreateCollectionsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? collections = null}) {
-    return _then(
-      CreateCollectionsRequest(
-        collections: null == collections
-            ? _self.collections
-            : collections // ignore: cast_nullable_to_non_nullable
-                  as List<CollectionRequest>,
-      ),
-    );
   }
 }

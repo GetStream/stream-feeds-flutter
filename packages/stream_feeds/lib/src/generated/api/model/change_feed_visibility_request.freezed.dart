@@ -16,16 +16,6 @@ mixin _$ChangeFeedVisibilityRequest {
   ChangeFeedVisibilityRequestPendingFollowsAction? get pendingFollowsAction;
   ChangeFeedVisibilityRequestVisibility get visibility;
 
-  /// Create a copy of ChangeFeedVisibilityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $ChangeFeedVisibilityRequestCopyWith<ChangeFeedVisibilityRequest> get copyWith =>
-      _$ChangeFeedVisibilityRequestCopyWithImpl<ChangeFeedVisibilityRequest>(
-        this as ChangeFeedVisibilityRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -42,48 +32,5 @@ mixin _$ChangeFeedVisibilityRequest {
   @override
   String toString() {
     return 'ChangeFeedVisibilityRequest(pendingFollowsAction: $pendingFollowsAction, visibility: $visibility)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $ChangeFeedVisibilityRequestCopyWith<$Res> {
-  factory $ChangeFeedVisibilityRequestCopyWith(
-    ChangeFeedVisibilityRequest value,
-    $Res Function(ChangeFeedVisibilityRequest) _then,
-  ) = _$ChangeFeedVisibilityRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    ChangeFeedVisibilityRequestPendingFollowsAction? pendingFollowsAction,
-    ChangeFeedVisibilityRequestVisibility visibility,
-  });
-}
-
-/// @nodoc
-class _$ChangeFeedVisibilityRequestCopyWithImpl<$Res> implements $ChangeFeedVisibilityRequestCopyWith<$Res> {
-  _$ChangeFeedVisibilityRequestCopyWithImpl(this._self, this._then);
-
-  final ChangeFeedVisibilityRequest _self;
-  final $Res Function(ChangeFeedVisibilityRequest) _then;
-
-  /// Create a copy of ChangeFeedVisibilityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? pendingFollowsAction = freezed,
-    Object? visibility = null,
-  }) {
-    return _then(
-      ChangeFeedVisibilityRequest(
-        pendingFollowsAction: freezed == pendingFollowsAction
-            ? _self.pendingFollowsAction
-            : pendingFollowsAction // ignore: cast_nullable_to_non_nullable
-                  as ChangeFeedVisibilityRequestPendingFollowsAction?,
-        visibility: null == visibility
-            ? _self.visibility
-            : visibility // ignore: cast_nullable_to_non_nullable
-                  as ChangeFeedVisibilityRequestVisibility,
-      ),
-    );
   }
 }

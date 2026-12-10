@@ -16,16 +16,6 @@ mixin _$GetBlockedUsersResponse {
   List<BlockedUserResponse> get blocks;
   String get duration;
 
-  /// Create a copy of GetBlockedUsersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetBlockedUsersResponseCopyWith<GetBlockedUsersResponse> get copyWith =>
-      _$GetBlockedUsersResponseCopyWithImpl<GetBlockedUsersResponse>(
-        this as GetBlockedUsersResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$GetBlockedUsersResponse {
   @override
   String toString() {
     return 'GetBlockedUsersResponse(blocks: $blocks, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetBlockedUsersResponseCopyWith<$Res> {
-  factory $GetBlockedUsersResponseCopyWith(
-    GetBlockedUsersResponse value,
-    $Res Function(GetBlockedUsersResponse) _then,
-  ) = _$GetBlockedUsersResponseCopyWithImpl;
-  @useResult
-  $Res call({List<BlockedUserResponse> blocks, String duration});
-}
-
-/// @nodoc
-class _$GetBlockedUsersResponseCopyWithImpl<$Res> implements $GetBlockedUsersResponseCopyWith<$Res> {
-  _$GetBlockedUsersResponseCopyWithImpl(this._self, this._then);
-
-  final GetBlockedUsersResponse _self;
-  final $Res Function(GetBlockedUsersResponse) _then;
-
-  /// Create a copy of GetBlockedUsersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? blocks = null, Object? duration = null}) {
-    return _then(
-      GetBlockedUsersResponse(
-        blocks: null == blocks
-            ? _self.blocks
-            : blocks // ignore: cast_nullable_to_non_nullable
-                  as List<BlockedUserResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

@@ -22,16 +22,6 @@ mixin _$FeedsPreferencesResponse {
   String? get mention;
   String? get reaction;
 
-  /// Create a copy of FeedsPreferencesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FeedsPreferencesResponseCopyWith<FeedsPreferencesResponse> get copyWith =>
-      _$FeedsPreferencesResponseCopyWithImpl<FeedsPreferencesResponse>(
-        this as FeedsPreferencesResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -66,84 +56,5 @@ mixin _$FeedsPreferencesResponse {
   @override
   String toString() {
     return 'FeedsPreferencesResponse(comment: $comment, commentMention: $commentMention, commentReaction: $commentReaction, commentReply: $commentReply, customActivityTypes: $customActivityTypes, follow: $follow, mention: $mention, reaction: $reaction)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FeedsPreferencesResponseCopyWith<$Res> {
-  factory $FeedsPreferencesResponseCopyWith(
-    FeedsPreferencesResponse value,
-    $Res Function(FeedsPreferencesResponse) _then,
-  ) = _$FeedsPreferencesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String? comment,
-    String? commentMention,
-    String? commentReaction,
-    String? commentReply,
-    Map<String, String>? customActivityTypes,
-    String? follow,
-    String? mention,
-    String? reaction,
-  });
-}
-
-/// @nodoc
-class _$FeedsPreferencesResponseCopyWithImpl<$Res> implements $FeedsPreferencesResponseCopyWith<$Res> {
-  _$FeedsPreferencesResponseCopyWithImpl(this._self, this._then);
-
-  final FeedsPreferencesResponse _self;
-  final $Res Function(FeedsPreferencesResponse) _then;
-
-  /// Create a copy of FeedsPreferencesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? comment = freezed,
-    Object? commentMention = freezed,
-    Object? commentReaction = freezed,
-    Object? commentReply = freezed,
-    Object? customActivityTypes = freezed,
-    Object? follow = freezed,
-    Object? mention = freezed,
-    Object? reaction = freezed,
-  }) {
-    return _then(
-      FeedsPreferencesResponse(
-        comment: freezed == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        commentMention: freezed == commentMention
-            ? _self.commentMention
-            : commentMention // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        commentReaction: freezed == commentReaction
-            ? _self.commentReaction
-            : commentReaction // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        commentReply: freezed == commentReply
-            ? _self.commentReply
-            : commentReply // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        customActivityTypes: freezed == customActivityTypes
-            ? _self.customActivityTypes
-            : customActivityTypes // ignore: cast_nullable_to_non_nullable
-                  as Map<String, String>?,
-        follow: freezed == follow
-            ? _self.follow
-            : follow // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        mention: freezed == mention
-            ? _self.mention
-            : mention // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reaction: freezed == reaction
-            ? _self.reaction
-            : reaction // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

@@ -24,15 +24,6 @@ mixin _$FollowResponse {
   FeedResponse get targetFeed;
   DateTime get updatedAt;
 
-  /// Create a copy of FollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FollowResponseCopyWith<FollowResponse> get copyWith => _$FollowResponseCopyWithImpl<FollowResponse>(
-    this as FollowResponse,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -68,96 +59,5 @@ mixin _$FollowResponse {
   @override
   String toString() {
     return 'FollowResponse(createdAt: $createdAt, custom: $custom, followerRole: $followerRole, pushPreference: $pushPreference, requestAcceptedAt: $requestAcceptedAt, requestRejectedAt: $requestRejectedAt, sourceFeed: $sourceFeed, status: $status, targetFeed: $targetFeed, updatedAt: $updatedAt)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FollowResponseCopyWith<$Res> {
-  factory $FollowResponseCopyWith(
-    FollowResponse value,
-    $Res Function(FollowResponse) _then,
-  ) = _$FollowResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime createdAt,
-    Map<String, Object?>? custom,
-    String followerRole,
-    FollowResponsePushPreference pushPreference,
-    DateTime? requestAcceptedAt,
-    DateTime? requestRejectedAt,
-    FeedResponse sourceFeed,
-    FollowResponseStatus status,
-    FeedResponse targetFeed,
-    DateTime updatedAt,
-  });
-}
-
-/// @nodoc
-class _$FollowResponseCopyWithImpl<$Res> implements $FollowResponseCopyWith<$Res> {
-  _$FollowResponseCopyWithImpl(this._self, this._then);
-
-  final FollowResponse _self;
-  final $Res Function(FollowResponse) _then;
-
-  /// Create a copy of FollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdAt = null,
-    Object? custom = freezed,
-    Object? followerRole = null,
-    Object? pushPreference = null,
-    Object? requestAcceptedAt = freezed,
-    Object? requestRejectedAt = freezed,
-    Object? sourceFeed = null,
-    Object? status = null,
-    Object? targetFeed = null,
-    Object? updatedAt = null,
-  }) {
-    return _then(
-      FollowResponse(
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        followerRole: null == followerRole
-            ? _self.followerRole
-            : followerRole // ignore: cast_nullable_to_non_nullable
-                  as String,
-        pushPreference: null == pushPreference
-            ? _self.pushPreference
-            : pushPreference // ignore: cast_nullable_to_non_nullable
-                  as FollowResponsePushPreference,
-        requestAcceptedAt: freezed == requestAcceptedAt
-            ? _self.requestAcceptedAt
-            : requestAcceptedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        requestRejectedAt: freezed == requestRejectedAt
-            ? _self.requestRejectedAt
-            : requestRejectedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        sourceFeed: null == sourceFeed
-            ? _self.sourceFeed
-            : sourceFeed // ignore: cast_nullable_to_non_nullable
-                  as FeedResponse,
-        status: null == status
-            ? _self.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as FollowResponseStatus,
-        targetFeed: null == targetFeed
-            ? _self.targetFeed
-            : targetFeed // ignore: cast_nullable_to_non_nullable
-                  as FeedResponse,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
   }
 }

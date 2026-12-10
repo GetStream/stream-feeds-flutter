@@ -20,16 +20,6 @@ mixin _$QueryActivitiesRequest {
   String? get prev;
   List<SortParamRequest>? get sort;
 
-  /// Create a copy of QueryActivitiesRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryActivitiesRequestCopyWith<QueryActivitiesRequest> get copyWith =>
-      _$QueryActivitiesRequestCopyWithImpl<QueryActivitiesRequest>(
-        this as QueryActivitiesRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -57,72 +47,5 @@ mixin _$QueryActivitiesRequest {
   @override
   String toString() {
     return 'QueryActivitiesRequest(enrichOwnFields: $enrichOwnFields, filter: $filter, limit: $limit, next: $next, prev: $prev, sort: $sort)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryActivitiesRequestCopyWith<$Res> {
-  factory $QueryActivitiesRequestCopyWith(
-    QueryActivitiesRequest value,
-    $Res Function(QueryActivitiesRequest) _then,
-  ) = _$QueryActivitiesRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? enrichOwnFields,
-    Map<String, Object?>? filter,
-    int? limit,
-    String? next,
-    String? prev,
-    List<SortParamRequest>? sort,
-  });
-}
-
-/// @nodoc
-class _$QueryActivitiesRequestCopyWithImpl<$Res> implements $QueryActivitiesRequestCopyWith<$Res> {
-  _$QueryActivitiesRequestCopyWithImpl(this._self, this._then);
-
-  final QueryActivitiesRequest _self;
-  final $Res Function(QueryActivitiesRequest) _then;
-
-  /// Create a copy of QueryActivitiesRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? enrichOwnFields = freezed,
-    Object? filter = freezed,
-    Object? limit = freezed,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? sort = freezed,
-  }) {
-    return _then(
-      QueryActivitiesRequest(
-        enrichOwnFields: freezed == enrichOwnFields
-            ? _self.enrichOwnFields
-            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        filter: freezed == filter
-            ? _self.filter
-            : filter // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        limit: freezed == limit
-            ? _self.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        sort: freezed == sort
-            ? _self.sort
-            : sort // ignore: cast_nullable_to_non_nullable
-                  as List<SortParamRequest>?,
-      ),
-    );
   }
 }

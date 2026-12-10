@@ -188,12 +188,12 @@ extension FeedAddActivityRequestMapper on FeedAddActivityRequest {
       mentionedUserIds: mentionedUserIds,
       parentId: parentId,
       pollId: pollId,
-      restrictReplies: restrictReplies?.let(AddActivityRequestRestrictReplies.fromJson),
+      restrictReplies: restrictReplies?.let(AddActivityRequestRestrictReplies.new),
       searchData: searchData,
       skipEnrichUrl: skipEnrichUrl,
       skipPush: skipPush,
       text: text,
-      visibility: visibility?.let(AddActivityRequestVisibility.fromJson),
+      visibility: visibility?.let(AddActivityRequestVisibility.new),
       visibilityTag: visibilityTag,
     );
   }

@@ -28,11 +28,21 @@ abstract interface class DefaultApi {
   // the factory redirects there.
   const DefaultApi._();
 
+  Future<Result<AcceptFeedMemberInviteResponse>> acceptFeedMemberInvite({
+    required String feedId,
+    required String feedGroupId,
+  }) => _acceptFeedMemberInvite(
+    feedId: feedId,
+    feedGroupId: feedGroupId,
+    body: const <String, Object?>{},
+  );
+
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/members/accept')
-  Future<Result<AcceptFeedMemberInviteResponse>> acceptFeedMemberInvite({
+  Future<Result<AcceptFeedMemberInviteResponse>> _acceptFeedMemberInvite({
     @Path('feed_id') required String feedId,
     @Path('feed_group_id') required String feedGroupId,
+    @Body() required Map<String, Object?> body,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -352,10 +362,18 @@ abstract interface class DefaultApi {
     @Path('vote_id') required String voteId,
   });
 
+  Future<Result<QueueResponse>> deleteQueue({
+    required String id,
+  }) => _deleteQueue(
+    id: id,
+    body: const <String, Object?>{},
+  );
+
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/moderation/queues/{id}/delete')
-  Future<Result<QueueResponse>> deleteQueue({
+  Future<Result<QueueResponse>> _deleteQueue({
     @Path('id') required String id,
+    @Body() required Map<String, Object?> body,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -774,11 +792,21 @@ abstract interface class DefaultApi {
     @Query('collection_refs') List<String>? collectionRefs,
   });
 
+  Future<Result<RejectFeedMemberInviteResponse>> rejectFeedMemberInvite({
+    required String feedGroupId,
+    required String feedId,
+  }) => _rejectFeedMemberInvite(
+    feedGroupId: feedGroupId,
+    feedId: feedId,
+    body: const <String, Object?>{},
+  );
+
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/members/reject')
-  Future<Result<RejectFeedMemberInviteResponse>> rejectFeedMemberInvite({
+  Future<Result<RejectFeedMemberInviteResponse>> _rejectFeedMemberInvite({
     @Path('feed_group_id') required String feedGroupId,
     @Path('feed_id') required String feedId,
+    @Body() required Map<String, Object?> body,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -794,17 +822,35 @@ abstract interface class DefaultApi {
     @Body() required RemoveUserGroupMembersRequest removeUserGroupMembersRequest,
   });
 
+  Future<Result<RestoreActivityResponse>> restoreActivity({
+    required String id,
+    bool? enrichOwnFields,
+  }) => _restoreActivity(
+    id: id,
+    enrichOwnFields: enrichOwnFields,
+    body: const <String, Object?>{},
+  );
+
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/feeds/activities/{id}/restore')
-  Future<Result<RestoreActivityResponse>> restoreActivity({
+  Future<Result<RestoreActivityResponse>> _restoreActivity({
     @Path('id') required String id,
     @Query('enrich_own_fields') bool? enrichOwnFields,
+    @Body() required Map<String, Object?> body,
   });
+
+  Future<Result<RestoreCommentResponse>> restoreComment({
+    required String id,
+  }) => _restoreComment(
+    id: id,
+    body: const <String, Object?>{},
+  );
 
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/feeds/comments/{id}/restore')
-  Future<Result<RestoreCommentResponse>> restoreComment({
+  Future<Result<RestoreCommentResponse>> _restoreComment({
     @Path('id') required String id,
+    @Body() required Map<String, Object?> body,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -860,11 +906,21 @@ abstract interface class DefaultApi {
     @Body() required TranslateCommentRequest translateCommentRequest,
   });
 
+  Future<Result<UnbanResponse>> unban({
+    required String targetUserId,
+    String? channelCid,
+  }) => _unban(
+    targetUserId: targetUserId,
+    channelCid: channelCid,
+    body: const <String, Object?>{},
+  );
+
   @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/moderation/unban')
-  Future<Result<UnbanResponse>> unban({
+  Future<Result<UnbanResponse>> _unban({
     @Query('target_user_id') required String targetUserId,
     @Query('channel_cid') String? channelCid,
+    @Body() required Map<String, Object?> body,
   });
 
   @UseCallAdapter(_ResultCallAdapter)

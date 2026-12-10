@@ -17,16 +17,6 @@ mixin _$DeleteCommentResponse {
   CommentResponse get comment;
   String get duration;
 
-  /// Create a copy of DeleteCommentResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $DeleteCommentResponseCopyWith<DeleteCommentResponse> get copyWith =>
-      _$DeleteCommentResponseCopyWithImpl<DeleteCommentResponse>(
-        this as DeleteCommentResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -43,54 +33,5 @@ mixin _$DeleteCommentResponse {
   @override
   String toString() {
     return 'DeleteCommentResponse(activity: $activity, comment: $comment, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $DeleteCommentResponseCopyWith<$Res> {
-  factory $DeleteCommentResponseCopyWith(
-    DeleteCommentResponse value,
-    $Res Function(DeleteCommentResponse) _then,
-  ) = _$DeleteCommentResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    ActivityResponse activity,
-    CommentResponse comment,
-    String duration,
-  });
-}
-
-/// @nodoc
-class _$DeleteCommentResponseCopyWithImpl<$Res> implements $DeleteCommentResponseCopyWith<$Res> {
-  _$DeleteCommentResponseCopyWithImpl(this._self, this._then);
-
-  final DeleteCommentResponse _self;
-  final $Res Function(DeleteCommentResponse) _then;
-
-  /// Create a copy of DeleteCommentResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activity = null,
-    Object? comment = null,
-    Object? duration = null,
-  }) {
-    return _then(
-      DeleteCommentResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        comment: null == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as CommentResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

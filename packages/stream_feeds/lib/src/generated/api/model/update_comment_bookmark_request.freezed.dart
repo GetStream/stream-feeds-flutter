@@ -18,16 +18,6 @@ mixin _$UpdateCommentBookmarkRequest {
   AddFolderRequest? get newFolder;
   String? get newFolderId;
 
-  /// Create a copy of UpdateCommentBookmarkRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateCommentBookmarkRequestCopyWith<UpdateCommentBookmarkRequest> get copyWith =>
-      _$UpdateCommentBookmarkRequestCopyWithImpl<UpdateCommentBookmarkRequest>(
-        this as UpdateCommentBookmarkRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$UpdateCommentBookmarkRequest {
   @override
   String toString() {
     return 'UpdateCommentBookmarkRequest(custom: $custom, folderId: $folderId, newFolder: $newFolder, newFolderId: $newFolderId)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateCommentBookmarkRequestCopyWith<$Res> {
-  factory $UpdateCommentBookmarkRequestCopyWith(
-    UpdateCommentBookmarkRequest value,
-    $Res Function(UpdateCommentBookmarkRequest) _then,
-  ) = _$UpdateCommentBookmarkRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    Map<String, Object?>? custom,
-    String? folderId,
-    AddFolderRequest? newFolder,
-    String? newFolderId,
-  });
-}
-
-/// @nodoc
-class _$UpdateCommentBookmarkRequestCopyWithImpl<$Res> implements $UpdateCommentBookmarkRequestCopyWith<$Res> {
-  _$UpdateCommentBookmarkRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateCommentBookmarkRequest _self;
-  final $Res Function(UpdateCommentBookmarkRequest) _then;
-
-  /// Create a copy of UpdateCommentBookmarkRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? custom = freezed,
-    Object? folderId = freezed,
-    Object? newFolder = freezed,
-    Object? newFolderId = freezed,
-  }) {
-    return _then(
-      UpdateCommentBookmarkRequest(
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        folderId: freezed == folderId
-            ? _self.folderId
-            : folderId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        newFolder: freezed == newFolder
-            ? _self.newFolder
-            : newFolder // ignore: cast_nullable_to_non_nullable
-                  as AddFolderRequest?,
-        newFolderId: freezed == newFolderId
-            ? _self.newFolderId
-            : newFolderId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

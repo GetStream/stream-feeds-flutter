@@ -20,16 +20,6 @@ mixin _$NotificationStatusResponse {
   int get unread;
   int get unseen;
 
-  /// Create a copy of NotificationStatusResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $NotificationStatusResponseCopyWith<NotificationStatusResponse> get copyWith =>
-      _$NotificationStatusResponseCopyWithImpl<NotificationStatusResponse>(
-        this as NotificationStatusResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -63,72 +53,5 @@ mixin _$NotificationStatusResponse {
   @override
   String toString() {
     return 'NotificationStatusResponse(lastReadAt: $lastReadAt, lastSeenAt: $lastSeenAt, readActivities: $readActivities, seenActivities: $seenActivities, unread: $unread, unseen: $unseen)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $NotificationStatusResponseCopyWith<$Res> {
-  factory $NotificationStatusResponseCopyWith(
-    NotificationStatusResponse value,
-    $Res Function(NotificationStatusResponse) _then,
-  ) = _$NotificationStatusResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime? lastReadAt,
-    DateTime? lastSeenAt,
-    List<String>? readActivities,
-    List<String>? seenActivities,
-    int unread,
-    int unseen,
-  });
-}
-
-/// @nodoc
-class _$NotificationStatusResponseCopyWithImpl<$Res> implements $NotificationStatusResponseCopyWith<$Res> {
-  _$NotificationStatusResponseCopyWithImpl(this._self, this._then);
-
-  final NotificationStatusResponse _self;
-  final $Res Function(NotificationStatusResponse) _then;
-
-  /// Create a copy of NotificationStatusResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? lastReadAt = freezed,
-    Object? lastSeenAt = freezed,
-    Object? readActivities = freezed,
-    Object? seenActivities = freezed,
-    Object? unread = null,
-    Object? unseen = null,
-  }) {
-    return _then(
-      NotificationStatusResponse(
-        lastReadAt: freezed == lastReadAt
-            ? _self.lastReadAt
-            : lastReadAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        lastSeenAt: freezed == lastSeenAt
-            ? _self.lastSeenAt
-            : lastSeenAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        readActivities: freezed == readActivities
-            ? _self.readActivities
-            : readActivities // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        seenActivities: freezed == seenActivities
-            ? _self.seenActivities
-            : seenActivities // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        unread: null == unread
-            ? _self.unread
-            : unread // ignore: cast_nullable_to_non_nullable
-                  as int,
-        unseen: null == unseen
-            ? _self.unseen
-            : unseen // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
   }
 }

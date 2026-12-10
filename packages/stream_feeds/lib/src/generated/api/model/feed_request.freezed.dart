@@ -24,13 +24,6 @@ mixin _$FeedRequest {
   String? get name;
   FeedRequestVisibility? get visibility;
 
-  /// Create a copy of FeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FeedRequestCopyWith<FeedRequest> get copyWith =>
-      _$FeedRequestCopyWithImpl<FeedRequest>(this as FeedRequest, _$identity);
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -69,96 +62,5 @@ mixin _$FeedRequest {
   @override
   String toString() {
     return 'FeedRequest(createdById: $createdById, custom: $custom, description: $description, feedGroupId: $feedGroupId, feedId: $feedId, filterTags: $filterTags, location: $location, members: $members, name: $name, visibility: $visibility)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FeedRequestCopyWith<$Res> {
-  factory $FeedRequestCopyWith(
-    FeedRequest value,
-    $Res Function(FeedRequest) _then,
-  ) = _$FeedRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    String? createdById,
-    Map<String, Object?>? custom,
-    String? description,
-    String feedGroupId,
-    String feedId,
-    List<String>? filterTags,
-    Location? location,
-    List<FeedMemberRequest>? members,
-    String? name,
-    FeedRequestVisibility? visibility,
-  });
-}
-
-/// @nodoc
-class _$FeedRequestCopyWithImpl<$Res> implements $FeedRequestCopyWith<$Res> {
-  _$FeedRequestCopyWithImpl(this._self, this._then);
-
-  final FeedRequest _self;
-  final $Res Function(FeedRequest) _then;
-
-  /// Create a copy of FeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdById = freezed,
-    Object? custom = freezed,
-    Object? description = freezed,
-    Object? feedGroupId = null,
-    Object? feedId = null,
-    Object? filterTags = freezed,
-    Object? location = freezed,
-    Object? members = freezed,
-    Object? name = freezed,
-    Object? visibility = freezed,
-  }) {
-    return _then(
-      FeedRequest(
-        createdById: freezed == createdById
-            ? _self.createdById
-            : createdById // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        feedGroupId: null == feedGroupId
-            ? _self.feedGroupId
-            : feedGroupId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        feedId: null == feedId
-            ? _self.feedId
-            : feedId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        filterTags: freezed == filterTags
-            ? _self.filterTags
-            : filterTags // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        location: freezed == location
-            ? _self.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as Location?,
-        members: freezed == members
-            ? _self.members
-            : members // ignore: cast_nullable_to_non_nullable
-                  as List<FeedMemberRequest>?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        visibility: freezed == visibility
-            ? _self.visibility
-            : visibility // ignore: cast_nullable_to_non_nullable
-                  as FeedRequestVisibility?,
-      ),
-    );
   }
 }

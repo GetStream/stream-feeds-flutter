@@ -20,16 +20,6 @@ mixin _$BatchQueryCommentReactionsRequest {
   String? get prev;
   List<SortParamRequest>? get sort;
 
-  /// Create a copy of BatchQueryCommentReactionsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $BatchQueryCommentReactionsRequestCopyWith<BatchQueryCommentReactionsRequest> get copyWith =>
-      _$BatchQueryCommentReactionsRequestCopyWithImpl<BatchQueryCommentReactionsRequest>(
-        this as BatchQueryCommentReactionsRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -60,73 +50,5 @@ mixin _$BatchQueryCommentReactionsRequest {
   @override
   String toString() {
     return 'BatchQueryCommentReactionsRequest(commentIds: $commentIds, filter: $filter, limit: $limit, next: $next, prev: $prev, sort: $sort)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $BatchQueryCommentReactionsRequestCopyWith<$Res> {
-  factory $BatchQueryCommentReactionsRequestCopyWith(
-    BatchQueryCommentReactionsRequest value,
-    $Res Function(BatchQueryCommentReactionsRequest) _then,
-  ) = _$BatchQueryCommentReactionsRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    List<String> commentIds,
-    Map<String, Object?>? filter,
-    int? limit,
-    String? next,
-    String? prev,
-    List<SortParamRequest>? sort,
-  });
-}
-
-/// @nodoc
-class _$BatchQueryCommentReactionsRequestCopyWithImpl<$Res>
-    implements $BatchQueryCommentReactionsRequestCopyWith<$Res> {
-  _$BatchQueryCommentReactionsRequestCopyWithImpl(this._self, this._then);
-
-  final BatchQueryCommentReactionsRequest _self;
-  final $Res Function(BatchQueryCommentReactionsRequest) _then;
-
-  /// Create a copy of BatchQueryCommentReactionsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? commentIds = null,
-    Object? filter = freezed,
-    Object? limit = freezed,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? sort = freezed,
-  }) {
-    return _then(
-      BatchQueryCommentReactionsRequest(
-        commentIds: null == commentIds
-            ? _self.commentIds
-            : commentIds // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        filter: freezed == filter
-            ? _self.filter
-            : filter // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        limit: freezed == limit
-            ? _self.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        sort: freezed == sort
-            ? _self.sort
-            : sort // ignore: cast_nullable_to_non_nullable
-                  as List<SortParamRequest>?,
-      ),
-    );
   }
 }

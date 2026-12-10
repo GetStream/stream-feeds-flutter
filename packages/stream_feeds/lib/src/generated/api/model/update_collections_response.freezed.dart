@@ -16,16 +16,6 @@ mixin _$UpdateCollectionsResponse {
   List<CollectionResponse> get collections;
   String get duration;
 
-  /// Create a copy of UpdateCollectionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateCollectionsResponseCopyWith<UpdateCollectionsResponse> get copyWith =>
-      _$UpdateCollectionsResponseCopyWithImpl<UpdateCollectionsResponse>(
-        this as UpdateCollectionsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -48,42 +38,5 @@ mixin _$UpdateCollectionsResponse {
   @override
   String toString() {
     return 'UpdateCollectionsResponse(collections: $collections, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateCollectionsResponseCopyWith<$Res> {
-  factory $UpdateCollectionsResponseCopyWith(
-    UpdateCollectionsResponse value,
-    $Res Function(UpdateCollectionsResponse) _then,
-  ) = _$UpdateCollectionsResponseCopyWithImpl;
-  @useResult
-  $Res call({List<CollectionResponse> collections, String duration});
-}
-
-/// @nodoc
-class _$UpdateCollectionsResponseCopyWithImpl<$Res> implements $UpdateCollectionsResponseCopyWith<$Res> {
-  _$UpdateCollectionsResponseCopyWithImpl(this._self, this._then);
-
-  final UpdateCollectionsResponse _self;
-  final $Res Function(UpdateCollectionsResponse) _then;
-
-  /// Create a copy of UpdateCollectionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? collections = null, Object? duration = null}) {
-    return _then(
-      UpdateCollectionsResponse(
-        collections: null == collections
-            ? _self.collections
-            : collections // ignore: cast_nullable_to_non_nullable
-                  as List<CollectionResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

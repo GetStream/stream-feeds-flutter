@@ -712,7 +712,7 @@ class Feed with Disposable {
     final request = api.FollowRequest(
       createNotificationActivity: createNotificationActivity,
       custom: custom,
-      pushPreference: pushPreference?.let(api.FollowRequestPushPreference.fromJson),
+      pushPreference: pushPreference?.let(api.FollowRequestPushPreference.new),
       source: query.fid.rawValue,
       target: targetFid.rawValue,
     );

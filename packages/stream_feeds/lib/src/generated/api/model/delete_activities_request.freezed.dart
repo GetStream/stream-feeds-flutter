@@ -17,16 +17,6 @@ mixin _$DeleteActivitiesRequest {
   bool? get hardDelete;
   List<String> get ids;
 
-  /// Create a copy of DeleteActivitiesRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $DeleteActivitiesRequestCopyWith<DeleteActivitiesRequest> get copyWith =>
-      _$DeleteActivitiesRequestCopyWithImpl<DeleteActivitiesRequest>(
-        this as DeleteActivitiesRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -52,54 +42,5 @@ mixin _$DeleteActivitiesRequest {
   @override
   String toString() {
     return 'DeleteActivitiesRequest(deleteNotificationActivity: $deleteNotificationActivity, hardDelete: $hardDelete, ids: $ids)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $DeleteActivitiesRequestCopyWith<$Res> {
-  factory $DeleteActivitiesRequestCopyWith(
-    DeleteActivitiesRequest value,
-    $Res Function(DeleteActivitiesRequest) _then,
-  ) = _$DeleteActivitiesRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? deleteNotificationActivity,
-    bool? hardDelete,
-    List<String> ids,
-  });
-}
-
-/// @nodoc
-class _$DeleteActivitiesRequestCopyWithImpl<$Res> implements $DeleteActivitiesRequestCopyWith<$Res> {
-  _$DeleteActivitiesRequestCopyWithImpl(this._self, this._then);
-
-  final DeleteActivitiesRequest _self;
-  final $Res Function(DeleteActivitiesRequest) _then;
-
-  /// Create a copy of DeleteActivitiesRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? deleteNotificationActivity = freezed,
-    Object? hardDelete = freezed,
-    Object? ids = null,
-  }) {
-    return _then(
-      DeleteActivitiesRequest(
-        deleteNotificationActivity: freezed == deleteNotificationActivity
-            ? _self.deleteNotificationActivity
-            : deleteNotificationActivity // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        hardDelete: freezed == hardDelete
-            ? _self.hardDelete
-            : hardDelete // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        ids: null == ids
-            ? _self.ids
-            : ids // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-      ),
-    );
   }
 }

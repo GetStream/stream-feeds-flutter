@@ -18,16 +18,6 @@ mixin _$IPFlagCountRuleParameters {
   int? get threshold;
   String? get timeWindow;
 
-  /// Create a copy of IPFlagCountRuleParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $IPFlagCountRuleParametersCopyWith<IPFlagCountRuleParameters> get copyWith =>
-      _$IPFlagCountRuleParametersCopyWithImpl<IPFlagCountRuleParameters>(
-        this as IPFlagCountRuleParameters,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$IPFlagCountRuleParameters {
   @override
   String toString() {
     return 'IPFlagCountRuleParameters(harmLabels: $harmLabels, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $IPFlagCountRuleParametersCopyWith<$Res> {
-  factory $IPFlagCountRuleParametersCopyWith(
-    IPFlagCountRuleParameters value,
-    $Res Function(IPFlagCountRuleParameters) _then,
-  ) = _$IPFlagCountRuleParametersCopyWithImpl;
-  @useResult
-  $Res call({
-    List<String>? harmLabels,
-    String? severity,
-    int? threshold,
-    String? timeWindow,
-  });
-}
-
-/// @nodoc
-class _$IPFlagCountRuleParametersCopyWithImpl<$Res> implements $IPFlagCountRuleParametersCopyWith<$Res> {
-  _$IPFlagCountRuleParametersCopyWithImpl(this._self, this._then);
-
-  final IPFlagCountRuleParameters _self;
-  final $Res Function(IPFlagCountRuleParameters) _then;
-
-  /// Create a copy of IPFlagCountRuleParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? harmLabels = freezed,
-    Object? severity = freezed,
-    Object? threshold = freezed,
-    Object? timeWindow = freezed,
-  }) {
-    return _then(
-      IPFlagCountRuleParameters(
-        harmLabels: freezed == harmLabels
-            ? _self.harmLabels
-            : harmLabels // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        severity: freezed == severity
-            ? _self.severity
-            : severity // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        threshold: freezed == threshold
-            ? _self.threshold
-            : threshold // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        timeWindow: freezed == timeWindow
-            ? _self.timeWindow
-            : timeWindow // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

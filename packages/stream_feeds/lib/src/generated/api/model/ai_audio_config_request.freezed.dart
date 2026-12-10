@@ -16,16 +16,6 @@ mixin _$AIAudioConfigRequest {
   String? get profile;
   List<BodyguardRule>? get rules;
 
-  /// Create a copy of AIAudioConfigRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AIAudioConfigRequestCopyWith<AIAudioConfigRequest> get copyWith =>
-      _$AIAudioConfigRequestCopyWithImpl<AIAudioConfigRequest>(
-        this as AIAudioConfigRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$AIAudioConfigRequest {
   @override
   String toString() {
     return 'AIAudioConfigRequest(profile: $profile, rules: $rules)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AIAudioConfigRequestCopyWith<$Res> {
-  factory $AIAudioConfigRequestCopyWith(
-    AIAudioConfigRequest value,
-    $Res Function(AIAudioConfigRequest) _then,
-  ) = _$AIAudioConfigRequestCopyWithImpl;
-  @useResult
-  $Res call({String? profile, List<BodyguardRule>? rules});
-}
-
-/// @nodoc
-class _$AIAudioConfigRequestCopyWithImpl<$Res> implements $AIAudioConfigRequestCopyWith<$Res> {
-  _$AIAudioConfigRequestCopyWithImpl(this._self, this._then);
-
-  final AIAudioConfigRequest _self;
-  final $Res Function(AIAudioConfigRequest) _then;
-
-  /// Create a copy of AIAudioConfigRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? profile = freezed, Object? rules = freezed}) {
-    return _then(
-      AIAudioConfigRequest(
-        profile: freezed == profile
-            ? _self.profile
-            : profile // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        rules: freezed == rules
-            ? _self.rules
-            : rules // ignore: cast_nullable_to_non_nullable
-                  as List<BodyguardRule>?,
-      ),
-    );
   }
 }
