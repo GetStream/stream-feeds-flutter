@@ -19,16 +19,6 @@ mixin _$UpdateFeedMembersRequest {
   UpdateFeedMembersRequestOperation get operation;
   String? get prev;
 
-  /// Create a copy of UpdateFeedMembersRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateFeedMembersRequestCopyWith<UpdateFeedMembersRequest> get copyWith =>
-      _$UpdateFeedMembersRequestCopyWithImpl<UpdateFeedMembersRequest>(
-        this as UpdateFeedMembersRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,66 +44,5 @@ mixin _$UpdateFeedMembersRequest {
   @override
   String toString() {
     return 'UpdateFeedMembersRequest(limit: $limit, members: $members, next: $next, operation: $operation, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateFeedMembersRequestCopyWith<$Res> {
-  factory $UpdateFeedMembersRequestCopyWith(
-    UpdateFeedMembersRequest value,
-    $Res Function(UpdateFeedMembersRequest) _then,
-  ) = _$UpdateFeedMembersRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    int? limit,
-    List<FeedMemberRequest>? members,
-    String? next,
-    UpdateFeedMembersRequestOperation operation,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$UpdateFeedMembersRequestCopyWithImpl<$Res> implements $UpdateFeedMembersRequestCopyWith<$Res> {
-  _$UpdateFeedMembersRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateFeedMembersRequest _self;
-  final $Res Function(UpdateFeedMembersRequest) _then;
-
-  /// Create a copy of UpdateFeedMembersRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? limit = freezed,
-    Object? members = freezed,
-    Object? next = freezed,
-    Object? operation = null,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      UpdateFeedMembersRequest(
-        limit: freezed == limit
-            ? _self.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        members: freezed == members
-            ? _self.members
-            : members // ignore: cast_nullable_to_non_nullable
-                  as List<FeedMemberRequest>?,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        operation: null == operation
-            ? _self.operation
-            : operation // ignore: cast_nullable_to_non_nullable
-                  as UpdateFeedMembersRequestOperation,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

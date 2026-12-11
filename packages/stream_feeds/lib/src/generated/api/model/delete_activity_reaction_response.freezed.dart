@@ -17,16 +17,6 @@ mixin _$DeleteActivityReactionResponse {
   String get duration;
   FeedsReactionResponse get reaction;
 
-  /// Create a copy of DeleteActivityReactionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $DeleteActivityReactionResponseCopyWith<DeleteActivityReactionResponse> get copyWith =>
-      _$DeleteActivityReactionResponseCopyWithImpl<DeleteActivityReactionResponse>(
-        this as DeleteActivityReactionResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -43,54 +33,5 @@ mixin _$DeleteActivityReactionResponse {
   @override
   String toString() {
     return 'DeleteActivityReactionResponse(activity: $activity, duration: $duration, reaction: $reaction)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $DeleteActivityReactionResponseCopyWith<$Res> {
-  factory $DeleteActivityReactionResponseCopyWith(
-    DeleteActivityReactionResponse value,
-    $Res Function(DeleteActivityReactionResponse) _then,
-  ) = _$DeleteActivityReactionResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    ActivityResponse activity,
-    String duration,
-    FeedsReactionResponse reaction,
-  });
-}
-
-/// @nodoc
-class _$DeleteActivityReactionResponseCopyWithImpl<$Res> implements $DeleteActivityReactionResponseCopyWith<$Res> {
-  _$DeleteActivityReactionResponseCopyWithImpl(this._self, this._then);
-
-  final DeleteActivityReactionResponse _self;
-  final $Res Function(DeleteActivityReactionResponse) _then;
-
-  /// Create a copy of DeleteActivityReactionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activity = null,
-    Object? duration = null,
-    Object? reaction = null,
-  }) {
-    return _then(
-      DeleteActivityReactionResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        reaction: null == reaction
-            ? _self.reaction
-            : reaction // ignore: cast_nullable_to_non_nullable
-                  as FeedsReactionResponse,
-      ),
-    );
   }
 }

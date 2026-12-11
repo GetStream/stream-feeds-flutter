@@ -16,16 +16,6 @@ mixin _$GetUserInterestsResponse {
   String get duration;
   List<InterestTagResponse> get interests;
 
-  /// Create a copy of GetUserInterestsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetUserInterestsResponseCopyWith<GetUserInterestsResponse> get copyWith =>
-      _$GetUserInterestsResponseCopyWithImpl<GetUserInterestsResponse>(
-        this as GetUserInterestsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$GetUserInterestsResponse {
   @override
   String toString() {
     return 'GetUserInterestsResponse(duration: $duration, interests: $interests)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetUserInterestsResponseCopyWith<$Res> {
-  factory $GetUserInterestsResponseCopyWith(
-    GetUserInterestsResponse value,
-    $Res Function(GetUserInterestsResponse) _then,
-  ) = _$GetUserInterestsResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration, List<InterestTagResponse> interests});
-}
-
-/// @nodoc
-class _$GetUserInterestsResponseCopyWithImpl<$Res> implements $GetUserInterestsResponseCopyWith<$Res> {
-  _$GetUserInterestsResponseCopyWithImpl(this._self, this._then);
-
-  final GetUserInterestsResponse _self;
-  final $Res Function(GetUserInterestsResponse) _then;
-
-  /// Create a copy of GetUserInterestsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null, Object? interests = null}) {
-    return _then(
-      GetUserInterestsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        interests: null == interests
-            ? _self.interests
-            : interests // ignore: cast_nullable_to_non_nullable
-                  as List<InterestTagResponse>,
-      ),
-    );
   }
 }

@@ -16,16 +16,6 @@ mixin _$CreateFeedsBatchRequest {
   bool? get enrichOwnFields;
   List<FeedRequest> get feeds;
 
-  /// Create a copy of CreateFeedsBatchRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $CreateFeedsBatchRequestCopyWith<CreateFeedsBatchRequest> get copyWith =>
-      _$CreateFeedsBatchRequestCopyWithImpl<CreateFeedsBatchRequest>(
-        this as CreateFeedsBatchRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$CreateFeedsBatchRequest {
   @override
   String toString() {
     return 'CreateFeedsBatchRequest(enrichOwnFields: $enrichOwnFields, feeds: $feeds)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $CreateFeedsBatchRequestCopyWith<$Res> {
-  factory $CreateFeedsBatchRequestCopyWith(
-    CreateFeedsBatchRequest value,
-    $Res Function(CreateFeedsBatchRequest) _then,
-  ) = _$CreateFeedsBatchRequestCopyWithImpl;
-  @useResult
-  $Res call({bool? enrichOwnFields, List<FeedRequest> feeds});
-}
-
-/// @nodoc
-class _$CreateFeedsBatchRequestCopyWithImpl<$Res> implements $CreateFeedsBatchRequestCopyWith<$Res> {
-  _$CreateFeedsBatchRequestCopyWithImpl(this._self, this._then);
-
-  final CreateFeedsBatchRequest _self;
-  final $Res Function(CreateFeedsBatchRequest) _then;
-
-  /// Create a copy of CreateFeedsBatchRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? enrichOwnFields = freezed, Object? feeds = null}) {
-    return _then(
-      CreateFeedsBatchRequest(
-        enrichOwnFields: freezed == enrichOwnFields
-            ? _self.enrichOwnFields
-            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        feeds: null == feeds
-            ? _self.feeds
-            : feeds // ignore: cast_nullable_to_non_nullable
-                  as List<FeedRequest>,
-      ),
-    );
   }
 }

@@ -21,15 +21,6 @@ mixin _$AddReactionRequest {
   List<String>? get targetFeeds;
   String get type;
 
-  /// Create a copy of AddReactionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddReactionRequestCopyWith<AddReactionRequest> get copyWith => _$AddReactionRequestCopyWithImpl<AddReactionRequest>(
-    this as AddReactionRequest,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -70,78 +61,5 @@ mixin _$AddReactionRequest {
   @override
   String toString() {
     return 'AddReactionRequest(copyCustomToNotification: $copyCustomToNotification, createNotificationActivity: $createNotificationActivity, custom: $custom, enforceUnique: $enforceUnique, skipPush: $skipPush, targetFeeds: $targetFeeds, type: $type)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddReactionRequestCopyWith<$Res> {
-  factory $AddReactionRequestCopyWith(
-    AddReactionRequest value,
-    $Res Function(AddReactionRequest) _then,
-  ) = _$AddReactionRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? copyCustomToNotification,
-    bool? createNotificationActivity,
-    Map<String, Object?>? custom,
-    bool? enforceUnique,
-    bool? skipPush,
-    List<String>? targetFeeds,
-    String type,
-  });
-}
-
-/// @nodoc
-class _$AddReactionRequestCopyWithImpl<$Res> implements $AddReactionRequestCopyWith<$Res> {
-  _$AddReactionRequestCopyWithImpl(this._self, this._then);
-
-  final AddReactionRequest _self;
-  final $Res Function(AddReactionRequest) _then;
-
-  /// Create a copy of AddReactionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? copyCustomToNotification = freezed,
-    Object? createNotificationActivity = freezed,
-    Object? custom = freezed,
-    Object? enforceUnique = freezed,
-    Object? skipPush = freezed,
-    Object? targetFeeds = freezed,
-    Object? type = null,
-  }) {
-    return _then(
-      AddReactionRequest(
-        copyCustomToNotification: freezed == copyCustomToNotification
-            ? _self.copyCustomToNotification
-            : copyCustomToNotification // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        createNotificationActivity: freezed == createNotificationActivity
-            ? _self.createNotificationActivity
-            : createNotificationActivity // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        enforceUnique: freezed == enforceUnique
-            ? _self.enforceUnique
-            : enforceUnique // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        skipPush: freezed == skipPush
-            ? _self.skipPush
-            : skipPush // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        targetFeeds: freezed == targetFeeds
-            ? _self.targetFeeds
-            : targetFeeds // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        type: null == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

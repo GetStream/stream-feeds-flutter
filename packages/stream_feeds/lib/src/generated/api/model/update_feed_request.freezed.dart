@@ -21,15 +21,6 @@ mixin _$UpdateFeedRequest {
   Location? get location;
   String? get name;
 
-  /// Create a copy of UpdateFeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateFeedRequestCopyWith<UpdateFeedRequest> get copyWith => _$UpdateFeedRequestCopyWithImpl<UpdateFeedRequest>(
-    this as UpdateFeedRequest,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -62,78 +53,5 @@ mixin _$UpdateFeedRequest {
   @override
   String toString() {
     return 'UpdateFeedRequest(clearLocation: $clearLocation, custom: $custom, description: $description, enrichOwnFields: $enrichOwnFields, filterTags: $filterTags, location: $location, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateFeedRequestCopyWith<$Res> {
-  factory $UpdateFeedRequestCopyWith(
-    UpdateFeedRequest value,
-    $Res Function(UpdateFeedRequest) _then,
-  ) = _$UpdateFeedRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? clearLocation,
-    Map<String, Object?>? custom,
-    String? description,
-    bool? enrichOwnFields,
-    List<String>? filterTags,
-    Location? location,
-    String? name,
-  });
-}
-
-/// @nodoc
-class _$UpdateFeedRequestCopyWithImpl<$Res> implements $UpdateFeedRequestCopyWith<$Res> {
-  _$UpdateFeedRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateFeedRequest _self;
-  final $Res Function(UpdateFeedRequest) _then;
-
-  /// Create a copy of UpdateFeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? clearLocation = freezed,
-    Object? custom = freezed,
-    Object? description = freezed,
-    Object? enrichOwnFields = freezed,
-    Object? filterTags = freezed,
-    Object? location = freezed,
-    Object? name = freezed,
-  }) {
-    return _then(
-      UpdateFeedRequest(
-        clearLocation: freezed == clearLocation
-            ? _self.clearLocation
-            : clearLocation // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        enrichOwnFields: freezed == enrichOwnFields
-            ? _self.enrichOwnFields
-            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        filterTags: freezed == filterTags
-            ? _self.filterTags
-            : filterTags // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        location: freezed == location
-            ? _self.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as Location?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

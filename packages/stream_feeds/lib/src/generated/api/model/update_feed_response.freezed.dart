@@ -16,15 +16,6 @@ mixin _$UpdateFeedResponse {
   String get duration;
   FeedResponse get feed;
 
-  /// Create a copy of UpdateFeedResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateFeedResponseCopyWith<UpdateFeedResponse> get copyWith => _$UpdateFeedResponseCopyWithImpl<UpdateFeedResponse>(
-    this as UpdateFeedResponse,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -40,42 +31,5 @@ mixin _$UpdateFeedResponse {
   @override
   String toString() {
     return 'UpdateFeedResponse(duration: $duration, feed: $feed)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateFeedResponseCopyWith<$Res> {
-  factory $UpdateFeedResponseCopyWith(
-    UpdateFeedResponse value,
-    $Res Function(UpdateFeedResponse) _then,
-  ) = _$UpdateFeedResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration, FeedResponse feed});
-}
-
-/// @nodoc
-class _$UpdateFeedResponseCopyWithImpl<$Res> implements $UpdateFeedResponseCopyWith<$Res> {
-  _$UpdateFeedResponseCopyWithImpl(this._self, this._then);
-
-  final UpdateFeedResponse _self;
-  final $Res Function(UpdateFeedResponse) _then;
-
-  /// Create a copy of UpdateFeedResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null, Object? feed = null}) {
-    return _then(
-      UpdateFeedResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        feed: null == feed
-            ? _self.feed
-            : feed // ignore: cast_nullable_to_non_nullable
-                  as FeedResponse,
-      ),
-    );
   }
 }

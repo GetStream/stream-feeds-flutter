@@ -18,16 +18,6 @@ mixin _$QueryPinnedActivitiesResponse {
   List<ActivityPinResponse> get pinnedActivities;
   String? get prev;
 
-  /// Create a copy of QueryPinnedActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryPinnedActivitiesResponseCopyWith<QueryPinnedActivitiesResponse> get copyWith =>
-      _$QueryPinnedActivitiesResponseCopyWithImpl<QueryPinnedActivitiesResponse>(
-        this as QueryPinnedActivitiesResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$QueryPinnedActivitiesResponse {
   @override
   String toString() {
     return 'QueryPinnedActivitiesResponse(duration: $duration, next: $next, pinnedActivities: $pinnedActivities, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryPinnedActivitiesResponseCopyWith<$Res> {
-  factory $QueryPinnedActivitiesResponseCopyWith(
-    QueryPinnedActivitiesResponse value,
-    $Res Function(QueryPinnedActivitiesResponse) _then,
-  ) = _$QueryPinnedActivitiesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    String? next,
-    List<ActivityPinResponse> pinnedActivities,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryPinnedActivitiesResponseCopyWithImpl<$Res> implements $QueryPinnedActivitiesResponseCopyWith<$Res> {
-  _$QueryPinnedActivitiesResponseCopyWithImpl(this._self, this._then);
-
-  final QueryPinnedActivitiesResponse _self;
-  final $Res Function(QueryPinnedActivitiesResponse) _then;
-
-  /// Create a copy of QueryPinnedActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? next = freezed,
-    Object? pinnedActivities = null,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryPinnedActivitiesResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        pinnedActivities: null == pinnedActivities
-            ? _self.pinnedActivities
-            : pinnedActivities // ignore: cast_nullable_to_non_nullable
-                  as List<ActivityPinResponse>,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

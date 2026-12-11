@@ -22,16 +22,6 @@ mixin _$MembershipLevelResponse {
   List<String> get tags;
   DateTime get updatedAt;
 
-  /// Create a copy of MembershipLevelResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $MembershipLevelResponseCopyWith<MembershipLevelResponse> get copyWith =>
-      _$MembershipLevelResponseCopyWithImpl<MembershipLevelResponse>(
-        this as MembershipLevelResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -63,84 +53,5 @@ mixin _$MembershipLevelResponse {
   @override
   String toString() {
     return 'MembershipLevelResponse(createdAt: $createdAt, custom: $custom, description: $description, id: $id, name: $name, priority: $priority, tags: $tags, updatedAt: $updatedAt)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $MembershipLevelResponseCopyWith<$Res> {
-  factory $MembershipLevelResponseCopyWith(
-    MembershipLevelResponse value,
-    $Res Function(MembershipLevelResponse) _then,
-  ) = _$MembershipLevelResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    DateTime createdAt,
-    Map<String, Object?>? custom,
-    String? description,
-    String id,
-    String name,
-    int priority,
-    List<String> tags,
-    DateTime updatedAt,
-  });
-}
-
-/// @nodoc
-class _$MembershipLevelResponseCopyWithImpl<$Res> implements $MembershipLevelResponseCopyWith<$Res> {
-  _$MembershipLevelResponseCopyWithImpl(this._self, this._then);
-
-  final MembershipLevelResponse _self;
-  final $Res Function(MembershipLevelResponse) _then;
-
-  /// Create a copy of MembershipLevelResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? createdAt = null,
-    Object? custom = freezed,
-    Object? description = freezed,
-    Object? id = null,
-    Object? name = null,
-    Object? priority = null,
-    Object? tags = null,
-    Object? updatedAt = null,
-  }) {
-    return _then(
-      MembershipLevelResponse(
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        description: freezed == description
-            ? _self.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        priority: null == priority
-            ? _self.priority
-            : priority // ignore: cast_nullable_to_non_nullable
-                  as int,
-        tags: null == tags
-            ? _self.tags
-            : tags // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
   }
 }

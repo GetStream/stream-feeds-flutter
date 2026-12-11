@@ -18,13 +18,6 @@ mixin _$FeedOwnData {
   List<FollowResponse>? get ownFollows;
   FeedMemberResponse? get ownMembership;
 
-  /// Create a copy of FeedOwnData
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $FeedOwnDataCopyWith<FeedOwnData> get copyWith =>
-      _$FeedOwnDataCopyWithImpl<FeedOwnData>(this as FeedOwnData, _$identity);
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -57,60 +50,5 @@ mixin _$FeedOwnData {
   @override
   String toString() {
     return 'FeedOwnData(ownCapabilities: $ownCapabilities, ownFollowings: $ownFollowings, ownFollows: $ownFollows, ownMembership: $ownMembership)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $FeedOwnDataCopyWith<$Res> {
-  factory $FeedOwnDataCopyWith(
-    FeedOwnData value,
-    $Res Function(FeedOwnData) _then,
-  ) = _$FeedOwnDataCopyWithImpl;
-  @useResult
-  $Res call({
-    List<FeedOwnCapability>? ownCapabilities,
-    List<FollowResponse>? ownFollowings,
-    List<FollowResponse>? ownFollows,
-    FeedMemberResponse? ownMembership,
-  });
-}
-
-/// @nodoc
-class _$FeedOwnDataCopyWithImpl<$Res> implements $FeedOwnDataCopyWith<$Res> {
-  _$FeedOwnDataCopyWithImpl(this._self, this._then);
-
-  final FeedOwnData _self;
-  final $Res Function(FeedOwnData) _then;
-
-  /// Create a copy of FeedOwnData
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? ownCapabilities = freezed,
-    Object? ownFollowings = freezed,
-    Object? ownFollows = freezed,
-    Object? ownMembership = freezed,
-  }) {
-    return _then(
-      FeedOwnData(
-        ownCapabilities: freezed == ownCapabilities
-            ? _self.ownCapabilities
-            : ownCapabilities // ignore: cast_nullable_to_non_nullable
-                  as List<FeedOwnCapability>?,
-        ownFollowings: freezed == ownFollowings
-            ? _self.ownFollowings
-            : ownFollowings // ignore: cast_nullable_to_non_nullable
-                  as List<FollowResponse>?,
-        ownFollows: freezed == ownFollows
-            ? _self.ownFollows
-            : ownFollows // ignore: cast_nullable_to_non_nullable
-                  as List<FollowResponse>?,
-        ownMembership: freezed == ownMembership
-            ? _self.ownMembership
-            : ownMembership // ignore: cast_nullable_to_non_nullable
-                  as FeedMemberResponse?,
-      ),
-    );
   }
 }

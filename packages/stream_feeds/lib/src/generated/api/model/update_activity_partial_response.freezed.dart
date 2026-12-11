@@ -16,16 +16,6 @@ mixin _$UpdateActivityPartialResponse {
   ActivityResponse get activity;
   String get duration;
 
-  /// Create a copy of UpdateActivityPartialResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateActivityPartialResponseCopyWith<UpdateActivityPartialResponse> get copyWith =>
-      _$UpdateActivityPartialResponseCopyWithImpl<UpdateActivityPartialResponse>(
-        this as UpdateActivityPartialResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$UpdateActivityPartialResponse {
   @override
   String toString() {
     return 'UpdateActivityPartialResponse(activity: $activity, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateActivityPartialResponseCopyWith<$Res> {
-  factory $UpdateActivityPartialResponseCopyWith(
-    UpdateActivityPartialResponse value,
-    $Res Function(UpdateActivityPartialResponse) _then,
-  ) = _$UpdateActivityPartialResponseCopyWithImpl;
-  @useResult
-  $Res call({ActivityResponse activity, String duration});
-}
-
-/// @nodoc
-class _$UpdateActivityPartialResponseCopyWithImpl<$Res> implements $UpdateActivityPartialResponseCopyWith<$Res> {
-  _$UpdateActivityPartialResponseCopyWithImpl(this._self, this._then);
-
-  final UpdateActivityPartialResponse _self;
-  final $Res Function(UpdateActivityPartialResponse) _then;
-
-  /// Create a copy of UpdateActivityPartialResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? activity = null, Object? duration = null}) {
-    return _then(
-      UpdateActivityPartialResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

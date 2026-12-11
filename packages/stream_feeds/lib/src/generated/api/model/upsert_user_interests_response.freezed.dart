@@ -16,16 +16,6 @@ mixin _$UpsertUserInterestsResponse {
   String get duration;
   List<InterestTagResponse> get interests;
 
-  /// Create a copy of UpsertUserInterestsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpsertUserInterestsResponseCopyWith<UpsertUserInterestsResponse> get copyWith =>
-      _$UpsertUserInterestsResponseCopyWithImpl<UpsertUserInterestsResponse>(
-        this as UpsertUserInterestsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -45,42 +35,5 @@ mixin _$UpsertUserInterestsResponse {
   @override
   String toString() {
     return 'UpsertUserInterestsResponse(duration: $duration, interests: $interests)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpsertUserInterestsResponseCopyWith<$Res> {
-  factory $UpsertUserInterestsResponseCopyWith(
-    UpsertUserInterestsResponse value,
-    $Res Function(UpsertUserInterestsResponse) _then,
-  ) = _$UpsertUserInterestsResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration, List<InterestTagResponse> interests});
-}
-
-/// @nodoc
-class _$UpsertUserInterestsResponseCopyWithImpl<$Res> implements $UpsertUserInterestsResponseCopyWith<$Res> {
-  _$UpsertUserInterestsResponseCopyWithImpl(this._self, this._then);
-
-  final UpsertUserInterestsResponse _self;
-  final $Res Function(UpsertUserInterestsResponse) _then;
-
-  /// Create a copy of UpsertUserInterestsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null, Object? interests = null}) {
-    return _then(
-      UpsertUserInterestsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        interests: null == interests
-            ? _self.interests
-            : interests // ignore: cast_nullable_to_non_nullable
-                  as List<InterestTagResponse>,
-      ),
-    );
   }
 }

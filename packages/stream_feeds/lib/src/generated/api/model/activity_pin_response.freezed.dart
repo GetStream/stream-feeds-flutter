@@ -19,16 +19,6 @@ mixin _$ActivityPinResponse {
   DateTime get updatedAt;
   UserResponse get user;
 
-  /// Create a copy of ActivityPinResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $ActivityPinResponseCopyWith<ActivityPinResponse> get copyWith =>
-      _$ActivityPinResponseCopyWithImpl<ActivityPinResponse>(
-        this as ActivityPinResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -47,66 +37,5 @@ mixin _$ActivityPinResponse {
   @override
   String toString() {
     return 'ActivityPinResponse(activity: $activity, createdAt: $createdAt, feed: $feed, updatedAt: $updatedAt, user: $user)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $ActivityPinResponseCopyWith<$Res> {
-  factory $ActivityPinResponseCopyWith(
-    ActivityPinResponse value,
-    $Res Function(ActivityPinResponse) _then,
-  ) = _$ActivityPinResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    ActivityResponse activity,
-    DateTime createdAt,
-    String feed,
-    DateTime updatedAt,
-    UserResponse user,
-  });
-}
-
-/// @nodoc
-class _$ActivityPinResponseCopyWithImpl<$Res> implements $ActivityPinResponseCopyWith<$Res> {
-  _$ActivityPinResponseCopyWithImpl(this._self, this._then);
-
-  final ActivityPinResponse _self;
-  final $Res Function(ActivityPinResponse) _then;
-
-  /// Create a copy of ActivityPinResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activity = null,
-    Object? createdAt = null,
-    Object? feed = null,
-    Object? updatedAt = null,
-    Object? user = null,
-  }) {
-    return _then(
-      ActivityPinResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        feed: null == feed
-            ? _self.feed
-            : feed // ignore: cast_nullable_to_non_nullable
-                  as String,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        user: null == user
-            ? _self.user
-            : user // ignore: cast_nullable_to_non_nullable
-                  as UserResponse,
-      ),
-    );
   }
 }

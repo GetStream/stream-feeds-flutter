@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$UpsertUserInterestsRequest {
   List<UserInterestRequest> get interests;
 
-  /// Create a copy of UpsertUserInterestsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpsertUserInterestsRequestCopyWith<UpsertUserInterestsRequest> get copyWith =>
-      _$UpsertUserInterestsRequestCopyWithImpl<UpsertUserInterestsRequest>(
-        this as UpsertUserInterestsRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$UpsertUserInterestsRequest {
   @override
   String toString() {
     return 'UpsertUserInterestsRequest(interests: $interests)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpsertUserInterestsRequestCopyWith<$Res> {
-  factory $UpsertUserInterestsRequestCopyWith(
-    UpsertUserInterestsRequest value,
-    $Res Function(UpsertUserInterestsRequest) _then,
-  ) = _$UpsertUserInterestsRequestCopyWithImpl;
-  @useResult
-  $Res call({List<UserInterestRequest> interests});
-}
-
-/// @nodoc
-class _$UpsertUserInterestsRequestCopyWithImpl<$Res> implements $UpsertUserInterestsRequestCopyWith<$Res> {
-  _$UpsertUserInterestsRequestCopyWithImpl(this._self, this._then);
-
-  final UpsertUserInterestsRequest _self;
-  final $Res Function(UpsertUserInterestsRequest) _then;
-
-  /// Create a copy of UpsertUserInterestsRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? interests = null}) {
-    return _then(
-      UpsertUserInterestsRequest(
-        interests: null == interests
-            ? _self.interests
-            : interests // ignore: cast_nullable_to_non_nullable
-                  as List<UserInterestRequest>,
-      ),
-    );
   }
 }

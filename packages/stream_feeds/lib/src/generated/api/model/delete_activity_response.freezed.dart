@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$DeleteActivityResponse {
   String get duration;
 
-  /// Create a copy of DeleteActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $DeleteActivityResponseCopyWith<DeleteActivityResponse> get copyWith =>
-      _$DeleteActivityResponseCopyWithImpl<DeleteActivityResponse>(
-        this as DeleteActivityResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$DeleteActivityResponse {
   @override
   String toString() {
     return 'DeleteActivityResponse(duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $DeleteActivityResponseCopyWith<$Res> {
-  factory $DeleteActivityResponseCopyWith(
-    DeleteActivityResponse value,
-    $Res Function(DeleteActivityResponse) _then,
-  ) = _$DeleteActivityResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration});
-}
-
-/// @nodoc
-class _$DeleteActivityResponseCopyWithImpl<$Res> implements $DeleteActivityResponseCopyWith<$Res> {
-  _$DeleteActivityResponseCopyWithImpl(this._self, this._then);
-
-  final DeleteActivityResponse _self;
-  final $Res Function(DeleteActivityResponse) _then;
-
-  /// Create a copy of DeleteActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null}) {
-    return _then(
-      DeleteActivityResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

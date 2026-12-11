@@ -16,16 +16,6 @@ mixin _$UpdateCommentResponse {
   CommentResponse get comment;
   String get duration;
 
-  /// Create a copy of UpdateCommentResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateCommentResponseCopyWith<UpdateCommentResponse> get copyWith =>
-      _$UpdateCommentResponseCopyWithImpl<UpdateCommentResponse>(
-        this as UpdateCommentResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$UpdateCommentResponse {
   @override
   String toString() {
     return 'UpdateCommentResponse(comment: $comment, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateCommentResponseCopyWith<$Res> {
-  factory $UpdateCommentResponseCopyWith(
-    UpdateCommentResponse value,
-    $Res Function(UpdateCommentResponse) _then,
-  ) = _$UpdateCommentResponseCopyWithImpl;
-  @useResult
-  $Res call({CommentResponse comment, String duration});
-}
-
-/// @nodoc
-class _$UpdateCommentResponseCopyWithImpl<$Res> implements $UpdateCommentResponseCopyWith<$Res> {
-  _$UpdateCommentResponseCopyWithImpl(this._self, this._then);
-
-  final UpdateCommentResponse _self;
-  final $Res Function(UpdateCommentResponse) _then;
-
-  /// Create a copy of UpdateCommentResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? comment = null, Object? duration = null}) {
-    return _then(
-      UpdateCommentResponse(
-        comment: null == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as CommentResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

@@ -18,16 +18,6 @@ mixin _$QueryAppealsResponse {
   String? get next;
   String? get prev;
 
-  /// Create a copy of QueryAppealsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryAppealsResponseCopyWith<QueryAppealsResponse> get copyWith =>
-      _$QueryAppealsResponseCopyWithImpl<QueryAppealsResponse>(
-        this as QueryAppealsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$QueryAppealsResponse {
   @override
   String toString() {
     return 'QueryAppealsResponse(duration: $duration, items: $items, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryAppealsResponseCopyWith<$Res> {
-  factory $QueryAppealsResponseCopyWith(
-    QueryAppealsResponse value,
-    $Res Function(QueryAppealsResponse) _then,
-  ) = _$QueryAppealsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    List<AppealItemResponse> items,
-    String? next,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryAppealsResponseCopyWithImpl<$Res> implements $QueryAppealsResponseCopyWith<$Res> {
-  _$QueryAppealsResponseCopyWithImpl(this._self, this._then);
-
-  final QueryAppealsResponse _self;
-  final $Res Function(QueryAppealsResponse) _then;
-
-  /// Create a copy of QueryAppealsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? items = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryAppealsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        items: null == items
-            ? _self.items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<AppealItemResponse>,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

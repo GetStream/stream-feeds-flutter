@@ -687,7 +687,7 @@ extension on FeedState {
   FeedState markAllRead() {
     final readActivities = aggregatedActivities.map((it) => it.group).toList();
 
-    final updatedNotificationStatus = notificationStatus?.copyWith(
+    final updatedNotificationStatus = notificationStatus?._update(
       unread: 0,
       readActivities: readActivities,
       lastReadAt: clock.now().toUtc(),
@@ -708,7 +708,7 @@ extension on FeedState {
   FeedState markAllSeen() {
     final seenActivities = aggregatedActivities.map((it) => it.group).toList();
 
-    final updatedNotificationStatus = notificationStatus?.copyWith(
+    final updatedNotificationStatus = notificationStatus?._update(
       unseen: 0,
       seenActivities: seenActivities,
       lastSeenAt: clock.now().toUtc(),
@@ -734,7 +734,7 @@ extension on FeedState {
     final unreadCount = notificationStatus?.unread ?? 0;
     final updatedUnreadCount = max(unreadCount - readIds.length, 0);
 
-    final updatedNotificationStatus = notificationStatus?.copyWith(
+    final updatedNotificationStatus = notificationStatus?._update(
       unread: updatedUnreadCount,
       readActivities: updatedReadActivities,
     );
@@ -759,7 +759,7 @@ extension on FeedState {
     final unseenCount = notificationStatus?.unseen ?? 0;
     final updatedUnseenCount = max(unseenCount - seenIds.length, 0);
 
-    final updatedNotificationStatus = notificationStatus?.copyWith(
+    final updatedNotificationStatus = notificationStatus?._update(
       unseen: updatedUnseenCount,
       seenActivities: updatedSeenActivities,
     );
@@ -905,6 +905,27 @@ extension on FeedState {
       activities: updatedActivities,
       pinnedActivities: updatedPinnedActivities,
       aggregatedActivities: updatedAggregatedActivities,
+    );
+  }
+}
+
+extension on NotificationStatusResponse {
+  // Returns this status with the given fields replaced, keeping the rest.
+  NotificationStatusResponse _update({
+    int? unread,
+    int? unseen,
+    List<String>? readActivities,
+    List<String>? seenActivities,
+    DateTime? lastReadAt,
+    DateTime? lastSeenAt,
+  }) {
+    return NotificationStatusResponse(
+      unread: unread ?? this.unread,
+      unseen: unseen ?? this.unseen,
+      readActivities: readActivities ?? this.readActivities,
+      seenActivities: seenActivities ?? this.seenActivities,
+      lastReadAt: lastReadAt ?? this.lastReadAt,
+      lastSeenAt: lastSeenAt ?? this.lastSeenAt,
     );
   }
 }
