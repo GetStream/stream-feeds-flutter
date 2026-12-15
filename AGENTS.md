@@ -10,6 +10,17 @@ This is the **official Flutter/Dart SDK** for Stream Feeds API v3, a scalable ac
 - **Sample App** (`sample_app/`): Flutter demo application showcasing SDK usage
 - **Documentation** (`docs/`): Code snippets and examples
 
+## Public repository
+
+This repository is public. Every commit, and every pull request, even a closed one, can be read by anyone, and removing content once it was pushed needs GitHub Support. Never add details of Stream's private backend or internal tooling, in code, docs, scripts, agent instructions or skills:
+- database names, schemas, tables and columns;
+- service names, ports, topology and internal hostnames;
+- names, paths and layout of private repositories, and their binaries and flags;
+- internal environment variables, feature flags, test profiles and credentials;
+- logs, configs or command output from those systems.
+
+The public API, as the SDK uses it, is fine. Tooling and agent skills that need backend internals, such as running the backend locally, belong in a private repository. If a change needs such details, stop and ask instead of committing them. The few references that already exist, such as the backend checkout the OpenAPI generator uses (see "Code Generation"), stay as they are: don't add detail to them.
+
 ## Repository Structure
 
 ```
@@ -513,3 +524,12 @@ melos run clean:flutter
 9. **Sync dependencies** via `melos bootstrap` after changes
 10. **Check `.cursorrules`** for detailed implementation patterns
 
+## CI Runners
+
+The `GetStream` organization's IP allow list refuses every GitHub API call made with a token from GitHub's standard
+runners, reads included, and pushes with git. Checking out and OIDC (Codecov, pub.dev, the web deploys) work there. So
+jobs that only check out, build and test run on `ubuntu-latest`; jobs that call the API or push run on the static-IP
+group (`github-public-amd64`), billed per minute, and stay small — do the heavy work in a free job and hand the result
+over. Path gates use stream-core-flutter's reusable `detect_changes.yml`; a gate's dependent job still runs when the
+gate fails, since a skipped required check passes. Every action is pinned to a commit SHA with its version in a
+comment, which Dependabot keeps current.

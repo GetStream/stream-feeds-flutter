@@ -4,6 +4,16 @@
 
 - `connect()` asks the `TokenProvider` for a new token and tries once more when the connection is refused because its token expired, instead of failing
 
+## 0.6.3
+
+### ✨ Features
+
+- `Activity.get()` takes `includeComments`; pass `false` to fetch the activity without its comments
+
+### 🐞 Bug Fixes
+
+- Request logs show the `Authorization` header as `<redacted>` instead of the user's token. `stream_core` now resolves to 0.5.3 or later (`^0.5.3`)
+
 ## 0.6.2
 
 ### 🐛 Bug Fixes
