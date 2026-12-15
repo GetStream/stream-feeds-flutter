@@ -16,11 +16,11 @@ mixin _$FollowResponse {
   DateTime get createdAt;
   Map<String, Object?>? get custom;
   String get followerRole;
-  FollowResponsePushPreference get pushPreference;
+  FollowPushPreference get pushPreference;
   DateTime? get requestAcceptedAt;
   DateTime? get requestRejectedAt;
   FeedResponse get sourceFeed;
-  FollowResponseStatus get status;
+  FollowStatus get status;
   FeedResponse get targetFeed;
   DateTime get updatedAt;
 

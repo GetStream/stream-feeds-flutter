@@ -15,7 +15,7 @@ FeedInput _$FeedInputFromJson(Map<String, dynamic> json) => FeedInput(
       ?.map((e) => FeedMemberRequest.fromJson(e as Map<String, dynamic>))
       .toList(),
   name: json['name'] as String?,
-  visibility: json['visibility'] as FeedInputVisibility?,
+  visibility: json['visibility'] as FeedVisibility?,
 );
 
 Map<String, dynamic> _$FeedInputToJson(FeedInput instance) => <String, dynamic>{

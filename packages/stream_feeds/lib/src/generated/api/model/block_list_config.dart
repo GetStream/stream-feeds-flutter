@@ -20,6 +20,7 @@ class BlockListConfig with _$BlockListConfig {
   const BlockListConfig({
     this.async,
     required this.enabled,
+    this.explicitUrlsOnly,
     this.matchSubstring,
     required this.rules,
   });
@@ -29,6 +30,9 @@ class BlockListConfig with _$BlockListConfig {
 
   @JsonKey(name: 'enabled')
   final bool enabled;
+
+  @JsonKey(name: 'explicit_urls_only')
+  final bool? explicitUrlsOnly;
 
   @JsonKey(name: 'match_substring')
   final bool? matchSubstring;

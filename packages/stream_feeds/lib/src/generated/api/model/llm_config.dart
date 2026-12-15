@@ -20,6 +20,8 @@ class LLMConfig with _$LLMConfig {
   const LLMConfig({
     this.appContext,
     this.async,
+    this.contextCustomKeys,
+    this.customKeysContextDescription,
     required this.enabled,
     required this.rules,
     this.severityDescriptions,
@@ -30,6 +32,12 @@ class LLMConfig with _$LLMConfig {
 
   @JsonKey(name: 'async')
   final bool? async;
+
+  @JsonKey(name: 'context_custom_keys')
+  final List<String>? contextCustomKeys;
+
+  @JsonKey(name: 'custom_keys_context_description')
+  final String? customKeysContextDescription;
 
   @JsonKey(name: 'enabled')
   final bool enabled;

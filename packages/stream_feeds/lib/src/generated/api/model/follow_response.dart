@@ -13,17 +13,6 @@ import '../models.dart';
 part 'follow_response.g.dart';
 part 'follow_response.freezed.dart';
 
-extension type const FollowResponsePushPreference(String _) implements String {
-  static const all = FollowResponsePushPreference('all');
-  static const none = FollowResponsePushPreference('none');
-}
-
-extension type const FollowResponseStatus(String _) implements String {
-  static const accepted = FollowResponseStatus('accepted');
-  static const pending = FollowResponseStatus('pending');
-  static const rejected = FollowResponseStatus('rejected');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -52,7 +41,7 @@ class FollowResponse with _$FollowResponse {
   final String followerRole;
 
   @JsonKey(name: 'push_preference')
-  final FollowResponsePushPreference pushPreference;
+  final FollowPushPreference pushPreference;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'request_accepted_at')
@@ -66,7 +55,7 @@ class FollowResponse with _$FollowResponse {
   final FeedResponse sourceFeed;
 
   @JsonKey(name: 'status')
-  final FollowResponseStatus status;
+  final FollowStatus status;
 
   @JsonKey(name: 'target_feed')
   final FeedResponse targetFeed;

@@ -7,7 +7,7 @@ part of 'ban_options.dart';
 // **************************************************************************
 
 BanOptions _$BanOptionsFromJson(Map<String, dynamic> json) => BanOptions(
-  deleteMessages: json['delete_messages'] as BanOptionsDeleteMessages?,
+  deleteMessages: json['delete_messages'] as DeleteMessages?,
   duration: (json['duration'] as num?)?.toInt(),
   ipBan: json['ip_ban'] as bool?,
   reason: json['reason'] as String?,

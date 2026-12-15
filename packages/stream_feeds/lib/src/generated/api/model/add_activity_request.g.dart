@@ -27,13 +27,13 @@ AddActivityRequest _$AddActivityRequestFromJson(Map<String, dynamic> json) => Ad
   mentionedUserIds: (json['mentioned_user_ids'] as List<dynamic>?)?.map((e) => e as String).toList(),
   parentId: json['parent_id'] as String?,
   pollId: json['poll_id'] as String?,
-  restrictReplies: json['restrict_replies'] as AddActivityRequestRestrictReplies?,
+  restrictReplies: json['restrict_replies'] as RestrictReplies?,
   searchData: json['search_data'] as Map<String, dynamic>?,
   skipEnrichUrl: json['skip_enrich_url'] as bool?,
   skipPush: json['skip_push'] as bool?,
   text: json['text'] as String?,
   type: json['type'] as String,
-  visibility: json['visibility'] as AddActivityRequestVisibility?,
+  visibility: json['visibility'] as ActivityVisibility?,
   visibilityTag: json['visibility_tag'] as String?,
 );
 

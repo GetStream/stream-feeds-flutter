@@ -20,6 +20,7 @@ ModerationFlagResponse _$ModerationFlagResponseFromJson(
   entityCreatorId: json['entity_creator_id'] as String?,
   entityId: json['entity_id'] as String,
   entityType: json['entity_type'] as String,
+  id: json['id'] as String?,
   labels: (json['labels'] as List<dynamic>?)?.map((e) => e as String).toList(),
   moderationPayload: json['moderation_payload'] == null
       ? null
@@ -28,6 +29,11 @@ ModerationFlagResponse _$ModerationFlagResponseFromJson(
         ),
   reason: json['reason'] as String?,
   result: (json['result'] as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+  reviewContext: json['review_context'] == null
+      ? null
+      : ModerationReviewContextResponse.fromJson(
+          json['review_context'] as Map<String, dynamic>,
+        ),
   reviewQueueItem: json['review_queue_item'] == null
       ? null
       : ReviewQueueItemResponse.fromJson(
@@ -54,10 +60,12 @@ Map<String, dynamic> _$ModerationFlagResponseToJson(
   'entity_creator_id': instance.entityCreatorId,
   'entity_id': instance.entityId,
   'entity_type': instance.entityType,
+  'id': instance.id,
   'labels': instance.labels,
   'moderation_payload': instance.moderationPayload?.toJson(),
   'reason': instance.reason,
   'result': instance.result,
+  'review_context': instance.reviewContext?.toJson(),
   'review_queue_item': instance.reviewQueueItem?.toJson(),
   'review_queue_item_id': instance.reviewQueueItemId,
   'type': instance.type,

@@ -19,6 +19,7 @@ part 'ranking_config.freezed.dart';
 class RankingConfig with _$RankingConfig {
   const RankingConfig({
     this.defaults,
+    this.excludeBelow,
     this.functions,
     this.score,
     this.type,
@@ -26,6 +27,9 @@ class RankingConfig with _$RankingConfig {
 
   @JsonKey(name: 'defaults')
   final Map<String, Object?>? defaults;
+
+  @JsonKey(name: 'exclude_below')
+  final double? excludeBelow;
 
   @JsonKey(name: 'functions')
   final Map<String, DecayFunctionConfig>? functions;

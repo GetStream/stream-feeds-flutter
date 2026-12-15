@@ -112,9 +112,9 @@ class FeedAddActivityRequest with _$FeedAddActivityRequest implements HasAttachm
 
   /// Controls who can add comments/replies to this activity.
   ///
-  /// Defaults to [AddActivityRequestRestrictReplies.everyone] (no restriction).
-  /// Use [AddActivityRequestRestrictReplies.nobody] to disable comments, or
-  /// [AddActivityRequestRestrictReplies.peopleIFollow] to restrict to users
+  /// Defaults to [RestrictReplies.everyone] (no restriction).
+  /// Use [RestrictReplies.nobody] to disable comments, or
+  /// [RestrictReplies.peopleIFollow] to restrict to users
   /// followed by the activity author.
   @override
   final ActivityRestrictReplies? restrictReplies;
@@ -188,12 +188,12 @@ extension FeedAddActivityRequestMapper on FeedAddActivityRequest {
       mentionedUserIds: mentionedUserIds,
       parentId: parentId,
       pollId: pollId,
-      restrictReplies: restrictReplies?.let(AddActivityRequestRestrictReplies.new),
+      restrictReplies: restrictReplies?.let(RestrictReplies.new),
       searchData: searchData,
       skipEnrichUrl: skipEnrichUrl,
       skipPush: skipPush,
       text: text,
-      visibility: visibility?.let(AddActivityRequestVisibility.new),
+      visibility: visibility?.let(ActivityVisibility.new),
       visibilityTag: visibilityTag,
     );
   }

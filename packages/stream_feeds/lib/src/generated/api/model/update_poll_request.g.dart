@@ -19,7 +19,7 @@ UpdatePollRequest _$UpdatePollRequestFromJson(Map<String, dynamic> json) => Upda
   options: (json['options'] as List<dynamic>?)
       ?.map((e) => PollOptionRequest.fromJson(e as Map<String, dynamic>))
       .toList(),
-  votingVisibility: json['voting_visibility'] as UpdatePollRequestVotingVisibility?,
+  votingVisibility: json['voting_visibility'] as VotingVisibility?,
 );
 
 Map<String, dynamic> _$UpdatePollRequestToJson(UpdatePollRequest instance) => <String, dynamic>{

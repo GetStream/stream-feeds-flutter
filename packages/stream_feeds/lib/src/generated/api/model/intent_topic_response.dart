@@ -18,35 +18,15 @@ part 'intent_topic_response.freezed.dart';
 @JsonSerializable()
 class IntentTopicResponse with _$IntentTopicResponse {
   const IntentTopicResponse({
-    required this.analysisCooldownSeconds,
     this.description,
-    required this.enabled,
     required this.label,
-    required this.maxCapturedItems,
-    this.refireCooldownSeconds,
-    required this.scoreThreshold,
   });
-
-  @JsonKey(name: 'analysis_cooldown_seconds')
-  final int analysisCooldownSeconds;
 
   @JsonKey(name: 'description')
   final String? description;
 
-  @JsonKey(name: 'enabled')
-  final bool enabled;
-
   @JsonKey(name: 'label')
   final String label;
-
-  @JsonKey(name: 'max_captured_items')
-  final int maxCapturedItems;
-
-  @JsonKey(name: 'refire_cooldown_seconds')
-  final int? refireCooldownSeconds;
-
-  @JsonKey(name: 'score_threshold')
-  final double scoreThreshold;
 
   Map<String, dynamic> toJson() => _$IntentTopicResponseToJson(this);
 

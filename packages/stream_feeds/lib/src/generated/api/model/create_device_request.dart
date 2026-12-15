@@ -13,11 +13,9 @@ import '../models.dart';
 part 'create_device_request.g.dart';
 part 'create_device_request.freezed.dart';
 
-extension type const CreateDeviceRequestPushProvider(String _) implements String {
-  static const apn = CreateDeviceRequestPushProvider('apn');
-  static const firebase = CreateDeviceRequestPushProvider('firebase');
-  static const huawei = CreateDeviceRequestPushProvider('huawei');
-  static const xiaomi = CreateDeviceRequestPushProvider('xiaomi');
+extension type const CreateDeviceRequestIdType(String _) implements String {
+  static const fid = CreateDeviceRequestIdType('fid');
+  static const token = CreateDeviceRequestIdType('token');
 }
 
 @Freezed(copyWith: false)
@@ -27,6 +25,7 @@ class CreateDeviceRequest with _$CreateDeviceRequest {
   const CreateDeviceRequest({
     this.hardwareId,
     required this.id,
+    this.idType,
     required this.pushProvider,
     this.pushProviderName,
     this.voipToken,
@@ -38,8 +37,11 @@ class CreateDeviceRequest with _$CreateDeviceRequest {
   @JsonKey(name: 'id')
   final String id;
 
+  @JsonKey(name: 'id_type')
+  final CreateDeviceRequestIdType? idType;
+
   @JsonKey(name: 'push_provider')
-  final CreateDeviceRequestPushProvider pushProvider;
+  final PushProviderName pushProvider;
 
   @JsonKey(name: 'push_provider_name')
   final String? pushProviderName;

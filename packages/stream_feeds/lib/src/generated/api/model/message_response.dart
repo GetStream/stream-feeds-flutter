@@ -32,6 +32,7 @@ class MessageResponse with _$MessageResponse {
     required this.id,
     this.imageLabels,
     required this.latestReactions,
+    this.markGroups,
     this.member,
     required this.mentionedChannel,
     this.mentionedChannelMembers,
@@ -43,6 +44,7 @@ class MessageResponse with _$MessageResponse {
     this.messageTextUpdatedAt,
     this.mml,
     this.moderation,
+    this.ownMarks,
     required this.ownReactions,
     this.parentId,
     this.pinExpires,
@@ -114,6 +116,9 @@ class MessageResponse with _$MessageResponse {
   @JsonKey(name: 'latest_reactions')
   final List<ReactionResponse> latestReactions;
 
+  @JsonKey(name: 'mark_groups')
+  final Map<String, MarkGroupResponse>? markGroups;
+
   @JsonKey(name: 'member')
   final ChannelMemberPartialResponse? member;
 
@@ -147,6 +152,9 @@ class MessageResponse with _$MessageResponse {
 
   @JsonKey(name: 'moderation')
   final ModerationV2Response? moderation;
+
+  @JsonKey(name: 'own_marks')
+  final List<OwnMarkResponse>? ownMarks;
 
   @JsonKey(name: 'own_reactions')
   final List<ReactionResponse> ownReactions;

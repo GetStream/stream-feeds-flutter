@@ -17,7 +17,7 @@ mixin _$FeedsEnrichedCollectionResponse {
   Map<String, Object?> get custom;
   String get id;
   String get name;
-  String get status;
+  CollectionStatus get status;
   DateTime get updatedAt;
   String get userId;
 

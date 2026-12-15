@@ -20,6 +20,7 @@ class EnrichmentOptions with _$EnrichmentOptions {
   const EnrichmentOptions({
     this.enrichOwnFollowings,
     this.includeFlatActivities,
+    this.includeReasons,
     this.includeScoreVars,
     this.skipActivity,
     this.skipActivityCollections,
@@ -45,6 +46,9 @@ class EnrichmentOptions with _$EnrichmentOptions {
 
   @JsonKey(name: 'include_flat_activities')
   final bool? includeFlatActivities;
+
+  @JsonKey(name: 'include_reasons')
+  final bool? includeReasons;
 
   @JsonKey(name: 'include_score_vars')
   final bool? includeScoreVars;

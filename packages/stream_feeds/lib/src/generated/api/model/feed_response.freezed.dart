@@ -34,7 +34,7 @@ mixin _$FeedResponse {
   FeedMemberResponse? get ownMembership;
   int get pinCount;
   DateTime get updatedAt;
-  FeedResponseVisibility? get visibility;
+  FeedVisibility? get visibility;
 
   @override
   bool operator ==(Object other) {

@@ -48,10 +48,12 @@ mixin _$ActivityResponse {
   ActivityResponse? get parent;
   PollResponseData? get poll;
   int get popularity;
+  int? get position;
   bool get preview;
   int get reactionCount;
   Map<String, FeedsReactionGroupResponse> get reactionGroups;
-  ActivityResponseRestrictReplies get restrictReplies;
+  List<String>? get reasons;
+  RestrictReplies get restrictReplies;
   double get score;
   Map<String, Object?>? get scoreVars;
   Map<String, Object?> get searchData;
@@ -62,7 +64,7 @@ mixin _$ActivityResponse {
   String get type;
   DateTime get updatedAt;
   UserResponse get user;
-  ActivityResponseVisibility get visibility;
+  ActivityVisibility get visibility;
   String? get visibilityTag;
 
   @override
@@ -137,12 +139,14 @@ mixin _$ActivityResponse {
             (identical(other.parent, parent) || other.parent == parent) &&
             (identical(other.poll, poll) || other.poll == poll) &&
             (identical(other.popularity, popularity) || other.popularity == popularity) &&
+            (identical(other.position, position) || other.position == position) &&
             (identical(other.preview, preview) || other.preview == preview) &&
             (identical(other.reactionCount, reactionCount) || other.reactionCount == reactionCount) &&
             const DeepCollectionEquality().equals(
               other.reactionGroups,
               reactionGroups,
             ) &&
+            const DeepCollectionEquality().equals(other.reasons, reasons) &&
             (identical(other.restrictReplies, restrictReplies) || other.restrictReplies == restrictReplies) &&
             (identical(other.score, score) || other.score == score) &&
             const DeepCollectionEquality().equals(other.scoreVars, scoreVars) &&
@@ -200,9 +204,11 @@ mixin _$ActivityResponse {
     parent,
     poll,
     popularity,
+    position,
     preview,
     reactionCount,
     const DeepCollectionEquality().hash(reactionGroups),
+    const DeepCollectionEquality().hash(reasons),
     restrictReplies,
     score,
     const DeepCollectionEquality().hash(scoreVars),
@@ -220,6 +226,6 @@ mixin _$ActivityResponse {
 
   @override
   String toString() {
-    return 'ActivityResponse(attachments: $attachments, bookmarkCount: $bookmarkCount, collections: $collections, commentCount: $commentCount, comments: $comments, createdAt: $createdAt, currentFeed: $currentFeed, custom: $custom, deletedAt: $deletedAt, editedAt: $editedAt, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, friendReactionCount: $friendReactionCount, friendReactions: $friendReactions, hidden: $hidden, i18n: $i18n, id: $id, interestTags: $interestTags, isRead: $isRead, isSeen: $isSeen, isWatched: $isWatched, latestReactions: $latestReactions, latestShares: $latestShares, location: $location, mentionedUsers: $mentionedUsers, metrics: $metrics, moderation: $moderation, moderationAction: $moderationAction, notificationContext: $notificationContext, ownBookmarks: $ownBookmarks, ownReactions: $ownReactions, parent: $parent, poll: $poll, popularity: $popularity, preview: $preview, reactionCount: $reactionCount, reactionGroups: $reactionGroups, restrictReplies: $restrictReplies, score: $score, scoreVars: $scoreVars, searchData: $searchData, selectorSource: $selectorSource, shareCount: $shareCount, text: $text, topLevelCommentCount: $topLevelCommentCount, type: $type, updatedAt: $updatedAt, user: $user, visibility: $visibility, visibilityTag: $visibilityTag)';
+    return 'ActivityResponse(attachments: $attachments, bookmarkCount: $bookmarkCount, collections: $collections, commentCount: $commentCount, comments: $comments, createdAt: $createdAt, currentFeed: $currentFeed, custom: $custom, deletedAt: $deletedAt, editedAt: $editedAt, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, friendReactionCount: $friendReactionCount, friendReactions: $friendReactions, hidden: $hidden, i18n: $i18n, id: $id, interestTags: $interestTags, isRead: $isRead, isSeen: $isSeen, isWatched: $isWatched, latestReactions: $latestReactions, latestShares: $latestShares, location: $location, mentionedUsers: $mentionedUsers, metrics: $metrics, moderation: $moderation, moderationAction: $moderationAction, notificationContext: $notificationContext, ownBookmarks: $ownBookmarks, ownReactions: $ownReactions, parent: $parent, poll: $poll, popularity: $popularity, position: $position, preview: $preview, reactionCount: $reactionCount, reactionGroups: $reactionGroups, reasons: $reasons, restrictReplies: $restrictReplies, score: $score, scoreVars: $scoreVars, searchData: $searchData, selectorSource: $selectorSource, shareCount: $shareCount, text: $text, topLevelCommentCount: $topLevelCommentCount, type: $type, updatedAt: $updatedAt, user: $user, visibility: $visibility, visibilityTag: $visibilityTag)';
   }
 }

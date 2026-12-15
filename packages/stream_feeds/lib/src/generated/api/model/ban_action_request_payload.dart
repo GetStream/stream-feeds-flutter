@@ -13,12 +13,6 @@ import '../models.dart';
 part 'ban_action_request_payload.g.dart';
 part 'ban_action_request_payload.freezed.dart';
 
-extension type const BanActionRequestPayloadDeleteMessages(String _) implements String {
-  static const hard = BanActionRequestPayloadDeleteMessages('hard');
-  static const pruning = BanActionRequestPayloadDeleteMessages('pruning');
-  static const soft = BanActionRequestPayloadDeleteMessages('soft');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -45,7 +39,7 @@ class BanActionRequestPayload with _$BanActionRequestPayload {
   final String? channelCid;
 
   @JsonKey(name: 'delete_messages')
-  final BanActionRequestPayloadDeleteMessages? deleteMessages;
+  final DeleteMessages? deleteMessages;
 
   @JsonKey(name: 'ip_ban')
   final bool? ipBan;

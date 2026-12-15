@@ -22,6 +22,7 @@ mixin _$ThreadedCommentResponse {
   DateTime? get deletedAt;
   int get downvoteCount;
   DateTime? get editedAt;
+  bool get hidden;
   Map<String, String>? get i18n;
   String get id;
   List<FeedsReactionResponse>? get latestReactions;
@@ -37,7 +38,7 @@ mixin _$ThreadedCommentResponse {
   List<ThreadedCommentResponse>? get replies;
   int get replyCount;
   int get score;
-  ThreadedCommentResponseStatus get status;
+  CommentStatus get status;
   String? get text;
   DateTime get updatedAt;
   int get upvoteCount;
@@ -60,6 +61,7 @@ mixin _$ThreadedCommentResponse {
             (identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt) &&
             (identical(other.downvoteCount, downvoteCount) || other.downvoteCount == downvoteCount) &&
             (identical(other.editedAt, editedAt) || other.editedAt == editedAt) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
             const DeepCollectionEquality().equals(other.i18n, i18n) &&
             (identical(other.id, id) || other.id == id) &&
             const DeepCollectionEquality().equals(
@@ -106,6 +108,7 @@ mixin _$ThreadedCommentResponse {
     deletedAt,
     downvoteCount,
     editedAt,
+    hidden,
     const DeepCollectionEquality().hash(i18n),
     id,
     const DeepCollectionEquality().hash(latestReactions),
@@ -130,6 +133,6 @@ mixin _$ThreadedCommentResponse {
 
   @override
   String toString() {
-    return 'ThreadedCommentResponse(attachments: $attachments, bookmarkCount: $bookmarkCount, confidenceScore: $confidenceScore, controversyScore: $controversyScore, createdAt: $createdAt, custom: $custom, deletedAt: $deletedAt, downvoteCount: $downvoteCount, editedAt: $editedAt, i18n: $i18n, id: $id, latestReactions: $latestReactions, mentionedUsers: $mentionedUsers, meta: $meta, moderation: $moderation, objectId: $objectId, objectType: $objectType, ownReactions: $ownReactions, parentId: $parentId, reactionCount: $reactionCount, reactionGroups: $reactionGroups, replies: $replies, replyCount: $replyCount, score: $score, status: $status, text: $text, updatedAt: $updatedAt, upvoteCount: $upvoteCount, user: $user)';
+    return 'ThreadedCommentResponse(attachments: $attachments, bookmarkCount: $bookmarkCount, confidenceScore: $confidenceScore, controversyScore: $controversyScore, createdAt: $createdAt, custom: $custom, deletedAt: $deletedAt, downvoteCount: $downvoteCount, editedAt: $editedAt, hidden: $hidden, i18n: $i18n, id: $id, latestReactions: $latestReactions, mentionedUsers: $mentionedUsers, meta: $meta, moderation: $moderation, objectId: $objectId, objectType: $objectType, ownReactions: $ownReactions, parentId: $parentId, reactionCount: $reactionCount, reactionGroups: $reactionGroups, replies: $replies, replyCount: $replyCount, score: $score, status: $status, text: $text, updatedAt: $updatedAt, upvoteCount: $upvoteCount, user: $user)';
   }
 }

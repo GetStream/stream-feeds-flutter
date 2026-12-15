@@ -15,6 +15,8 @@ T _$identity<T>(T value) => value;
 mixin _$LLMConfig {
   String? get appContext;
   bool? get async;
+  List<String>? get contextCustomKeys;
+  String? get customKeysContextDescription;
   bool get enabled;
   List<LLMRule> get rules;
   Map<String, String>? get severityDescriptions;
@@ -26,6 +28,15 @@ mixin _$LLMConfig {
             other is LLMConfig &&
             (identical(other.appContext, appContext) || other.appContext == appContext) &&
             (identical(other.async, async) || other.async == async) &&
+            const DeepCollectionEquality().equals(
+              other.contextCustomKeys,
+              contextCustomKeys,
+            ) &&
+            (identical(
+                  other.customKeysContextDescription,
+                  customKeysContextDescription,
+                ) ||
+                other.customKeysContextDescription == customKeysContextDescription) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
             const DeepCollectionEquality().equals(other.rules, rules) &&
             const DeepCollectionEquality().equals(
@@ -39,6 +50,8 @@ mixin _$LLMConfig {
     runtimeType,
     appContext,
     async,
+    const DeepCollectionEquality().hash(contextCustomKeys),
+    customKeysContextDescription,
     enabled,
     const DeepCollectionEquality().hash(rules),
     const DeepCollectionEquality().hash(severityDescriptions),
@@ -46,6 +59,6 @@ mixin _$LLMConfig {
 
   @override
   String toString() {
-    return 'LLMConfig(appContext: $appContext, async: $async, enabled: $enabled, rules: $rules, severityDescriptions: $severityDescriptions)';
+    return 'LLMConfig(appContext: $appContext, async: $async, contextCustomKeys: $contextCustomKeys, customKeysContextDescription: $customKeysContextDescription, enabled: $enabled, rules: $rules, severityDescriptions: $severityDescriptions)';
   }
 }

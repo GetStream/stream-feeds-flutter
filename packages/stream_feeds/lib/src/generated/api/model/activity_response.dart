@@ -13,18 +13,6 @@ import '../models.dart';
 part 'activity_response.g.dart';
 part 'activity_response.freezed.dart';
 
-extension type const ActivityResponseRestrictReplies(String _) implements String {
-  static const everyone = ActivityResponseRestrictReplies('everyone');
-  static const nobody = ActivityResponseRestrictReplies('nobody');
-  static const peopleIFollow = ActivityResponseRestrictReplies('people_i_follow');
-}
-
-extension type const ActivityResponseVisibility(String _) implements String {
-  static const private = ActivityResponseVisibility('private');
-  static const public = ActivityResponseVisibility('public');
-  static const tag = ActivityResponseVisibility('tag');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -65,9 +53,11 @@ class ActivityResponse with _$ActivityResponse {
     this.parent,
     this.poll,
     required this.popularity,
+    this.position,
     required this.preview,
     required this.reactionCount,
     required this.reactionGroups,
+    this.reasons,
     required this.restrictReplies,
     required this.score,
     this.scoreVars,
@@ -192,6 +182,9 @@ class ActivityResponse with _$ActivityResponse {
   @JsonKey(name: 'popularity')
   final int popularity;
 
+  @JsonKey(name: 'position')
+  final int? position;
+
   @JsonKey(name: 'preview')
   final bool preview;
 
@@ -201,8 +194,11 @@ class ActivityResponse with _$ActivityResponse {
   @JsonKey(name: 'reaction_groups')
   final Map<String, FeedsReactionGroupResponse> reactionGroups;
 
+  @JsonKey(name: 'reasons')
+  final List<String>? reasons;
+
   @JsonKey(name: 'restrict_replies')
-  final ActivityResponseRestrictReplies restrictReplies;
+  final RestrictReplies restrictReplies;
 
   @JsonKey(name: 'score')
   final double score;
@@ -236,7 +232,7 @@ class ActivityResponse with _$ActivityResponse {
   final UserResponse user;
 
   @JsonKey(name: 'visibility')
-  final ActivityResponseVisibility visibility;
+  final ActivityVisibility visibility;
 
   @JsonKey(name: 'visibility_tag')
   final String? visibilityTag;

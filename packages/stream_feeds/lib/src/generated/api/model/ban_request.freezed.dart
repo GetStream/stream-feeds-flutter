@@ -13,8 +13,12 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$BanRequest {
+  bool? get banFromFutureChannels;
   String? get channelCid;
-  BanRequestDeleteMessages? get deleteMessages;
+  String? get channelType;
+  DeleteMessages? get deleteMessages;
+  bool? get deleteReactions;
+  String? get feedFid;
   bool? get ipBan;
   String? get reason;
   bool? get shadow;
@@ -26,8 +30,13 @@ mixin _$BanRequest {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is BanRequest &&
+            (identical(other.banFromFutureChannels, banFromFutureChannels) ||
+                other.banFromFutureChannels == banFromFutureChannels) &&
             (identical(other.channelCid, channelCid) || other.channelCid == channelCid) &&
+            (identical(other.channelType, channelType) || other.channelType == channelType) &&
             (identical(other.deleteMessages, deleteMessages) || other.deleteMessages == deleteMessages) &&
+            (identical(other.deleteReactions, deleteReactions) || other.deleteReactions == deleteReactions) &&
+            (identical(other.feedFid, feedFid) || other.feedFid == feedFid) &&
             (identical(other.ipBan, ipBan) || other.ipBan == ipBan) &&
             (identical(other.reason, reason) || other.reason == reason) &&
             (identical(other.shadow, shadow) || other.shadow == shadow) &&
@@ -38,8 +47,12 @@ mixin _$BanRequest {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    banFromFutureChannels,
     channelCid,
+    channelType,
     deleteMessages,
+    deleteReactions,
+    feedFid,
     ipBan,
     reason,
     shadow,
@@ -49,6 +62,6 @@ mixin _$BanRequest {
 
   @override
   String toString() {
-    return 'BanRequest(channelCid: $channelCid, deleteMessages: $deleteMessages, ipBan: $ipBan, reason: $reason, shadow: $shadow, targetUserId: $targetUserId, timeout: $timeout)';
+    return 'BanRequest(banFromFutureChannels: $banFromFutureChannels, channelCid: $channelCid, channelType: $channelType, deleteMessages: $deleteMessages, deleteReactions: $deleteReactions, feedFid: $feedFid, ipBan: $ipBan, reason: $reason, shadow: $shadow, targetUserId: $targetUserId, timeout: $timeout)';
   }
 }

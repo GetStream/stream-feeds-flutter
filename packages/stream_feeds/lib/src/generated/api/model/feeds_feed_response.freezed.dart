@@ -30,7 +30,7 @@ mixin _$FeedsFeedResponse {
   String get name;
   int get pinCount;
   DateTime get updatedAt;
-  String? get visibility;
+  FeedVisibility? get visibility;
 
   @override
   bool operator ==(Object other) {

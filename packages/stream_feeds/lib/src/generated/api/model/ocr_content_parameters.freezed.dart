@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$OCRContentParameters {
   List<String>? get harmLabels;
   String? get labelOperator;
+  List<String>? get severities;
   String? get severity;
 
   @override
@@ -27,6 +28,10 @@ mixin _$OCRContentParameters {
               harmLabels,
             ) &&
             (identical(other.labelOperator, labelOperator) || other.labelOperator == labelOperator) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity));
   }
 
@@ -35,11 +40,12 @@ mixin _$OCRContentParameters {
     runtimeType,
     const DeepCollectionEquality().hash(harmLabels),
     labelOperator,
+    const DeepCollectionEquality().hash(severities),
     severity,
   );
 
   @override
   String toString() {
-    return 'OCRContentParameters(harmLabels: $harmLabels, labelOperator: $labelOperator, severity: $severity)';
+    return 'OCRContentParameters(harmLabels: $harmLabels, labelOperator: $labelOperator, severities: $severities, severity: $severity)';
   }
 }

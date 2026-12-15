@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$FriendReactionsOptions {
   bool? get enabled;
   int? get limit;
-  FriendReactionsOptionsType? get type;
+  FriendReactionType? get type;
 
   @override
   bool operator ==(Object other) {

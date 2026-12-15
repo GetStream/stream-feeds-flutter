@@ -33,7 +33,6 @@ class UserResponsePrivacyFields with _$UserResponsePrivacyFields {
     this.name,
     required this.online,
     this.privacySettings,
-    this.revokeTokensIssuedBefore,
     required this.role,
     required this.teams,
     this.teamsRole,
@@ -88,10 +87,6 @@ class UserResponsePrivacyFields with _$UserResponsePrivacyFields {
 
   @JsonKey(name: 'privacy_settings')
   final PrivacySettingsResponse? privacySettings;
-
-  @StreamDateTimeConverter()
-  @JsonKey(name: 'revoke_tokens_issued_before')
-  final DateTime? revokeTokensIssuedBefore;
 
   @JsonKey(name: 'role')
   final String role;

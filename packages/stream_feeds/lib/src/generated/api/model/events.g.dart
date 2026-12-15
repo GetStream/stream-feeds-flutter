@@ -14,7 +14,7 @@ ActivityAddedEvent _$ActivityAddedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -56,7 +56,7 @@ ActivityDeletedEvent _$ActivityDeletedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -119,7 +119,7 @@ ActivityMarkEvent _$ActivityMarkEventFromJson(Map<String, dynamic> json) => Acti
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   markAllRead: json['mark_all_read'] as bool?,
   markAllSeen: json['mark_all_seen'] as bool?,
@@ -161,7 +161,7 @@ ActivityPinnedEvent _$ActivityPinnedEventFromJson(Map<String, dynamic> json) => 
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   pinnedActivity: PinActivityResponse.fromJson(
     json['pinned_activity'] as Map<String, dynamic>,
@@ -202,7 +202,7 @@ ActivityReactionAddedEvent _$ActivityReactionAddedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -240,7 +240,7 @@ ActivityReactionDeletedEvent _$ActivityReactionDeletedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -278,7 +278,7 @@ ActivityReactionUpdatedEvent _$ActivityReactionUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -316,7 +316,7 @@ ActivityRemovedFromFeedEvent _$ActivityRemovedFromFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -350,7 +350,7 @@ ActivityRestoredEvent _$ActivityRestoredEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -383,7 +383,7 @@ ActivityUnpinnedEvent _$ActivityUnpinnedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   pinnedActivity: PinActivityResponse.fromJson(
     json['pinned_activity'] as Map<String, dynamic>,
@@ -420,7 +420,7 @@ ActivityUpdatedEvent _$ActivityUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -631,7 +631,7 @@ CommentAddedEvent _$CommentAddedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -664,7 +664,7 @@ CommentDeletedEvent _$CommentDeletedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -690,6 +690,38 @@ Map<String, dynamic> _$CommentDeletedEventToJson(
   'user': instance.user?.toJson(),
 };
 
+CommentFeedbackEvent _$CommentFeedbackEventFromJson(
+  Map<String, dynamic> json,
+) => CommentFeedbackEvent(
+  commentFeedback: CommentFeedbackEventPayload.fromJson(
+    json['comment_feedback'] as Map<String, dynamic>,
+  ),
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$CommentFeedbackEventToJson(
+  CommentFeedbackEvent instance,
+) => <String, dynamic>{
+  'comment_feedback': instance.commentFeedback.toJson(),
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
 CommentReactionAddedEvent _$CommentReactionAddedEventFromJson(
   Map<String, dynamic> json,
 ) => CommentReactionAddedEvent(
@@ -699,7 +731,7 @@ CommentReactionAddedEvent _$CommentReactionAddedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -738,7 +770,7 @@ CommentReactionDeletedEvent _$CommentReactionDeletedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -775,7 +807,7 @@ CommentReactionUpdatedEvent _$CommentReactionUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   reaction: FeedsReactionResponse.fromJson(
     json['reaction'] as Map<String, dynamic>,
@@ -814,7 +846,7 @@ CommentRestoredEvent _$CommentRestoredEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -848,7 +880,7 @@ CommentUpdatedEvent _$CommentUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -880,7 +912,7 @@ FeedCreatedEvent _$FeedCreatedEventFromJson(Map<String, dynamic> json) => FeedCr
   ),
   custom: json['custom'] as Map<String, dynamic>,
   feed: FeedResponse.fromJson(json['feed'] as Map<String, dynamic>),
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   members: (json['members'] as List<dynamic>)
       .map((e) => FeedMemberResponse.fromJson(e as Map<String, dynamic>))
@@ -915,7 +947,7 @@ FeedDeletedEvent _$FeedDeletedEventFromJson(Map<String, dynamic> json) => FeedDe
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -950,7 +982,7 @@ FeedGroupChangedEvent _$FeedGroupChangedEventFromJson(
   ),
   custom: json['custom'] as Map<String, dynamic>,
   feedGroup: json['feed_group'] == null ? null : FeedGroup.fromJson(json['feed_group'] as Map<String, dynamic>),
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -983,7 +1015,7 @@ FeedGroupDeletedEvent _$FeedGroupDeletedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   groupId: json['group_id'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1015,7 +1047,7 @@ FeedGroupRestoredEvent _$FeedGroupRestoredEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   groupId: json['group_id'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1047,7 +1079,7 @@ FeedMemberAddedEvent _$FeedMemberAddedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   member: FeedMemberResponse.fromJson(json['member'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1081,7 +1113,7 @@ FeedMemberRemovedEvent _$FeedMemberRemovedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   memberId: json['member_id'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1115,7 +1147,7 @@ FeedMemberUpdatedEvent _$FeedMemberUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   member: FeedMemberResponse.fromJson(json['member'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1148,7 +1180,7 @@ FeedUpdatedEvent _$FeedUpdatedEventFromJson(Map<String, dynamic> json) => FeedUp
   ),
   custom: json['custom'] as Map<String, dynamic>,
   feed: FeedResponse.fromJson(json['feed'] as Map<String, dynamic>),
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -1181,7 +1213,7 @@ FollowCreatedEvent _$FollowCreatedEventFromJson(Map<String, dynamic> json) => Fo
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   follow: FollowResponse.fromJson(json['follow'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1209,7 +1241,7 @@ FollowDeletedEvent _$FollowDeletedEventFromJson(Map<String, dynamic> json) => Fo
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   follow: FollowResponse.fromJson(json['follow'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1237,7 +1269,7 @@ FollowUpdatedEvent _$FollowUpdatedEventFromJson(Map<String, dynamic> json) => Fo
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   follow: FollowResponse.fromJson(json['follow'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1368,7 +1400,7 @@ NotificationFeedUpdatedEvent _$NotificationFeedUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   notificationStatus: json['notification_status'] == null
       ? null
@@ -1405,7 +1437,7 @@ PollClosedFeedEvent _$PollClosedFeedEventFromJson(Map<String, dynamic> json) => 
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1437,7 +1469,7 @@ PollDeletedFeedEvent _$PollDeletedFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1469,7 +1501,7 @@ PollUpdatedFeedEvent _$PollUpdatedFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -1501,7 +1533,7 @@ PollVoteCastedFeedEvent _$PollVoteCastedFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   pollVote: PollVoteResponseData.fromJson(
@@ -1537,7 +1569,7 @@ PollVoteChangedFeedEvent _$PollVoteChangedFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   pollVote: PollVoteResponseData.fromJson(
@@ -1573,7 +1605,7 @@ PollVoteRemovedFeedEvent _$PollVoteRemovedFeedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   poll: PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   pollVote: PollVoteResponseData.fromJson(
@@ -1602,6 +1634,202 @@ Map<String, dynamic> _$PollVoteRemovedFeedEventToJson(
   'type': instance.type,
 };
 
+PromotedTopicsUpdatedEvent _$PromotedTopicsUpdatedEventFromJson(
+  Map<String, dynamic> json,
+) => PromotedTopicsUpdatedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
+  fid: json['fid'] as String,
+  promotedTopics: (json['promoted_topics'] as List<dynamic>)
+      .map((e) => PromotedTopicSummary.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  type: json['type'] as String,
+);
+
+Map<String, dynamic> _$PromotedTopicsUpdatedEventToJson(
+  PromotedTopicsUpdatedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'feed_visibility': instance.feedVisibility,
+  'fid': instance.fid,
+  'promoted_topics': instance.promotedTopics.map((e) => e.toJson()).toList(),
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'type': instance.type,
+};
+
+ScheduledActivityCreatedEvent _$ScheduledActivityCreatedEventFromJson(
+  Map<String, dynamic> json,
+) => ScheduledActivityCreatedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  scheduledActivity: ScheduledActivityResponse.fromJson(
+    json['scheduled_activity'] as Map<String, dynamic>,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ScheduledActivityCreatedEventToJson(
+  ScheduledActivityCreatedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'scheduled_activity': instance.scheduledActivity.toJson(),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
+ScheduledActivityDeletedEvent _$ScheduledActivityDeletedEventFromJson(
+  Map<String, dynamic> json,
+) => ScheduledActivityDeletedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  scheduledActivity: ScheduledActivityResponse.fromJson(
+    json['scheduled_activity'] as Map<String, dynamic>,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ScheduledActivityDeletedEventToJson(
+  ScheduledActivityDeletedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'scheduled_activity': instance.scheduledActivity.toJson(),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
+ScheduledActivityFailedEvent _$ScheduledActivityFailedEventFromJson(
+  Map<String, dynamic> json,
+) => ScheduledActivityFailedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  failureReason: json['failure_reason'] as ScheduledActivityFailureReason,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  scheduledActivity: ScheduledActivityResponse.fromJson(
+    json['scheduled_activity'] as Map<String, dynamic>,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ScheduledActivityFailedEventToJson(
+  ScheduledActivityFailedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'failure_reason': instance.failureReason,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'scheduled_activity': instance.scheduledActivity.toJson(),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
+ScheduledActivityPublishedEvent _$ScheduledActivityPublishedEventFromJson(
+  Map<String, dynamic> json,
+) => ScheduledActivityPublishedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  scheduledActivity: ScheduledActivityResponse.fromJson(
+    json['scheduled_activity'] as Map<String, dynamic>,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ScheduledActivityPublishedEventToJson(
+  ScheduledActivityPublishedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'scheduled_activity': instance.scheduledActivity.toJson(),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
+ScheduledActivityUpdatedEvent _$ScheduledActivityUpdatedEventFromJson(
+  Map<String, dynamic> json,
+) => ScheduledActivityUpdatedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  scheduledActivity: ScheduledActivityResponse.fromJson(
+    json['scheduled_activity'] as Map<String, dynamic>,
+  ),
+  type: json['type'] as String,
+  user: json['user'] == null ? null : UserResponseCommonFields.fromJson(json['user'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$ScheduledActivityUpdatedEventToJson(
+  ScheduledActivityUpdatedEvent instance,
+) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'scheduled_activity': instance.scheduledActivity.toJson(),
+  'type': instance.type,
+  'user': instance.user?.toJson(),
+};
+
 StoriesFeedUpdatedEvent _$StoriesFeedUpdatedEventFromJson(
   Map<String, dynamic> json,
 ) => StoriesFeedUpdatedEvent(
@@ -1617,7 +1845,7 @@ StoriesFeedUpdatedEvent _$StoriesFeedUpdatedEventFromJson(
     json['created_at'] as Object,
   ),
   custom: json['custom'] as Map<String, dynamic>,
-  feedVisibility: json['feed_visibility'] as String?,
+  feedVisibility: json['feed_visibility'] as FeedVisibility?,
   fid: json['fid'] as String,
   receivedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['received_at'],
@@ -1645,6 +1873,7 @@ Map<String, dynamic> _$StoriesFeedUpdatedEventToJson(
 };
 
 UserBannedEvent _$UserBannedEventFromJson(Map<String, dynamic> json) => UserBannedEvent(
+  banFromFutureChannels: json['ban_from_future_channels'] as bool?,
   channelCustom: json['channel_custom'] as Map<String, dynamic>?,
   channelId: json['channel_id'] as String?,
   channelMemberCount: (json['channel_member_count'] as num?)?.toInt(),
@@ -1680,6 +1909,7 @@ UserBannedEvent _$UserBannedEventFromJson(Map<String, dynamic> json) => UserBann
 );
 
 Map<String, dynamic> _$UserBannedEventToJson(UserBannedEvent instance) => <String, dynamic>{
+  'ban_from_future_channels': instance.banFromFutureChannels,
   'channel_custom': instance.channelCustom,
   'channel_id': instance.channelId,
   'channel_member_count': instance.channelMemberCount,
@@ -1732,6 +1962,44 @@ Map<String, dynamic> _$UserDeactivatedEventToJson(
   'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
   'created_by': instance.createdBy?.toJson(),
   'custom': instance.custom,
+  'received_at': _$JsonConverterToJson<Object, DateTime>(
+    instance.receivedAt,
+    const StreamDateTimeConverter().toJson,
+  ),
+  'type': instance.type,
+  'user': instance.user.toJson(),
+};
+
+UserDeletedEvent _$UserDeletedEventFromJson(Map<String, dynamic> json) => UserDeletedEvent(
+  createdAt: const StreamDateTimeConverter().fromJson(
+    json['created_at'] as Object,
+  ),
+  custom: json['custom'] as Map<String, dynamic>,
+  deleteConversation: json['delete_conversation'] as String,
+  deleteConversationChannels: json['delete_conversation_channels'] as bool,
+  deleteMessages: json['delete_messages'] as String,
+  deleteUser: json['delete_user'] as String,
+  hardDelete: json['hard_delete'] as bool,
+  markMessagesDeleted: json['mark_messages_deleted'] as bool,
+  receivedAt: _$JsonConverterFromJson<Object, DateTime>(
+    json['received_at'],
+    const StreamDateTimeConverter().fromJson,
+  ),
+  type: json['type'] as String,
+  user: UserResponseCommonFields.fromJson(
+    json['user'] as Map<String, dynamic>,
+  ),
+);
+
+Map<String, dynamic> _$UserDeletedEventToJson(UserDeletedEvent instance) => <String, dynamic>{
+  'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
+  'custom': instance.custom,
+  'delete_conversation': instance.deleteConversation,
+  'delete_conversation_channels': instance.deleteConversationChannels,
+  'delete_messages': instance.deleteMessages,
+  'delete_user': instance.deleteUser,
+  'hard_delete': instance.hardDelete,
+  'mark_messages_deleted': instance.markMessagesDeleted,
   'received_at': _$JsonConverterToJson<Object, DateTime>(
     instance.receivedAt,
     const StreamDateTimeConverter().toJson,

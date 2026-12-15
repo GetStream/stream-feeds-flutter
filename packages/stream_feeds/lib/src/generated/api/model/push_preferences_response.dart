@@ -18,16 +18,13 @@ part 'push_preferences_response.freezed.dart';
 @JsonSerializable()
 class PushPreferencesResponse with _$PushPreferencesResponse {
   const PushPreferencesResponse({
-    this.callLevel,
     this.chatLevel,
     this.chatPreferences,
     this.disabledUntil,
     this.feedsLevel,
     this.feedsPreferences,
+    this.schedule,
   });
-
-  @JsonKey(name: 'call_level')
-  final String? callLevel;
 
   @JsonKey(name: 'chat_level')
   final String? chatLevel;
@@ -44,6 +41,9 @@ class PushPreferencesResponse with _$PushPreferencesResponse {
 
   @JsonKey(name: 'feeds_preferences')
   final FeedsPreferencesResponse? feedsPreferences;
+
+  @JsonKey(name: 'schedule')
+  final PushScheduleResponse? schedule;
 
   Map<String, dynamic> toJson() => _$PushPreferencesResponseToJson(this);
 

@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 mixin _$CreateDeviceRequest {
   String? get hardwareId;
   String get id;
-  CreateDeviceRequestPushProvider get pushProvider;
+  CreateDeviceRequestIdType? get idType;
+  PushProviderName get pushProvider;
   String? get pushProviderName;
   bool? get voipToken;
 
@@ -26,6 +27,7 @@ mixin _$CreateDeviceRequest {
             other is CreateDeviceRequest &&
             (identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId) &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.idType, idType) || other.idType == idType) &&
             (identical(other.pushProvider, pushProvider) || other.pushProvider == pushProvider) &&
             (identical(other.pushProviderName, pushProviderName) || other.pushProviderName == pushProviderName) &&
             (identical(other.voipToken, voipToken) || other.voipToken == voipToken));
@@ -36,6 +38,7 @@ mixin _$CreateDeviceRequest {
     runtimeType,
     hardwareId,
     id,
+    idType,
     pushProvider,
     pushProviderName,
     voipToken,
@@ -43,6 +46,6 @@ mixin _$CreateDeviceRequest {
 
   @override
   String toString() {
-    return 'CreateDeviceRequest(hardwareId: $hardwareId, id: $id, pushProvider: $pushProvider, pushProviderName: $pushProviderName, voipToken: $voipToken)';
+    return 'CreateDeviceRequest(hardwareId: $hardwareId, id: $id, idType: $idType, pushProvider: $pushProvider, pushProviderName: $pushProviderName, voipToken: $voipToken)';
   }
 }

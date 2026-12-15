@@ -21,6 +21,7 @@ class GetOrCreateFeedResponse with _$GetOrCreateFeedResponse {
     required this.activities,
     required this.aggregatedActivities,
     required this.created,
+    this.degradedSelectors,
     required this.duration,
     required this.feed,
     required this.followers,
@@ -33,6 +34,7 @@ class GetOrCreateFeedResponse with _$GetOrCreateFeedResponse {
     this.notificationStatus,
     required this.pinnedActivities,
     this.prev,
+    this.requestId,
   });
 
   @JsonKey(name: 'activities')
@@ -43,6 +45,9 @@ class GetOrCreateFeedResponse with _$GetOrCreateFeedResponse {
 
   @JsonKey(name: 'created')
   final bool created;
+
+  @JsonKey(name: 'degraded_selectors')
+  final List<String>? degradedSelectors;
 
   @JsonKey(name: 'duration')
   final String duration;
@@ -79,6 +84,9 @@ class GetOrCreateFeedResponse with _$GetOrCreateFeedResponse {
 
   @JsonKey(name: 'prev')
   final String? prev;
+
+  @JsonKey(name: 'request_id')
+  final String? requestId;
 
   Map<String, dynamic> toJson() => _$GetOrCreateFeedResponseToJson(this);
 

@@ -13,6 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$ChannelResponse {
+  int? get activeMemberCount;
   bool? get autoTranslationEnabled;
   String? get autoTranslationLanguage;
   bool? get blocked;
@@ -25,6 +26,7 @@ mixin _$ChannelResponse {
   DateTime? get deletedAt;
   bool get disabled;
   List<String>? get filterTags;
+  ChannelForkSummary? get fork;
   bool get frozen;
   bool? get hidden;
   DateTime? get hideMessagesBefore;
@@ -47,6 +49,7 @@ mixin _$ChannelResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ChannelResponse &&
+            (identical(other.activeMemberCount, activeMemberCount) || other.activeMemberCount == activeMemberCount) &&
             (identical(other.autoTranslationEnabled, autoTranslationEnabled) ||
                 other.autoTranslationEnabled == autoTranslationEnabled) &&
             (identical(
@@ -67,6 +70,7 @@ mixin _$ChannelResponse {
               other.filterTags,
               filterTags,
             ) &&
+            (identical(other.fork, fork) || other.fork == fork) &&
             (identical(other.frozen, frozen) || other.frozen == frozen) &&
             (identical(other.hidden, hidden) || other.hidden == hidden) &&
             (identical(other.hideMessagesBefore, hideMessagesBefore) ||
@@ -92,6 +96,7 @@ mixin _$ChannelResponse {
   @override
   int get hashCode => Object.hashAll([
     runtimeType,
+    activeMemberCount,
     autoTranslationEnabled,
     autoTranslationLanguage,
     blocked,
@@ -104,6 +109,7 @@ mixin _$ChannelResponse {
     deletedAt,
     disabled,
     const DeepCollectionEquality().hash(filterTags),
+    fork,
     frozen,
     hidden,
     hideMessagesBefore,
@@ -124,6 +130,6 @@ mixin _$ChannelResponse {
 
   @override
   String toString() {
-    return 'ChannelResponse(autoTranslationEnabled: $autoTranslationEnabled, autoTranslationLanguage: $autoTranslationLanguage, blocked: $blocked, cid: $cid, config: $config, cooldown: $cooldown, createdAt: $createdAt, createdBy: $createdBy, custom: $custom, deletedAt: $deletedAt, disabled: $disabled, filterTags: $filterTags, frozen: $frozen, hidden: $hidden, hideMessagesBefore: $hideMessagesBefore, id: $id, lastMessageAt: $lastMessageAt, memberCount: $memberCount, members: $members, messageCount: $messageCount, muteExpiresAt: $muteExpiresAt, muted: $muted, ownCapabilities: $ownCapabilities, team: $team, truncatedAt: $truncatedAt, truncatedBy: $truncatedBy, type: $type, updatedAt: $updatedAt)';
+    return 'ChannelResponse(activeMemberCount: $activeMemberCount, autoTranslationEnabled: $autoTranslationEnabled, autoTranslationLanguage: $autoTranslationLanguage, blocked: $blocked, cid: $cid, config: $config, cooldown: $cooldown, createdAt: $createdAt, createdBy: $createdBy, custom: $custom, deletedAt: $deletedAt, disabled: $disabled, filterTags: $filterTags, fork: $fork, frozen: $frozen, hidden: $hidden, hideMessagesBefore: $hideMessagesBefore, id: $id, lastMessageAt: $lastMessageAt, memberCount: $memberCount, members: $members, messageCount: $messageCount, muteExpiresAt: $muteExpiresAt, muted: $muted, ownCapabilities: $ownCapabilities, team: $team, truncatedAt: $truncatedAt, truncatedBy: $truncatedBy, type: $type, updatedAt: $updatedAt)';
   }
 }

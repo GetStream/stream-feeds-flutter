@@ -31,7 +31,7 @@ class FeedGroupChangedEvent extends core.WsEvent with _$FeedGroupChangedEvent im
   final FeedGroup? feedGroup;
 
   @JsonKey(name: 'feed_visibility')
-  final String? feedVisibility;
+  final FeedVisibility? feedVisibility;
 
   @JsonKey(name: 'fid')
   final String fid;

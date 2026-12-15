@@ -19,15 +19,31 @@ part 'ai_video_config_response.freezed.dart';
 class AIVideoConfigResponse with _$AIVideoConfigResponse {
   const AIVideoConfigResponse({
     this.async,
+    this.audioConfig,
     required this.enabled,
+    this.keyframeConfig,
+    this.ocrRules,
+    this.ocrSeverityRules,
     required this.rules,
   });
 
   @JsonKey(name: 'async')
   final bool? async;
 
+  @JsonKey(name: 'audio_config')
+  final AIAudioConfigResponse? audioConfig;
+
   @JsonKey(name: 'enabled')
   final bool enabled;
+
+  @JsonKey(name: 'keyframe_config')
+  final KeyframeConfigResponse? keyframeConfig;
+
+  @JsonKey(name: 'ocr_rules')
+  final List<OCRRule>? ocrRules;
+
+  @JsonKey(name: 'ocr_severity_rules')
+  final List<BodyguardRule>? ocrSeverityRules;
 
   @JsonKey(name: 'rules')
   final List<AWSRekognitionRule> rules;

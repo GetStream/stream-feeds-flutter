@@ -18,7 +18,7 @@ FeedRequest _$FeedRequestFromJson(Map<String, dynamic> json) => FeedRequest(
       ?.map((e) => FeedMemberRequest.fromJson(e as Map<String, dynamic>))
       .toList(),
   name: json['name'] as String?,
-  visibility: json['visibility'] as FeedRequestVisibility?,
+  visibility: json['visibility'] as FeedVisibility?,
 );
 
 Map<String, dynamic> _$FeedRequestToJson(FeedRequest instance) => <String, dynamic>{

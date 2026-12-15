@@ -13,11 +13,6 @@ import '../models.dart';
 part 'poll_response_data.g.dart';
 part 'poll_response_data.freezed.dart';
 
-extension type const PollResponseDataVotingVisibility(String _) implements String {
-  static const anonymous = PollResponseDataVotingVisibility('anonymous');
-  static const public = PollResponseDataVotingVisibility('public');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -117,7 +112,7 @@ class PollResponseData with _$PollResponseData {
   final Map<String, int> voteCountsByOption;
 
   @JsonKey(name: 'voting_visibility')
-  final PollResponseDataVotingVisibility votingVisibility;
+  final VotingVisibility votingVisibility;
 
   Map<String, dynamic> toJson() => _$PollResponseDataToJson(this);
 

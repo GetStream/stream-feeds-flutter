@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$SortParamRequest {
   int? get direction;
   String? get field;
-  String? get type;
+  SortParamType? get type;
 
   @override
   bool operator ==(Object other) {

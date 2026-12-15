@@ -10,7 +10,7 @@ ChangeFeedVisibilityRequest _$ChangeFeedVisibilityRequestFromJson(
   Map<String, dynamic> json,
 ) => ChangeFeedVisibilityRequest(
   pendingFollowsAction: json['pending_follows_action'] as ChangeFeedVisibilityRequestPendingFollowsAction?,
-  visibility: json['visibility'] as ChangeFeedVisibilityRequestVisibility,
+  visibility: json['visibility'] as FeedVisibility,
 );
 
 Map<String, dynamic> _$ChangeFeedVisibilityRequestToJson(

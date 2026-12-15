@@ -18,14 +18,6 @@ extension type const ChangeFeedVisibilityRequestPendingFollowsAction(String _) i
   static const reject = ChangeFeedVisibilityRequestPendingFollowsAction('reject');
 }
 
-extension type const ChangeFeedVisibilityRequestVisibility(String _) implements String {
-  static const followers = ChangeFeedVisibilityRequestVisibility('followers');
-  static const members = ChangeFeedVisibilityRequestVisibility('members');
-  static const private = ChangeFeedVisibilityRequestVisibility('private');
-  static const public = ChangeFeedVisibilityRequestVisibility('public');
-  static const visible = ChangeFeedVisibilityRequestVisibility('visible');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -39,7 +31,7 @@ class ChangeFeedVisibilityRequest with _$ChangeFeedVisibilityRequest {
   final ChangeFeedVisibilityRequestPendingFollowsAction? pendingFollowsAction;
 
   @JsonKey(name: 'visibility')
-  final ChangeFeedVisibilityRequestVisibility visibility;
+  final FeedVisibility visibility;
 
   Map<String, dynamic> toJson() => _$ChangeFeedVisibilityRequestToJson(this);
 

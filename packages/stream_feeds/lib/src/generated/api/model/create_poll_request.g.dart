@@ -20,7 +20,7 @@ CreatePollRequest _$CreatePollRequestFromJson(Map<String, dynamic> json) => Crea
       ?.map((e) => PollOptionInput.fromJson(e as Map<String, dynamic>))
       .toList(),
   team: json['team'] as String?,
-  votingVisibility: json['voting_visibility'] as CreatePollRequestVotingVisibility?,
+  votingVisibility: json['voting_visibility'] as VotingVisibility?,
 );
 
 Map<String, dynamic> _$CreatePollRequestToJson(CreatePollRequest instance) => <String, dynamic>{

@@ -30,7 +30,7 @@ class SortParamRequest with _$SortParamRequest {
   final String? field;
 
   @JsonKey(name: 'type')
-  final String? type;
+  final SortParamType? type;
 
   Map<String, dynamic> toJson() => _$SortParamRequestToJson(this);
 

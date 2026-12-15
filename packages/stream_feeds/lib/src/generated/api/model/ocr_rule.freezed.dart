@@ -13,7 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$OCRRule {
-  OCRRuleAction get action;
+  ModerationAction get action;
   String get label;
 
   @override

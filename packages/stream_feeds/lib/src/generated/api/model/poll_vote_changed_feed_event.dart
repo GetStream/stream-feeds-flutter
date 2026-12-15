@@ -28,7 +28,7 @@ class PollVoteChangedFeedEvent extends core.WsEvent with _$PollVoteChangedFeedEv
   final Map<String, Object?> custom;
 
   @JsonKey(name: 'feed_visibility')
-  final String? feedVisibility;
+  final FeedVisibility? feedVisibility;
 
   @JsonKey(name: 'fid')
   final String fid;

@@ -16,6 +16,7 @@ mixin _$AddActivityResponse {
   ActivityResponse get activity;
   String get duration;
   int? get mentionNotificationsCreated;
+  List<String>? get skippedExisting;
 
   @override
   bool operator ==(Object other) {
@@ -28,14 +29,24 @@ mixin _$AddActivityResponse {
                   other.mentionNotificationsCreated,
                   mentionNotificationsCreated,
                 ) ||
-                other.mentionNotificationsCreated == mentionNotificationsCreated));
+                other.mentionNotificationsCreated == mentionNotificationsCreated) &&
+            const DeepCollectionEquality().equals(
+              other.skippedExisting,
+              skippedExisting,
+            ));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, activity, duration, mentionNotificationsCreated);
+  int get hashCode => Object.hash(
+    runtimeType,
+    activity,
+    duration,
+    mentionNotificationsCreated,
+    const DeepCollectionEquality().hash(skippedExisting),
+  );
 
   @override
   String toString() {
-    return 'AddActivityResponse(activity: $activity, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated)';
+    return 'AddActivityResponse(activity: $activity, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated, skippedExisting: $skippedExisting)';
   }
 }

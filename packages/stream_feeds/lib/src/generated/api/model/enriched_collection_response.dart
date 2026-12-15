@@ -13,11 +13,6 @@ import '../models.dart';
 part 'enriched_collection_response.g.dart';
 part 'enriched_collection_response.freezed.dart';
 
-extension type const EnrichedCollectionResponseStatus(String _) implements String {
-  static const notfound = EnrichedCollectionResponseStatus('notfound');
-  static const ok = EnrichedCollectionResponseStatus('ok');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -46,7 +41,7 @@ class EnrichedCollectionResponse with _$EnrichedCollectionResponse {
   final String name;
 
   @JsonKey(name: 'status')
-  final EnrichedCollectionResponseStatus status;
+  final CollectionStatus status;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'updated_at')

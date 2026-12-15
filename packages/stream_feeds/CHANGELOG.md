@@ -6,6 +6,15 @@
 - Generated enum types (`FeedInputVisibility`, `AddActivityRequestVisibility`, …) have a public constructor and no `fromJson`/`toJson`: use `FeedInputVisibility('value')` instead of `FeedInputVisibility.fromJson('value')`
 - `WSEvent.fromJson` returns the event itself and `WSEvent` is sealed, so `.wrapped` is gone
 - `ChannelConfigWithInfoAutomod.aI` is renamed to `ai`
+- The per-model enum types are replaced by shared ones: `FeedResponseVisibility`, `FeedInputVisibility` and the other feed visibilities become `FeedVisibility`, `AddActivityRequestRestrictReplies` and its siblings become `RestrictReplies`, `ActivityResponseVisibility` becomes `ActivityVisibility`, `CommentResponseStatus` becomes `CommentStatus`, `CreateDeviceRequestPushProvider` becomes `PushProviderName`, and so on. The old names remain as deprecated typedefs, so existing code keeps compiling
+- `FeedVisibility`, `CollectionStatus`, `CommentStatus`, `FeedMemberStatus`, `FollowStatus` and `FollowPushPreference` are now the generated types. Their constants are unchanged, but `.value` is gone: they implement `String`, so use the value itself
+- `CommentResponse` and `ThreadedCommentResponse` take a required `hidden`
+- `PushPreferenceInput.callLevel` and `PushPreferenceInputCallLevel` are removed
+- `UserData.revokeTokensIssuedBefore` and `ModerationConfigData`'s `automodPlatformCircumventionConfig`, `automodSemanticFiltersConfig` and `automodToxicityConfig` are deprecated and always `null`: the API no longer returns them
+
+### 🔄 Changed
+
+- Updated the API spec to v242.0.0
 
 ## 0.6.3
 

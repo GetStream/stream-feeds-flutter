@@ -23,6 +23,7 @@ mixin _$EnrichedActivity {
   Map<String, int>? get reactionCounts;
   double? get score;
   Data? get target;
+  String? get time;
   List<String>? get to;
   String? get verb;
 
@@ -50,6 +51,7 @@ mixin _$EnrichedActivity {
             ) &&
             (identical(other.score, score) || other.score == score) &&
             (identical(other.target, target) || other.target == target) &&
+            (identical(other.time, time) || other.time == time) &&
             const DeepCollectionEquality().equals(other.to, to) &&
             (identical(other.verb, verb) || other.verb == verb));
   }
@@ -67,12 +69,13 @@ mixin _$EnrichedActivity {
     const DeepCollectionEquality().hash(reactionCounts),
     score,
     target,
+    time,
     const DeepCollectionEquality().hash(to),
     verb,
   );
 
   @override
   String toString() {
-    return 'EnrichedActivity(actor: $actor, foreignId: $foreignId, id: $id, latestReactions: $latestReactions, object: $object, origin: $origin, ownReactions: $ownReactions, reactionCounts: $reactionCounts, score: $score, target: $target, to: $to, verb: $verb)';
+    return 'EnrichedActivity(actor: $actor, foreignId: $foreignId, id: $id, latestReactions: $latestReactions, object: $object, origin: $origin, ownReactions: $ownReactions, reactionCounts: $reactionCounts, score: $score, target: $target, time: $time, to: $to, verb: $verb)';
   }
 }

@@ -13,12 +13,13 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$FollowRequest {
+  DateTime? get activityCopyAfter;
   int? get activityCopyLimit;
   bool? get copyCustomToNotification;
   bool? get createNotificationActivity;
   Map<String, Object?>? get custom;
   bool? get enrichOwnFields;
-  FollowRequestPushPreference? get pushPreference;
+  FollowPushPreference? get pushPreference;
   bool? get skipPush;
   String get source;
   String get target;
@@ -28,6 +29,7 @@ mixin _$FollowRequest {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is FollowRequest &&
+            (identical(other.activityCopyAfter, activityCopyAfter) || other.activityCopyAfter == activityCopyAfter) &&
             (identical(other.activityCopyLimit, activityCopyLimit) || other.activityCopyLimit == activityCopyLimit) &&
             (identical(
                   other.copyCustomToNotification,
@@ -50,6 +52,7 @@ mixin _$FollowRequest {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    activityCopyAfter,
     activityCopyLimit,
     copyCustomToNotification,
     createNotificationActivity,
@@ -63,6 +66,6 @@ mixin _$FollowRequest {
 
   @override
   String toString() {
-    return 'FollowRequest(activityCopyLimit: $activityCopyLimit, copyCustomToNotification: $copyCustomToNotification, createNotificationActivity: $createNotificationActivity, custom: $custom, enrichOwnFields: $enrichOwnFields, pushPreference: $pushPreference, skipPush: $skipPush, source: $source, target: $target)';
+    return 'FollowRequest(activityCopyAfter: $activityCopyAfter, activityCopyLimit: $activityCopyLimit, copyCustomToNotification: $copyCustomToNotification, createNotificationActivity: $createNotificationActivity, custom: $custom, enrichOwnFields: $enrichOwnFields, pushPreference: $pushPreference, skipPush: $skipPush, source: $source, target: $target)';
   }
 }

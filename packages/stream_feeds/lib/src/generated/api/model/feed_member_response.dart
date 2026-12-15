@@ -13,12 +13,6 @@ import '../models.dart';
 part 'feed_member_response.g.dart';
 part 'feed_member_response.freezed.dart';
 
-extension type const FeedMemberResponseStatus(String _) implements String {
-  static const member = FeedMemberResponseStatus('member');
-  static const pending = FeedMemberResponseStatus('pending');
-  static const rejected = FeedMemberResponseStatus('rejected');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -57,7 +51,7 @@ class FeedMemberResponse with _$FeedMemberResponse {
   final String role;
 
   @JsonKey(name: 'status')
-  final FeedMemberResponseStatus status;
+  final FeedMemberStatus status;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'updated_at')

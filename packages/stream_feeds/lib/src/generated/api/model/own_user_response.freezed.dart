@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$OwnUserResponse {
   int? get avgResponseTime;
   bool get banned;
-  List<String>? get blockedUserIds;
+  List<String> get blockedUserIds;
   List<ChannelMute> get channelMutes;
   DateTime get createdAt;
   Map<String, Object?> get custom;
@@ -33,7 +33,6 @@ mixin _$OwnUserResponse {
   bool get online;
   PrivacySettingsResponse? get privacySettings;
   PushPreferencesResponse? get pushPreferences;
-  DateTime? get revokeTokensIssuedBefore;
   String get role;
   List<String> get teams;
   Map<String, String>? get teamsRole;
@@ -78,11 +77,6 @@ mixin _$OwnUserResponse {
             (identical(other.online, online) || other.online == online) &&
             (identical(other.privacySettings, privacySettings) || other.privacySettings == privacySettings) &&
             (identical(other.pushPreferences, pushPreferences) || other.pushPreferences == pushPreferences) &&
-            (identical(
-                  other.revokeTokensIssuedBefore,
-                  revokeTokensIssuedBefore,
-                ) ||
-                other.revokeTokensIssuedBefore == revokeTokensIssuedBefore) &&
             (identical(other.role, role) || other.role == role) &&
             const DeepCollectionEquality().equals(other.teams, teams) &&
             const DeepCollectionEquality().equals(other.teamsRole, teamsRole) &&
@@ -120,7 +114,6 @@ mixin _$OwnUserResponse {
     online,
     privacySettings,
     pushPreferences,
-    revokeTokensIssuedBefore,
     role,
     const DeepCollectionEquality().hash(teams),
     const DeepCollectionEquality().hash(teamsRole),
@@ -134,6 +127,6 @@ mixin _$OwnUserResponse {
 
   @override
   String toString() {
-    return 'OwnUserResponse(avgResponseTime: $avgResponseTime, banned: $banned, blockedUserIds: $blockedUserIds, channelMutes: $channelMutes, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, devices: $devices, id: $id, image: $image, invisible: $invisible, language: $language, lastActive: $lastActive, latestHiddenChannels: $latestHiddenChannels, mutes: $mutes, name: $name, online: $online, privacySettings: $privacySettings, pushPreferences: $pushPreferences, revokeTokensIssuedBefore: $revokeTokensIssuedBefore, role: $role, teams: $teams, teamsRole: $teamsRole, totalUnreadCount: $totalUnreadCount, totalUnreadCountByTeam: $totalUnreadCountByTeam, unreadChannels: $unreadChannels, unreadCount: $unreadCount, unreadThreads: $unreadThreads, updatedAt: $updatedAt)';
+    return 'OwnUserResponse(avgResponseTime: $avgResponseTime, banned: $banned, blockedUserIds: $blockedUserIds, channelMutes: $channelMutes, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, devices: $devices, id: $id, image: $image, invisible: $invisible, language: $language, lastActive: $lastActive, latestHiddenChannels: $latestHiddenChannels, mutes: $mutes, name: $name, online: $online, privacySettings: $privacySettings, pushPreferences: $pushPreferences, role: $role, teams: $teams, teamsRole: $teamsRole, totalUnreadCount: $totalUnreadCount, totalUnreadCountByTeam: $totalUnreadCountByTeam, unreadChannels: $unreadChannels, unreadCount: $unreadCount, unreadThreads: $unreadThreads, updatedAt: $updatedAt)';
   }
 }

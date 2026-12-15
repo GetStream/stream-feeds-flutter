@@ -39,7 +39,7 @@ class ChannelMemberResponse with _$ChannelMemberResponse {
     this.status,
     required this.updatedAt,
     this.user,
-    this.userId,
+    required this.userId,
   });
 
   @StreamDateTimeConverter()
@@ -115,7 +115,7 @@ class ChannelMemberResponse with _$ChannelMemberResponse {
   final UserResponse? user;
 
   @JsonKey(name: 'user_id')
-  final String? userId;
+  final String userId;
 
   Map<String, dynamic> toJson() => _$ChannelMemberResponseToJson(this);
 

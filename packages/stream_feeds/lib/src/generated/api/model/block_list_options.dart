@@ -13,12 +13,6 @@ import '../models.dart';
 part 'block_list_options.g.dart';
 part 'block_list_options.freezed.dart';
 
-extension type const BlockListOptionsBehavior(String _) implements String {
-  static const block = BlockListOptionsBehavior('block');
-  static const flag = BlockListOptionsBehavior('flag');
-  static const shadowBlock = BlockListOptionsBehavior('shadow_block');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -29,7 +23,7 @@ class BlockListOptions with _$BlockListOptions {
   });
 
   @JsonKey(name: 'behavior')
-  final BlockListOptionsBehavior behavior;
+  final ChannelModerationBehavior behavior;
 
   @JsonKey(name: 'blocklist')
   final String blocklist;

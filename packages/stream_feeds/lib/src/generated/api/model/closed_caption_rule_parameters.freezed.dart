@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ClosedCaptionRuleParameters {
   List<String>? get harmLabels;
   Map<String, String>? get llmHarmLabels;
+  List<String>? get severities;
   String? get severity;
   int? get threshold;
   String? get timeWindow;
@@ -32,6 +33,10 @@ mixin _$ClosedCaptionRuleParameters {
               other.llmHarmLabels,
               llmHarmLabels,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity) &&
             (identical(other.threshold, threshold) || other.threshold == threshold) &&
             (identical(other.timeWindow, timeWindow) || other.timeWindow == timeWindow));
@@ -42,6 +47,7 @@ mixin _$ClosedCaptionRuleParameters {
     runtimeType,
     const DeepCollectionEquality().hash(harmLabels),
     const DeepCollectionEquality().hash(llmHarmLabels),
+    const DeepCollectionEquality().hash(severities),
     severity,
     threshold,
     timeWindow,
@@ -49,6 +55,6 @@ mixin _$ClosedCaptionRuleParameters {
 
   @override
   String toString() {
-    return 'ClosedCaptionRuleParameters(harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
+    return 'ClosedCaptionRuleParameters(harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, severities: $severities, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
   }
 }

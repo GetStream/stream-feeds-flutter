@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$QueryFollowsResponse {
   String get duration;
   List<FollowResponse> get follows;
+  Map<String, int>? get groupCounts;
   String? get next;
   String? get prev;
 
@@ -25,6 +26,10 @@ mixin _$QueryFollowsResponse {
             other is QueryFollowsResponse &&
             (identical(other.duration, duration) || other.duration == duration) &&
             const DeepCollectionEquality().equals(other.follows, follows) &&
+            const DeepCollectionEquality().equals(
+              other.groupCounts,
+              groupCounts,
+            ) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.prev, prev) || other.prev == prev));
   }
@@ -34,12 +39,13 @@ mixin _$QueryFollowsResponse {
     runtimeType,
     duration,
     const DeepCollectionEquality().hash(follows),
+    const DeepCollectionEquality().hash(groupCounts),
     next,
     prev,
   );
 
   @override
   String toString() {
-    return 'QueryFollowsResponse(duration: $duration, follows: $follows, next: $next, prev: $prev)';
+    return 'QueryFollowsResponse(duration: $duration, follows: $follows, groupCounts: $groupCounts, next: $next, prev: $prev)';
   }
 }

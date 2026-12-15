@@ -18,11 +18,16 @@ part 'query_appeals_response.freezed.dart';
 @JsonSerializable()
 class QueryAppealsResponse with _$QueryAppealsResponse {
   const QueryAppealsResponse({
+    this.capped,
     required this.duration,
     required this.items,
     this.next,
     this.prev,
+    this.total,
   });
+
+  @JsonKey(name: 'capped')
+  final bool? capped;
 
   @JsonKey(name: 'duration')
   final String duration;
@@ -35,6 +40,9 @@ class QueryAppealsResponse with _$QueryAppealsResponse {
 
   @JsonKey(name: 'prev')
   final String? prev;
+
+  @JsonKey(name: 'total')
+  final int? total;
 
   Map<String, dynamic> toJson() => _$QueryAppealsResponseToJson(this);
 

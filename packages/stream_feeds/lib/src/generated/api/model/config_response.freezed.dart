@@ -26,10 +26,12 @@ mixin _$ConfigResponse {
   List<BodyguardProfileSummary>? get availableBodyguardProfiles;
   BlockListConfig? get blockListConfig;
   DateTime get createdAt;
+  ModerationEngineConfigResponse? get engine;
   FloodConfig? get floodConfig;
   IntentConfigResponse? get intentConfig;
   String get key;
   LLMConfig? get llmConfig;
+  int? get publishedVersion;
   List<String> get supportedVideoCallHarmTypes;
   String get team;
   DateTime get updatedAt;
@@ -72,10 +74,12 @@ mixin _$ConfigResponse {
             ) &&
             (identical(other.blockListConfig, blockListConfig) || other.blockListConfig == blockListConfig) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            (identical(other.engine, engine) || other.engine == engine) &&
             (identical(other.floodConfig, floodConfig) || other.floodConfig == floodConfig) &&
             (identical(other.intentConfig, intentConfig) || other.intentConfig == intentConfig) &&
             (identical(other.key, key) || other.key == key) &&
             (identical(other.llmConfig, llmConfig) || other.llmConfig == llmConfig) &&
+            (identical(other.publishedVersion, publishedVersion) || other.publishedVersion == publishedVersion) &&
             const DeepCollectionEquality().equals(
               other.supportedVideoCallHarmTypes,
               supportedVideoCallHarmTypes,
@@ -104,10 +108,12 @@ mixin _$ConfigResponse {
     const DeepCollectionEquality().hash(availableBodyguardProfiles),
     blockListConfig,
     createdAt,
+    engine,
     floodConfig,
     intentConfig,
     key,
     llmConfig,
+    publishedVersion,
     const DeepCollectionEquality().hash(supportedVideoCallHarmTypes),
     team,
     updatedAt,
@@ -117,6 +123,6 @@ mixin _$ConfigResponse {
 
   @override
   String toString() {
-    return 'ConfigResponse(aiAudioConfig: $aiAudioConfig, aiImageConfig: $aiImageConfig, aiImageLabelDefinitions: $aiImageLabelDefinitions, aiImageSubclassifications: $aiImageSubclassifications, aiTextConfig: $aiTextConfig, aiVideoConfig: $aiVideoConfig, async: $async, automodPlatformCircumventionConfig: $automodPlatformCircumventionConfig, automodSemanticFiltersConfig: $automodSemanticFiltersConfig, automodToxicityConfig: $automodToxicityConfig, availableBodyguardProfiles: $availableBodyguardProfiles, blockListConfig: $blockListConfig, createdAt: $createdAt, floodConfig: $floodConfig, intentConfig: $intentConfig, key: $key, llmConfig: $llmConfig, supportedVideoCallHarmTypes: $supportedVideoCallHarmTypes, team: $team, updatedAt: $updatedAt, velocityFilterConfig: $velocityFilterConfig, videoCallRuleConfig: $videoCallRuleConfig)';
+    return 'ConfigResponse(aiAudioConfig: $aiAudioConfig, aiImageConfig: $aiImageConfig, aiImageLabelDefinitions: $aiImageLabelDefinitions, aiImageSubclassifications: $aiImageSubclassifications, aiTextConfig: $aiTextConfig, aiVideoConfig: $aiVideoConfig, async: $async, automodPlatformCircumventionConfig: $automodPlatformCircumventionConfig, automodSemanticFiltersConfig: $automodSemanticFiltersConfig, automodToxicityConfig: $automodToxicityConfig, availableBodyguardProfiles: $availableBodyguardProfiles, blockListConfig: $blockListConfig, createdAt: $createdAt, engine: $engine, floodConfig: $floodConfig, intentConfig: $intentConfig, key: $key, llmConfig: $llmConfig, publishedVersion: $publishedVersion, supportedVideoCallHarmTypes: $supportedVideoCallHarmTypes, team: $team, updatedAt: $updatedAt, velocityFilterConfig: $velocityFilterConfig, videoCallRuleConfig: $videoCallRuleConfig)';
   }
 }

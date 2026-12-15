@@ -13,6 +13,8 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AIAudioConfigRequest {
+  AITextConfig? get aiTextConfig;
+  LLMConfig? get llmConfig;
   String? get profile;
   List<BodyguardRule>? get rules;
 
@@ -21,6 +23,8 @@ mixin _$AIAudioConfigRequest {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AIAudioConfigRequest &&
+            (identical(other.aiTextConfig, aiTextConfig) || other.aiTextConfig == aiTextConfig) &&
+            (identical(other.llmConfig, llmConfig) || other.llmConfig == llmConfig) &&
             (identical(other.profile, profile) || other.profile == profile) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
@@ -28,12 +32,14 @@ mixin _$AIAudioConfigRequest {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    aiTextConfig,
+    llmConfig,
     profile,
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIAudioConfigRequest(profile: $profile, rules: $rules)';
+    return 'AIAudioConfigRequest(aiTextConfig: $aiTextConfig, llmConfig: $llmConfig, profile: $profile, rules: $rules)';
   }
 }

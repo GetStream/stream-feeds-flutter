@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$IPFlagCountRuleParameters {
   List<String>? get harmLabels;
+  List<String>? get severities;
   String? get severity;
   int? get threshold;
   String? get timeWindow;
@@ -27,6 +28,10 @@ mixin _$IPFlagCountRuleParameters {
               other.harmLabels,
               harmLabels,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity) &&
             (identical(other.threshold, threshold) || other.threshold == threshold) &&
             (identical(other.timeWindow, timeWindow) || other.timeWindow == timeWindow));
@@ -36,6 +41,7 @@ mixin _$IPFlagCountRuleParameters {
   int get hashCode => Object.hash(
     runtimeType,
     const DeepCollectionEquality().hash(harmLabels),
+    const DeepCollectionEquality().hash(severities),
     severity,
     threshold,
     timeWindow,
@@ -43,6 +49,6 @@ mixin _$IPFlagCountRuleParameters {
 
   @override
   String toString() {
-    return 'IPFlagCountRuleParameters(harmLabels: $harmLabels, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
+    return 'IPFlagCountRuleParameters(harmLabels: $harmLabels, severities: $severities, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
   }
 }

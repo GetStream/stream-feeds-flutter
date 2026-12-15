@@ -27,12 +27,12 @@ UpdateActivityRequest _$UpdateActivityRequestFromJson(
   location: json['location'] == null ? null : Location.fromJson(json['location'] as Map<String, dynamic>),
   mentionedUserIds: (json['mentioned_user_ids'] as List<dynamic>?)?.map((e) => e as String).toList(),
   pollId: json['poll_id'] as String?,
-  restrictReplies: json['restrict_replies'] as UpdateActivityRequestRestrictReplies?,
+  restrictReplies: json['restrict_replies'] as RestrictReplies?,
   runActivityProcessors: json['run_activity_processors'] as bool?,
   searchData: json['search_data'] as Map<String, dynamic>?,
   skipEnrichUrl: json['skip_enrich_url'] as bool?,
   text: json['text'] as String?,
-  visibility: json['visibility'] as UpdateActivityRequestVisibility?,
+  visibility: json['visibility'] as ActivityVisibility?,
   visibilityTag: json['visibility_tag'] as String?,
 );
 

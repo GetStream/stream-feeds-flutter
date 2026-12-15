@@ -13,6 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$ContentCustomPropertyCountParameters {
+  Object? get expectedValue;
   String? get operator;
   String? get propertyKey;
   int? get threshold;
@@ -23,6 +24,10 @@ mixin _$ContentCustomPropertyCountParameters {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ContentCustomPropertyCountParameters &&
+            const DeepCollectionEquality().equals(
+              other.expectedValue,
+              expectedValue,
+            ) &&
             (identical(other.operator, operator) || other.operator == operator) &&
             (identical(other.propertyKey, propertyKey) || other.propertyKey == propertyKey) &&
             (identical(other.threshold, threshold) || other.threshold == threshold) &&
@@ -30,10 +35,17 @@ mixin _$ContentCustomPropertyCountParameters {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, operator, propertyKey, threshold, timeWindow);
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(expectedValue),
+    operator,
+    propertyKey,
+    threshold,
+    timeWindow,
+  );
 
   @override
   String toString() {
-    return 'ContentCustomPropertyCountParameters(operator: $operator, propertyKey: $propertyKey, threshold: $threshold, timeWindow: $timeWindow)';
+    return 'ContentCustomPropertyCountParameters(expectedValue: $expectedValue, operator: $operator, propertyKey: $propertyKey, threshold: $threshold, timeWindow: $timeWindow)';
   }
 }

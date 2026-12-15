@@ -13,11 +13,6 @@ import '../models.dart';
 part 'update_follow_request.g.dart';
 part 'update_follow_request.freezed.dart';
 
-extension type const UpdateFollowRequestPushPreference(String _) implements String {
-  static const all = UpdateFollowRequestPushPreference('all');
-  static const none = UpdateFollowRequestPushPreference('none');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -55,7 +50,7 @@ class UpdateFollowRequest with _$UpdateFollowRequest {
   final String? followerRole;
 
   @JsonKey(name: 'push_preference')
-  final UpdateFollowRequestPushPreference? pushPreference;
+  final FollowPushPreference? pushPreference;
 
   @JsonKey(name: 'skip_push')
   final bool? skipPush;

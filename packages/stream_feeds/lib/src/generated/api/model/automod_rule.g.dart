@@ -7,7 +7,7 @@ part of 'automod_rule.dart';
 // **************************************************************************
 
 AutomodRule _$AutomodRuleFromJson(Map<String, dynamic> json) => AutomodRule(
-  action: json['action'] as AutomodRuleAction,
+  action: json['action'] as ModerationAction,
   label: json['label'] as String,
   threshold: (json['threshold'] as num).toDouble(),
 );

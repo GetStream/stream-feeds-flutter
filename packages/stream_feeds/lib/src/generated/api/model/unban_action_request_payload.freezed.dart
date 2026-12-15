@@ -16,6 +16,7 @@ mixin _$UnbanActionRequestPayload {
   String? get channelCid;
   String? get decisionReason;
   bool? get removeFutureChannelsBan;
+  bool? get restoreShadowedMessages;
   String? get targetUserId;
 
   @override
@@ -30,6 +31,11 @@ mixin _$UnbanActionRequestPayload {
                   removeFutureChannelsBan,
                 ) ||
                 other.removeFutureChannelsBan == removeFutureChannelsBan) &&
+            (identical(
+                  other.restoreShadowedMessages,
+                  restoreShadowedMessages,
+                ) ||
+                other.restoreShadowedMessages == restoreShadowedMessages) &&
             (identical(other.targetUserId, targetUserId) || other.targetUserId == targetUserId));
   }
 
@@ -39,11 +45,12 @@ mixin _$UnbanActionRequestPayload {
     channelCid,
     decisionReason,
     removeFutureChannelsBan,
+    restoreShadowedMessages,
     targetUserId,
   );
 
   @override
   String toString() {
-    return 'UnbanActionRequestPayload(channelCid: $channelCid, decisionReason: $decisionReason, removeFutureChannelsBan: $removeFutureChannelsBan, targetUserId: $targetUserId)';
+    return 'UnbanActionRequestPayload(channelCid: $channelCid, decisionReason: $decisionReason, removeFutureChannelsBan: $removeFutureChannelsBan, restoreShadowedMessages: $restoreShadowedMessages, targetUserId: $targetUserId)';
   }
 }

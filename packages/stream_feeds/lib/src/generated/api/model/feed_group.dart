@@ -67,7 +67,7 @@ class FeedGroup with _$FeedGroup {
   final String defaultFollowerRole;
 
   @JsonKey(name: 'default_visibility')
-  final String defaultVisibility;
+  final FeedVisibility defaultVisibility;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'deleted_at')

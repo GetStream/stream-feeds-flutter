@@ -12,7 +12,7 @@ FollowResponse _$FollowResponseFromJson(Map<String, dynamic> json) => FollowResp
   ),
   custom: json['custom'] as Map<String, dynamic>?,
   followerRole: json['follower_role'] as String,
-  pushPreference: json['push_preference'] as FollowResponsePushPreference,
+  pushPreference: json['push_preference'] as FollowPushPreference,
   requestAcceptedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['request_accepted_at'],
     const StreamDateTimeConverter().fromJson,
@@ -24,7 +24,7 @@ FollowResponse _$FollowResponseFromJson(Map<String, dynamic> json) => FollowResp
   sourceFeed: FeedResponse.fromJson(
     json['source_feed'] as Map<String, dynamic>,
   ),
-  status: json['status'] as FollowResponseStatus,
+  status: json['status'] as FollowStatus,
   targetFeed: FeedResponse.fromJson(
     json['target_feed'] as Map<String, dynamic>,
   ),

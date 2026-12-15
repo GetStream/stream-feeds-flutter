@@ -27,6 +27,7 @@ class FeedsV3CommentResponse with _$FeedsV3CommentResponse {
     this.deletedAt,
     required this.downvoteCount,
     this.editedAt,
+    required this.hidden,
     this.i18n,
     required this.id,
     this.latestReactions,
@@ -77,6 +78,9 @@ class FeedsV3CommentResponse with _$FeedsV3CommentResponse {
   @JsonKey(name: 'edited_at')
   final DateTime? editedAt;
 
+  @JsonKey(name: 'hidden')
+  final bool hidden;
+
   @JsonKey(name: 'i18n')
   final Map<String, String>? i18n;
 
@@ -117,7 +121,7 @@ class FeedsV3CommentResponse with _$FeedsV3CommentResponse {
   final int score;
 
   @JsonKey(name: 'status')
-  final String status;
+  final CommentStatus status;
 
   @JsonKey(name: 'text')
   final String? text;

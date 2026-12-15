@@ -13,11 +13,6 @@ import '../models.dart';
 part 'update_poll_request.g.dart';
 part 'update_poll_request.freezed.dart';
 
-extension type const UpdatePollRequestVotingVisibility(String _) implements String {
-  static const anonymous = UpdatePollRequestVotingVisibility('anonymous');
-  static const public = UpdatePollRequestVotingVisibility('public');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -67,7 +62,7 @@ class UpdatePollRequest with _$UpdatePollRequest {
   final List<PollOptionRequest>? options;
 
   @JsonKey(name: 'voting_visibility')
-  final UpdatePollRequestVotingVisibility? votingVisibility;
+  final VotingVisibility? votingVisibility;
 
   Map<String, dynamic> toJson() => _$UpdatePollRequestToJson(this);
 

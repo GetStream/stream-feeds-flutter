@@ -11,7 +11,10 @@ TrackActivityMetricsEvent _$TrackActivityMetricsEventFromJson(
 ) => TrackActivityMetricsEvent(
   activityId: json['activity_id'] as String,
   delta: (json['delta'] as num?)?.toInt(),
+  dwellMs: (json['dwell_ms'] as num?)?.toInt(),
   metric: json['metric'] as String,
+  position: (json['position'] as num?)?.toInt(),
+  requestId: json['request_id'] as String?,
 );
 
 Map<String, dynamic> _$TrackActivityMetricsEventToJson(
@@ -19,5 +22,8 @@ Map<String, dynamic> _$TrackActivityMetricsEventToJson(
 ) => <String, dynamic>{
   'activity_id': instance.activityId,
   'delta': instance.delta,
+  'dwell_ms': instance.dwellMs,
   'metric': instance.metric,
+  'position': instance.position,
+  'request_id': instance.requestId,
 };

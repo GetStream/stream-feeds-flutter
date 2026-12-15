@@ -20,7 +20,10 @@ class TrackActivityMetricsEvent with _$TrackActivityMetricsEvent {
   const TrackActivityMetricsEvent({
     required this.activityId,
     this.delta,
+    this.dwellMs,
     required this.metric,
+    this.position,
+    this.requestId,
   });
 
   @JsonKey(name: 'activity_id')
@@ -29,8 +32,17 @@ class TrackActivityMetricsEvent with _$TrackActivityMetricsEvent {
   @JsonKey(name: 'delta')
   final int? delta;
 
+  @JsonKey(name: 'dwell_ms')
+  final int? dwellMs;
+
   @JsonKey(name: 'metric')
   final String metric;
+
+  @JsonKey(name: 'position')
+  final int? position;
+
+  @JsonKey(name: 'request_id')
+  final String? requestId;
 
   Map<String, dynamic> toJson() => _$TrackActivityMetricsEventToJson(this);
 

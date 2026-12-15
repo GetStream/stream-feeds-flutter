@@ -16,6 +16,7 @@ mixin _$UpsertActivitiesResponse {
   List<ActivityResponse> get activities;
   String get duration;
   int? get mentionNotificationsCreated;
+  List<String>? get skippedExisting;
 
   @override
   bool operator ==(Object other) {
@@ -31,7 +32,11 @@ mixin _$UpsertActivitiesResponse {
                   other.mentionNotificationsCreated,
                   mentionNotificationsCreated,
                 ) ||
-                other.mentionNotificationsCreated == mentionNotificationsCreated));
+                other.mentionNotificationsCreated == mentionNotificationsCreated) &&
+            const DeepCollectionEquality().equals(
+              other.skippedExisting,
+              skippedExisting,
+            ));
   }
 
   @override
@@ -40,10 +45,11 @@ mixin _$UpsertActivitiesResponse {
     const DeepCollectionEquality().hash(activities),
     duration,
     mentionNotificationsCreated,
+    const DeepCollectionEquality().hash(skippedExisting),
   );
 
   @override
   String toString() {
-    return 'UpsertActivitiesResponse(activities: $activities, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated)';
+    return 'UpsertActivitiesResponse(activities: $activities, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated, skippedExisting: $skippedExisting)';
   }
 }

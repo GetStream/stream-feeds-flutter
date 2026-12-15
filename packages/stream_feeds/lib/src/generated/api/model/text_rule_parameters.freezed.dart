@@ -19,6 +19,7 @@ mixin _$TextRuleParameters {
   Map<String, String>? get llmHarmLabels;
   double? get semanticFilterMinThreshold;
   List<String>? get semanticFilterNames;
+  List<String>? get severities;
   String? get severity;
   int? get threshold;
   String? get timeWindow;
@@ -50,6 +51,10 @@ mixin _$TextRuleParameters {
               other.semanticFilterNames,
               semanticFilterNames,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity) &&
             (identical(other.threshold, threshold) || other.threshold == threshold) &&
             (identical(other.timeWindow, timeWindow) || other.timeWindow == timeWindow));
@@ -64,6 +69,7 @@ mixin _$TextRuleParameters {
     const DeepCollectionEquality().hash(llmHarmLabels),
     semanticFilterMinThreshold,
     const DeepCollectionEquality().hash(semanticFilterNames),
+    const DeepCollectionEquality().hash(severities),
     severity,
     threshold,
     timeWindow,
@@ -71,6 +77,6 @@ mixin _$TextRuleParameters {
 
   @override
   String toString() {
-    return 'TextRuleParameters(blocklistMatch: $blocklistMatch, containsUrl: $containsUrl, harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, semanticFilterMinThreshold: $semanticFilterMinThreshold, semanticFilterNames: $semanticFilterNames, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
+    return 'TextRuleParameters(blocklistMatch: $blocklistMatch, containsUrl: $containsUrl, harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, semanticFilterMinThreshold: $semanticFilterMinThreshold, semanticFilterNames: $semanticFilterNames, severities: $severities, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
   }
 }

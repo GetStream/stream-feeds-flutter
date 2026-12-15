@@ -43,7 +43,7 @@ FeedResponse _$FeedResponseFromJson(Map<String, dynamic> json) => FeedResponse(
   updatedAt: const StreamDateTimeConverter().fromJson(
     json['updated_at'] as Object,
   ),
-  visibility: json['visibility'] as FeedResponseVisibility?,
+  visibility: json['visibility'] as FeedVisibility?,
 );
 
 Map<String, dynamic> _$FeedResponseToJson(FeedResponse instance) => <String, dynamic>{

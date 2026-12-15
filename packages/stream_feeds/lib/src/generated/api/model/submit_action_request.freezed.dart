@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SubmitActionRequest {
   SubmitActionRequestActionType get actionType;
+  AgentRecommendationPayload? get agentRecommendation;
   String? get appealId;
   BanActionRequestPayload? get ban;
   BlockActionRequestPayload? get block;
@@ -22,6 +23,9 @@ mixin _$SubmitActionRequest {
   DeleteActivityRequestPayload? get deleteActivity;
   DeleteCommentRequestPayload? get deleteComment;
   DeleteMessageRequestPayload? get deleteMessage;
+  DeletePollRequestPayload? get deletePoll;
+  DeletePollAnswerRequestPayload? get deletePollAnswer;
+  DeletePollOptionRequestPayload? get deletePollOption;
   DeleteReactionRequestPayload? get deleteReaction;
   DeleteUserRequestPayload? get deleteUser;
   DeleteUserMessagesRequestPayload? get deleteUserMessages;
@@ -41,6 +45,8 @@ mixin _$SubmitActionRequest {
         (other.runtimeType == runtimeType &&
             other is SubmitActionRequest &&
             (identical(other.actionType, actionType) || other.actionType == actionType) &&
+            (identical(other.agentRecommendation, agentRecommendation) ||
+                other.agentRecommendation == agentRecommendation) &&
             (identical(other.appealId, appealId) || other.appealId == appealId) &&
             (identical(other.ban, ban) || other.ban == ban) &&
             (identical(other.block, block) || other.block == block) &&
@@ -49,6 +55,9 @@ mixin _$SubmitActionRequest {
             (identical(other.deleteActivity, deleteActivity) || other.deleteActivity == deleteActivity) &&
             (identical(other.deleteComment, deleteComment) || other.deleteComment == deleteComment) &&
             (identical(other.deleteMessage, deleteMessage) || other.deleteMessage == deleteMessage) &&
+            (identical(other.deletePoll, deletePoll) || other.deletePoll == deletePoll) &&
+            (identical(other.deletePollAnswer, deletePollAnswer) || other.deletePollAnswer == deletePollAnswer) &&
+            (identical(other.deletePollOption, deletePollOption) || other.deletePollOption == deletePollOption) &&
             (identical(other.deleteReaction, deleteReaction) || other.deleteReaction == deleteReaction) &&
             (identical(other.deleteUser, deleteUser) || other.deleteUser == deleteUser) &&
             (identical(other.deleteUserMessages, deleteUserMessages) ||
@@ -68,6 +77,7 @@ mixin _$SubmitActionRequest {
   int get hashCode => Object.hashAll([
     runtimeType,
     actionType,
+    agentRecommendation,
     appealId,
     ban,
     block,
@@ -76,6 +86,9 @@ mixin _$SubmitActionRequest {
     deleteActivity,
     deleteComment,
     deleteMessage,
+    deletePoll,
+    deletePollAnswer,
+    deletePollOption,
     deleteReaction,
     deleteUser,
     deleteUserMessages,
@@ -92,6 +105,6 @@ mixin _$SubmitActionRequest {
 
   @override
   String toString() {
-    return 'SubmitActionRequest(actionType: $actionType, appealId: $appealId, ban: $ban, block: $block, bypass: $bypass, custom: $custom, deleteActivity: $deleteActivity, deleteComment: $deleteComment, deleteMessage: $deleteMessage, deleteReaction: $deleteReaction, deleteUser: $deleteUser, deleteUserMessages: $deleteUserMessages, escalate: $escalate, flag: $flag, itemId: $itemId, markReviewed: $markReviewed, rejectAppeal: $rejectAppeal, restore: $restore, shadowBlock: $shadowBlock, unban: $unban, unblock: $unblock)';
+    return 'SubmitActionRequest(actionType: $actionType, agentRecommendation: $agentRecommendation, appealId: $appealId, ban: $ban, block: $block, bypass: $bypass, custom: $custom, deleteActivity: $deleteActivity, deleteComment: $deleteComment, deleteMessage: $deleteMessage, deletePoll: $deletePoll, deletePollAnswer: $deletePollAnswer, deletePollOption: $deletePollOption, deleteReaction: $deleteReaction, deleteUser: $deleteUser, deleteUserMessages: $deleteUserMessages, escalate: $escalate, flag: $flag, itemId: $itemId, markReviewed: $markReviewed, rejectAppeal: $rejectAppeal, restore: $restore, shadowBlock: $shadowBlock, unban: $unban, unblock: $unblock)';
   }
 }

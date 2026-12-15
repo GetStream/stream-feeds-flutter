@@ -13,15 +13,6 @@ import '../models.dart';
 part 'automod_rule.g.dart';
 part 'automod_rule.freezed.dart';
 
-extension type const AutomodRuleAction(String _) implements String {
-  static const bounce = AutomodRuleAction('bounce');
-  static const bounceFlag = AutomodRuleAction('bounce_flag');
-  static const bounceRemove = AutomodRuleAction('bounce_remove');
-  static const flag = AutomodRuleAction('flag');
-  static const remove = AutomodRuleAction('remove');
-  static const shadow = AutomodRuleAction('shadow');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -33,7 +24,7 @@ class AutomodRule with _$AutomodRule {
   });
 
   @JsonKey(name: 'action')
-  final AutomodRuleAction action;
+  final ModerationAction action;
 
   @JsonKey(name: 'label')
   final String label;

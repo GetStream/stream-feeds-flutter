@@ -18,11 +18,15 @@ part 'content_custom_property_count_parameters.freezed.dart';
 @JsonSerializable()
 class ContentCustomPropertyCountParameters with _$ContentCustomPropertyCountParameters {
   const ContentCustomPropertyCountParameters({
+    this.expectedValue,
     this.operator,
     this.propertyKey,
     this.threshold,
     this.timeWindow,
   });
+
+  @JsonKey(name: 'expected_value')
+  final Object? expectedValue;
 
   @JsonKey(name: 'operator')
   final String? operator;

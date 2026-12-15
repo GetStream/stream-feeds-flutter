@@ -31,7 +31,6 @@ class UserResponse with _$UserResponse {
     this.lastActive,
     this.name,
     required this.online,
-    this.revokeTokensIssuedBefore,
     required this.role,
     required this.teams,
     this.teamsRole,
@@ -80,10 +79,6 @@ class UserResponse with _$UserResponse {
 
   @JsonKey(name: 'online')
   final bool online;
-
-  @StreamDateTimeConverter()
-  @JsonKey(name: 'revoke_tokens_issued_before')
-  final DateTime? revokeTokensIssuedBefore;
 
   @JsonKey(name: 'role')
   final String role;

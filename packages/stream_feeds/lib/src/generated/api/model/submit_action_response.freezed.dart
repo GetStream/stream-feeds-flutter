@@ -17,6 +17,7 @@ mixin _$SubmitActionResponse {
   String? get autoRestoreWarning;
   String get duration;
   ReviewQueueItemResponse? get item;
+  String? get itemId;
 
   @override
   bool operator ==(Object other) {
@@ -27,14 +28,22 @@ mixin _$SubmitActionResponse {
             (identical(other.autoRestoreWarning, autoRestoreWarning) ||
                 other.autoRestoreWarning == autoRestoreWarning) &&
             (identical(other.duration, duration) || other.duration == duration) &&
-            (identical(other.item, item) || other.item == item));
+            (identical(other.item, item) || other.item == item) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, appealItem, autoRestoreWarning, duration, item);
+  int get hashCode => Object.hash(
+    runtimeType,
+    appealItem,
+    autoRestoreWarning,
+    duration,
+    item,
+    itemId,
+  );
 
   @override
   String toString() {
-    return 'SubmitActionResponse(appealItem: $appealItem, autoRestoreWarning: $autoRestoreWarning, duration: $duration, item: $item)';
+    return 'SubmitActionResponse(appealItem: $appealItem, autoRestoreWarning: $autoRestoreWarning, duration: $duration, item: $item, itemId: $itemId)';
   }
 }

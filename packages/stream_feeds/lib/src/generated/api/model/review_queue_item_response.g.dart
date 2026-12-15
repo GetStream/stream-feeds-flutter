@@ -13,6 +13,11 @@ ReviewQueueItemResponse _$ReviewQueueItemResponseFromJson(
       .map((e) => ActionLogResponse.fromJson(e as Map<String, dynamic>))
       .toList(),
   activity: json['activity'] == null ? null : EnrichedActivity.fromJson(json['activity'] as Map<String, dynamic>),
+  agentReview: json['agent_review'] == null
+      ? null
+      : AgentReviewSummaryResponse.fromJson(
+          json['agent_review'] as Map<String, dynamic>,
+        ),
   aiTextSeverity: json['ai_text_severity'] as String,
   appeal: json['appeal'] == null ? null : AppealItemResponse.fromJson(json['appeal'] as Map<String, dynamic>),
   assignedTo: json['assigned_to'] == null ? null : UserResponse.fromJson(json['assigned_to'] as Map<String, dynamic>),
@@ -24,6 +29,8 @@ ReviewQueueItemResponse _$ReviewQueueItemResponseFromJson(
   ),
   confidenceScore: (json['confidence_score'] as num?)?.toDouble(),
   configKey: json['config_key'] as String?,
+  countryCode: json['country_code'] as String?,
+  countryCodes: (json['country_codes'] as List<dynamic>?)?.map((e) => e as String).toList(),
   createdAt: const StreamDateTimeConverter().fromJson(
     json['created_at'] as Object,
   ),
@@ -46,6 +53,7 @@ ReviewQueueItemResponse _$ReviewQueueItemResponseFromJson(
       : EscalationMetadata.fromJson(
           json['escalation_metadata'] as Map<String, dynamic>,
         ),
+  falsePositiveFlags: (json['false_positive_flags'] as List<dynamic>?)?.map((e) => e as String).toList(),
   feedsV2Activity: json['feeds_v2_activity'] == null
       ? null
       : EnrichedActivity.fromJson(
@@ -71,12 +79,16 @@ ReviewQueueItemResponse _$ReviewQueueItemResponseFromJson(
   id: json['id'] as String,
   languages: (json['languages'] as List<dynamic>).map((e) => e as String).toList(),
   latestModeratorAction: json['latest_moderator_action'] as String,
+  mediaDisplay: MediaDisplayResponse.fromJson(
+    json['media_display'] as Map<String, dynamic>,
+  ),
   message: json['message'] == null ? null : ChatMessageResponse.fromJson(json['message'] as Map<String, dynamic>),
   moderationPayload: json['moderation_payload'] == null
       ? null
       : ModerationPayloadResponse.fromJson(
           json['moderation_payload'] as Map<String, dynamic>,
         ),
+  poll: json['poll'] == null ? null : PollResponseData.fromJson(json['poll'] as Map<String, dynamic>),
   reaction: json['reaction'] == null ? null : Reaction.fromJson(json['reaction'] as Map<String, dynamic>),
   recommendedAction: json['recommended_action'] as String,
   reviewedAt: _$JsonConverterFromJson<Object, DateTime>(
@@ -97,6 +109,7 @@ Map<String, dynamic> _$ReviewQueueItemResponseToJson(
 ) => <String, dynamic>{
   'actions': instance.actions.map((e) => e.toJson()).toList(),
   'activity': instance.activity?.toJson(),
+  'agent_review': instance.agentReview?.toJson(),
   'ai_text_severity': instance.aiTextSeverity,
   'appeal': instance.appeal?.toJson(),
   'assigned_to': instance.assignedTo?.toJson(),
@@ -108,6 +121,8 @@ Map<String, dynamic> _$ReviewQueueItemResponseToJson(
   ),
   'confidence_score': instance.confidenceScore,
   'config_key': instance.configKey,
+  'country_code': instance.countryCode,
+  'country_codes': instance.countryCodes,
   'created_at': const StreamDateTimeConverter().toJson(instance.createdAt),
   'entity_creator': instance.entityCreator?.toJson(),
   'entity_creator_id': instance.entityCreatorId,
@@ -120,6 +135,7 @@ Map<String, dynamic> _$ReviewQueueItemResponseToJson(
   ),
   'escalated_by': instance.escalatedBy,
   'escalation_metadata': instance.escalationMetadata?.toJson(),
+  'false_positive_flags': instance.falsePositiveFlags,
   'feeds_v2_activity': instance.feedsV2Activity?.toJson(),
   'feeds_v2_reaction': instance.feedsV2Reaction?.toJson(),
   'feeds_v3_activity': instance.feedsV3Activity?.toJson(),
@@ -129,8 +145,10 @@ Map<String, dynamic> _$ReviewQueueItemResponseToJson(
   'id': instance.id,
   'languages': instance.languages,
   'latest_moderator_action': instance.latestModeratorAction,
+  'media_display': instance.mediaDisplay.toJson(),
   'message': instance.message?.toJson(),
   'moderation_payload': instance.moderationPayload?.toJson(),
+  'poll': instance.poll?.toJson(),
   'reaction': instance.reaction?.toJson(),
   'recommended_action': instance.recommendedAction,
   'reviewed_at': _$JsonConverterToJson<Object, DateTime>(

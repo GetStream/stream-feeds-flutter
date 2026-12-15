@@ -18,7 +18,8 @@ mixin _$DeviceResponse {
   String? get disabledReason;
   String? get hardwareId;
   String get id;
-  String get pushProvider;
+  String? get idType;
+  PushProviderName get pushProvider;
   String? get pushProviderName;
   String get userId;
   bool? get voip;
@@ -33,6 +34,7 @@ mixin _$DeviceResponse {
             (identical(other.disabledReason, disabledReason) || other.disabledReason == disabledReason) &&
             (identical(other.hardwareId, hardwareId) || other.hardwareId == hardwareId) &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.idType, idType) || other.idType == idType) &&
             (identical(other.pushProvider, pushProvider) || other.pushProvider == pushProvider) &&
             (identical(other.pushProviderName, pushProviderName) || other.pushProviderName == pushProviderName) &&
             (identical(other.userId, userId) || other.userId == userId) &&
@@ -47,6 +49,7 @@ mixin _$DeviceResponse {
     disabledReason,
     hardwareId,
     id,
+    idType,
     pushProvider,
     pushProviderName,
     userId,
@@ -55,6 +58,6 @@ mixin _$DeviceResponse {
 
   @override
   String toString() {
-    return 'DeviceResponse(createdAt: $createdAt, disabled: $disabled, disabledReason: $disabledReason, hardwareId: $hardwareId, id: $id, pushProvider: $pushProvider, pushProviderName: $pushProviderName, userId: $userId, voip: $voip)';
+    return 'DeviceResponse(createdAt: $createdAt, disabled: $disabled, disabledReason: $disabledReason, hardwareId: $hardwareId, id: $id, idType: $idType, pushProvider: $pushProvider, pushProviderName: $pushProviderName, userId: $userId, voip: $voip)';
   }
 }

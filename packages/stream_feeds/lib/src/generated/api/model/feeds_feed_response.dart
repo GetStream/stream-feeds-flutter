@@ -93,7 +93,7 @@ class FeedsFeedResponse with _$FeedsFeedResponse {
   final DateTime updatedAt;
 
   @JsonKey(name: 'visibility')
-  final String? visibility;
+  final FeedVisibility? visibility;
 
   Map<String, dynamic> toJson() => _$FeedsFeedResponseToJson(this);
 

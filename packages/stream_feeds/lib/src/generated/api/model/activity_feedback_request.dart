@@ -19,12 +19,16 @@ part 'activity_feedback_request.freezed.dart';
 class ActivityFeedbackRequest with _$ActivityFeedbackRequest {
   const ActivityFeedbackRequest({
     this.hide,
+    this.requestId,
     this.showLess,
     this.showMore,
   });
 
   @JsonKey(name: 'hide')
   final bool? hide;
+
+  @JsonKey(name: 'request_id')
+  final String? requestId;
 
   @JsonKey(name: 'show_less')
   final bool? showLess;

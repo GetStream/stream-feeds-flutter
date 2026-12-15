@@ -13,16 +13,12 @@ import '../models.dart';
 part 'follow_request.g.dart';
 part 'follow_request.freezed.dart';
 
-extension type const FollowRequestPushPreference(String _) implements String {
-  static const all = FollowRequestPushPreference('all');
-  static const none = FollowRequestPushPreference('none');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
 class FollowRequest with _$FollowRequest {
   const FollowRequest({
+    this.activityCopyAfter,
     this.activityCopyLimit,
     this.copyCustomToNotification,
     this.createNotificationActivity,
@@ -33,6 +29,10 @@ class FollowRequest with _$FollowRequest {
     required this.source,
     required this.target,
   });
+
+  @StreamDateTimeConverter()
+  @JsonKey(name: 'activity_copy_after')
+  final DateTime? activityCopyAfter;
 
   @JsonKey(name: 'activity_copy_limit')
   final int? activityCopyLimit;
@@ -51,7 +51,7 @@ class FollowRequest with _$FollowRequest {
   final bool? enrichOwnFields;
 
   @JsonKey(name: 'push_preference')
-  final FollowRequestPushPreference? pushPreference;
+  final FollowPushPreference? pushPreference;
 
   @JsonKey(name: 'skip_push')
   final bool? skipPush;

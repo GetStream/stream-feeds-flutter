@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChangeFeedVisibilityRequest {
   ChangeFeedVisibilityRequestPendingFollowsAction? get pendingFollowsAction;
-  ChangeFeedVisibilityRequestVisibility get visibility;
+  FeedVisibility get visibility;
 
   @override
   bool operator ==(Object other) {

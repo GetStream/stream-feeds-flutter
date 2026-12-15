@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ReviewQueueItemResponse {
   List<ActionLogResponse> get actions;
   EnrichedActivity? get activity;
+  AgentReviewSummaryResponse? get agentReview;
   String get aiTextSeverity;
   AppealItemResponse? get appeal;
   UserResponse? get assignedTo;
@@ -23,6 +24,8 @@ mixin _$ReviewQueueItemResponse {
   DateTime? get completedAt;
   double? get confidenceScore;
   String? get configKey;
+  String? get countryCode;
+  List<String>? get countryCodes;
   DateTime get createdAt;
   EntityCreatorResponse? get entityCreator;
   String? get entityCreatorId;
@@ -32,6 +35,7 @@ mixin _$ReviewQueueItemResponse {
   DateTime? get escalatedAt;
   String? get escalatedBy;
   EscalationMetadata? get escalationMetadata;
+  List<String>? get falsePositiveFlags;
   EnrichedActivity? get feedsV2Activity;
   Reaction? get feedsV2Reaction;
   FeedsV3ActivityResponse? get feedsV3Activity;
@@ -41,8 +45,10 @@ mixin _$ReviewQueueItemResponse {
   String get id;
   List<String> get languages;
   String get latestModeratorAction;
+  MediaDisplayResponse get mediaDisplay;
   ChatMessageResponse? get message;
   ModerationPayloadResponse? get moderationPayload;
+  PollResponseData? get poll;
   Reaction? get reaction;
   String get recommendedAction;
   DateTime? get reviewedAt;
@@ -59,6 +65,7 @@ mixin _$ReviewQueueItemResponse {
             other is ReviewQueueItemResponse &&
             const DeepCollectionEquality().equals(other.actions, actions) &&
             (identical(other.activity, activity) || other.activity == activity) &&
+            (identical(other.agentReview, agentReview) || other.agentReview == agentReview) &&
             (identical(other.aiTextSeverity, aiTextSeverity) || other.aiTextSeverity == aiTextSeverity) &&
             (identical(other.appeal, appeal) || other.appeal == appeal) &&
             (identical(other.assignedTo, assignedTo) || other.assignedTo == assignedTo) &&
@@ -67,6 +74,11 @@ mixin _$ReviewQueueItemResponse {
             (identical(other.completedAt, completedAt) || other.completedAt == completedAt) &&
             (identical(other.confidenceScore, confidenceScore) || other.confidenceScore == confidenceScore) &&
             (identical(other.configKey, configKey) || other.configKey == configKey) &&
+            (identical(other.countryCode, countryCode) || other.countryCode == countryCode) &&
+            const DeepCollectionEquality().equals(
+              other.countryCodes,
+              countryCodes,
+            ) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.entityCreator, entityCreator) || other.entityCreator == entityCreator) &&
             (identical(other.entityCreatorId, entityCreatorId) || other.entityCreatorId == entityCreatorId) &&
@@ -77,6 +89,10 @@ mixin _$ReviewQueueItemResponse {
             (identical(other.escalatedBy, escalatedBy) || other.escalatedBy == escalatedBy) &&
             (identical(other.escalationMetadata, escalationMetadata) ||
                 other.escalationMetadata == escalationMetadata) &&
+            const DeepCollectionEquality().equals(
+              other.falsePositiveFlags,
+              falsePositiveFlags,
+            ) &&
             (identical(other.feedsV2Activity, feedsV2Activity) || other.feedsV2Activity == feedsV2Activity) &&
             (identical(other.feedsV2Reaction, feedsV2Reaction) || other.feedsV2Reaction == feedsV2Reaction) &&
             (identical(other.feedsV3Activity, feedsV3Activity) || other.feedsV3Activity == feedsV3Activity) &&
@@ -87,8 +103,10 @@ mixin _$ReviewQueueItemResponse {
             const DeepCollectionEquality().equals(other.languages, languages) &&
             (identical(other.latestModeratorAction, latestModeratorAction) ||
                 other.latestModeratorAction == latestModeratorAction) &&
+            (identical(other.mediaDisplay, mediaDisplay) || other.mediaDisplay == mediaDisplay) &&
             (identical(other.message, message) || other.message == message) &&
             (identical(other.moderationPayload, moderationPayload) || other.moderationPayload == moderationPayload) &&
+            (identical(other.poll, poll) || other.poll == poll) &&
             (identical(other.reaction, reaction) || other.reaction == reaction) &&
             (identical(other.recommendedAction, recommendedAction) || other.recommendedAction == recommendedAction) &&
             (identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt) &&
@@ -104,6 +122,7 @@ mixin _$ReviewQueueItemResponse {
     runtimeType,
     const DeepCollectionEquality().hash(actions),
     activity,
+    agentReview,
     aiTextSeverity,
     appeal,
     assignedTo,
@@ -112,6 +131,8 @@ mixin _$ReviewQueueItemResponse {
     completedAt,
     confidenceScore,
     configKey,
+    countryCode,
+    const DeepCollectionEquality().hash(countryCodes),
     createdAt,
     entityCreator,
     entityCreatorId,
@@ -121,6 +142,7 @@ mixin _$ReviewQueueItemResponse {
     escalatedAt,
     escalatedBy,
     escalationMetadata,
+    const DeepCollectionEquality().hash(falsePositiveFlags),
     feedsV2Activity,
     feedsV2Reaction,
     feedsV3Activity,
@@ -130,8 +152,10 @@ mixin _$ReviewQueueItemResponse {
     id,
     const DeepCollectionEquality().hash(languages),
     latestModeratorAction,
+    mediaDisplay,
     message,
     moderationPayload,
+    poll,
     reaction,
     recommendedAction,
     reviewedAt,
@@ -144,6 +168,6 @@ mixin _$ReviewQueueItemResponse {
 
   @override
   String toString() {
-    return 'ReviewQueueItemResponse(actions: $actions, activity: $activity, aiTextSeverity: $aiTextSeverity, appeal: $appeal, assignedTo: $assignedTo, bans: $bans, call: $call, completedAt: $completedAt, confidenceScore: $confidenceScore, configKey: $configKey, createdAt: $createdAt, entityCreator: $entityCreator, entityCreatorId: $entityCreatorId, entityId: $entityId, entityType: $entityType, escalated: $escalated, escalatedAt: $escalatedAt, escalatedBy: $escalatedBy, escalationMetadata: $escalationMetadata, feedsV2Activity: $feedsV2Activity, feedsV2Reaction: $feedsV2Reaction, feedsV3Activity: $feedsV3Activity, feedsV3Comment: $feedsV3Comment, flags: $flags, flagsCount: $flagsCount, id: $id, languages: $languages, latestModeratorAction: $latestModeratorAction, message: $message, moderationPayload: $moderationPayload, reaction: $reaction, recommendedAction: $recommendedAction, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, severity: $severity, status: $status, teams: $teams, updatedAt: $updatedAt)';
+    return 'ReviewQueueItemResponse(actions: $actions, activity: $activity, agentReview: $agentReview, aiTextSeverity: $aiTextSeverity, appeal: $appeal, assignedTo: $assignedTo, bans: $bans, call: $call, completedAt: $completedAt, confidenceScore: $confidenceScore, configKey: $configKey, countryCode: $countryCode, countryCodes: $countryCodes, createdAt: $createdAt, entityCreator: $entityCreator, entityCreatorId: $entityCreatorId, entityId: $entityId, entityType: $entityType, escalated: $escalated, escalatedAt: $escalatedAt, escalatedBy: $escalatedBy, escalationMetadata: $escalationMetadata, falsePositiveFlags: $falsePositiveFlags, feedsV2Activity: $feedsV2Activity, feedsV2Reaction: $feedsV2Reaction, feedsV3Activity: $feedsV3Activity, feedsV3Comment: $feedsV3Comment, flags: $flags, flagsCount: $flagsCount, id: $id, languages: $languages, latestModeratorAction: $latestModeratorAction, mediaDisplay: $mediaDisplay, message: $message, moderationPayload: $moderationPayload, poll: $poll, reaction: $reaction, recommendedAction: $recommendedAction, reviewedAt: $reviewedAt, reviewedBy: $reviewedBy, severity: $severity, status: $status, teams: $teams, updatedAt: $updatedAt)';
   }
 }

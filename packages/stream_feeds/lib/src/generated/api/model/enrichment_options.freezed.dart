@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$EnrichmentOptions {
   bool? get enrichOwnFollowings;
   bool? get includeFlatActivities;
+  bool? get includeReasons;
   bool? get includeScoreVars;
   bool? get skipActivity;
   bool? get skipActivityCollections;
@@ -43,6 +44,7 @@ mixin _$EnrichmentOptions {
                 other.enrichOwnFollowings == enrichOwnFollowings) &&
             (identical(other.includeFlatActivities, includeFlatActivities) ||
                 other.includeFlatActivities == includeFlatActivities) &&
+            (identical(other.includeReasons, includeReasons) || other.includeReasons == includeReasons) &&
             (identical(other.includeScoreVars, includeScoreVars) || other.includeScoreVars == includeScoreVars) &&
             (identical(other.skipActivity, skipActivity) || other.skipActivity == skipActivity) &&
             (identical(
@@ -93,6 +95,7 @@ mixin _$EnrichmentOptions {
     runtimeType,
     enrichOwnFollowings,
     includeFlatActivities,
+    includeReasons,
     includeScoreVars,
     skipActivity,
     skipActivityCollections,
@@ -115,6 +118,6 @@ mixin _$EnrichmentOptions {
 
   @override
   String toString() {
-    return 'EnrichmentOptions(enrichOwnFollowings: $enrichOwnFollowings, includeFlatActivities: $includeFlatActivities, includeScoreVars: $includeScoreVars, skipActivity: $skipActivity, skipActivityCollections: $skipActivityCollections, skipActivityComments: $skipActivityComments, skipActivityCurrentFeed: $skipActivityCurrentFeed, skipActivityMentionedUsers: $skipActivityMentionedUsers, skipActivityOwnBookmarks: $skipActivityOwnBookmarks, skipActivityParents: $skipActivityParents, skipActivityPoll: $skipActivityPoll, skipActivityReactions: $skipActivityReactions, skipActivityRefreshImageUrls: $skipActivityRefreshImageUrls, skipAll: $skipAll, skipFeedMemberUser: $skipFeedMemberUser, skipFollowers: $skipFollowers, skipFollowing: $skipFollowing, skipOwnCapabilities: $skipOwnCapabilities, skipOwnFollows: $skipOwnFollows, skipPins: $skipPins)';
+    return 'EnrichmentOptions(enrichOwnFollowings: $enrichOwnFollowings, includeFlatActivities: $includeFlatActivities, includeReasons: $includeReasons, includeScoreVars: $includeScoreVars, skipActivity: $skipActivity, skipActivityCollections: $skipActivityCollections, skipActivityComments: $skipActivityComments, skipActivityCurrentFeed: $skipActivityCurrentFeed, skipActivityMentionedUsers: $skipActivityMentionedUsers, skipActivityOwnBookmarks: $skipActivityOwnBookmarks, skipActivityParents: $skipActivityParents, skipActivityPoll: $skipActivityPoll, skipActivityReactions: $skipActivityReactions, skipActivityRefreshImageUrls: $skipActivityRefreshImageUrls, skipAll: $skipAll, skipFeedMemberUser: $skipFeedMemberUser, skipFollowers: $skipFollowers, skipFollowing: $skipFollowing, skipOwnCapabilities: $skipOwnCapabilities, skipOwnFollows: $skipOwnFollows, skipPins: $skipPins)';
   }
 }

@@ -19,6 +19,7 @@ part 'query_follows_request.freezed.dart';
 class QueryFollowsRequest with _$QueryFollowsRequest {
   const QueryFollowsRequest({
     this.filter,
+    this.includeGroupCounts,
     this.limit,
     this.next,
     this.prev,
@@ -27,6 +28,9 @@ class QueryFollowsRequest with _$QueryFollowsRequest {
 
   @JsonKey(name: 'filter')
   final Map<String, Object?>? filter;
+
+  @JsonKey(name: 'include_group_counts')
+  final bool? includeGroupCounts;
 
   @JsonKey(name: 'limit')
   final int? limit;

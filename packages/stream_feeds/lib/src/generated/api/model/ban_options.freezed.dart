@@ -13,7 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$BanOptions {
-  BanOptionsDeleteMessages? get deleteMessages;
+  DeleteMessages? get deleteMessages;
   int? get duration;
   bool? get ipBan;
   String? get reason;

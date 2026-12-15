@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$EnrichedReaction {
   String get activityId;
   Map<String, int>? get childrenCounts;
+  String? get createdAt;
   Map<String, Object?>? get data;
   String? get id;
   String get kind;
@@ -22,6 +23,7 @@ mixin _$EnrichedReaction {
   Map<String, List<EnrichedReaction>>? get ownChildren;
   String? get parent;
   List<String>? get targetFeeds;
+  String? get updatedAt;
   Data? get user;
   String get userId;
 
@@ -35,6 +37,7 @@ mixin _$EnrichedReaction {
               other.childrenCounts,
               childrenCounts,
             ) &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             const DeepCollectionEquality().equals(other.data, data) &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.kind, kind) || other.kind == kind) &&
@@ -51,6 +54,7 @@ mixin _$EnrichedReaction {
               other.targetFeeds,
               targetFeeds,
             ) &&
+            (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.userId, userId) || other.userId == userId));
   }
@@ -60,6 +64,7 @@ mixin _$EnrichedReaction {
     runtimeType,
     activityId,
     const DeepCollectionEquality().hash(childrenCounts),
+    createdAt,
     const DeepCollectionEquality().hash(data),
     id,
     kind,
@@ -67,12 +72,13 @@ mixin _$EnrichedReaction {
     const DeepCollectionEquality().hash(ownChildren),
     parent,
     const DeepCollectionEquality().hash(targetFeeds),
+    updatedAt,
     user,
     userId,
   );
 
   @override
   String toString() {
-    return 'EnrichedReaction(activityId: $activityId, childrenCounts: $childrenCounts, data: $data, id: $id, kind: $kind, latestChildren: $latestChildren, ownChildren: $ownChildren, parent: $parent, targetFeeds: $targetFeeds, user: $user, userId: $userId)';
+    return 'EnrichedReaction(activityId: $activityId, childrenCounts: $childrenCounts, createdAt: $createdAt, data: $data, id: $id, kind: $kind, latestChildren: $latestChildren, ownChildren: $ownChildren, parent: $parent, targetFeeds: $targetFeeds, updatedAt: $updatedAt, user: $user, userId: $userId)';
   }
 }

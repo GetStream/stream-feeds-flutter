@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ModerationPayload {
   List<String>? get audios;
   String? get countryCode;
+  List<String>? get countryCodes;
   Map<String, Object?>? get custom;
   Map<String, String>? get imageIds;
   List<String>? get imageOrderedKeys;
@@ -32,6 +33,10 @@ mixin _$ModerationPayload {
             other is ModerationPayload &&
             const DeepCollectionEquality().equals(other.audios, audios) &&
             (identical(other.countryCode, countryCode) || other.countryCode == countryCode) &&
+            const DeepCollectionEquality().equals(
+              other.countryCodes,
+              countryCodes,
+            ) &&
             const DeepCollectionEquality().equals(other.custom, custom) &&
             const DeepCollectionEquality().equals(other.imageIds, imageIds) &&
             const DeepCollectionEquality().equals(
@@ -57,6 +62,7 @@ mixin _$ModerationPayload {
     runtimeType,
     const DeepCollectionEquality().hash(audios),
     countryCode,
+    const DeepCollectionEquality().hash(countryCodes),
     const DeepCollectionEquality().hash(custom),
     const DeepCollectionEquality().hash(imageIds),
     const DeepCollectionEquality().hash(imageOrderedKeys),
@@ -70,6 +76,6 @@ mixin _$ModerationPayload {
 
   @override
   String toString() {
-    return 'ModerationPayload(audios: $audios, countryCode: $countryCode, custom: $custom, imageIds: $imageIds, imageOrderedKeys: $imageOrderedKeys, images: $images, otherMedia: $otherMedia, textIds: $textIds, textOrderedKeys: $textOrderedKeys, texts: $texts, videos: $videos)';
+    return 'ModerationPayload(audios: $audios, countryCode: $countryCode, countryCodes: $countryCodes, custom: $custom, imageIds: $imageIds, imageOrderedKeys: $imageOrderedKeys, images: $images, otherMedia: $otherMedia, textIds: $textIds, textOrderedKeys: $textOrderedKeys, texts: $texts, videos: $videos)';
   }
 }

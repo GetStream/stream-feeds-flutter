@@ -20,6 +20,7 @@ class GetBlockedUsersResponse with _$GetBlockedUsersResponse {
   const GetBlockedUsersResponse({
     required this.blocks,
     required this.duration,
+    this.next,
   });
 
   @JsonKey(name: 'blocks')
@@ -27,6 +28,9 @@ class GetBlockedUsersResponse with _$GetBlockedUsersResponse {
 
   @JsonKey(name: 'duration')
   final String duration;
+
+  @JsonKey(name: 'next')
+  final String? next;
 
   Map<String, dynamic> toJson() => _$GetBlockedUsersResponseToJson(this);
 

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DeleteUserMessagesRequestPayload {
   String? get channelCid;
-  DeleteUserMessagesRequestPayloadDeleteMessages get deleteMessages;
+  DeleteMessages get deleteMessages;
   bool? get deleteReactions;
   String? get entityId;
   String? get entityType;

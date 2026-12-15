@@ -50,7 +50,7 @@ FeedSuggestionResponse _$FeedSuggestionResponseFromJson(
   updatedAt: const StreamDateTimeConverter().fromJson(
     json['updated_at'] as Object,
   ),
-  visibility: json['visibility'] as FeedSuggestionResponseVisibility?,
+  visibility: json['visibility'] as FeedVisibility?,
 );
 
 Map<String, dynamic> _$FeedSuggestionResponseToJson(

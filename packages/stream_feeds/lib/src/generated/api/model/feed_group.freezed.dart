@@ -22,7 +22,7 @@ mixin _$FeedGroup {
   DateTime get createdAt;
   Map<String, Object?> get custom;
   String get defaultFollowerRole;
-  String get defaultVisibility;
+  FeedVisibility get defaultVisibility;
   DateTime? get deletedAt;
   String get groupId;
   DateTime? get lastFeedGetAt;

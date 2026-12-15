@@ -7,7 +7,7 @@ part of 'block_list_options.dart';
 // **************************************************************************
 
 BlockListOptions _$BlockListOptionsFromJson(Map<String, dynamic> json) => BlockListOptions(
-  behavior: json['behavior'] as BlockListOptionsBehavior,
+  behavior: json['behavior'] as ChannelModerationBehavior,
   blocklist: json['blocklist'] as String,
 );
 

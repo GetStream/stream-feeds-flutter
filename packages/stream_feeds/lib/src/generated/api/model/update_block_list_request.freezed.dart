@@ -18,6 +18,7 @@ mixin _$UpdateBlockListRequest {
   bool? get isPluralCheckEnabled;
   bool? get isSubstringMatchingEnabled;
   String? get team;
+  bool? get validate;
   List<String>? get words;
 
   @override
@@ -40,6 +41,7 @@ mixin _$UpdateBlockListRequest {
                 ) ||
                 other.isSubstringMatchingEnabled == isSubstringMatchingEnabled) &&
             (identical(other.team, team) || other.team == team) &&
+            (identical(other.validate, validate) || other.validate == validate) &&
             const DeepCollectionEquality().equals(other.words, words));
   }
 
@@ -51,11 +53,12 @@ mixin _$UpdateBlockListRequest {
     isPluralCheckEnabled,
     isSubstringMatchingEnabled,
     team,
+    validate,
     const DeepCollectionEquality().hash(words),
   );
 
   @override
   String toString() {
-    return 'UpdateBlockListRequest(isConfusableFoldingEnabled: $isConfusableFoldingEnabled, isLeetCheckEnabled: $isLeetCheckEnabled, isPluralCheckEnabled: $isPluralCheckEnabled, isSubstringMatchingEnabled: $isSubstringMatchingEnabled, team: $team, words: $words)';
+    return 'UpdateBlockListRequest(isConfusableFoldingEnabled: $isConfusableFoldingEnabled, isLeetCheckEnabled: $isLeetCheckEnabled, isPluralCheckEnabled: $isPluralCheckEnabled, isSubstringMatchingEnabled: $isSubstringMatchingEnabled, team: $team, validate: $validate, words: $words)';
   }
 }

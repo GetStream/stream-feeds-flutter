@@ -28,7 +28,7 @@ class ActivityUnpinnedEvent extends core.WsEvent with _$ActivityUnpinnedEvent im
   final Map<String, Object?> custom;
 
   @JsonKey(name: 'feed_visibility')
-  final String? feedVisibility;
+  final FeedVisibility? feedVisibility;
 
   @JsonKey(name: 'fid')
   final String fid;

@@ -13,7 +13,9 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AIAudioConfigResponse {
+  AITextConfig? get aiTextConfig;
   bool get enabled;
+  LLMConfig? get llmConfig;
   String get profile;
   List<BodyguardRule> get rules;
 
@@ -22,7 +24,9 @@ mixin _$AIAudioConfigResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AIAudioConfigResponse &&
+            (identical(other.aiTextConfig, aiTextConfig) || other.aiTextConfig == aiTextConfig) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.llmConfig, llmConfig) || other.llmConfig == llmConfig) &&
             (identical(other.profile, profile) || other.profile == profile) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
@@ -30,13 +34,15 @@ mixin _$AIAudioConfigResponse {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    aiTextConfig,
     enabled,
+    llmConfig,
     profile,
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIAudioConfigResponse(enabled: $enabled, profile: $profile, rules: $rules)';
+    return 'AIAudioConfigResponse(aiTextConfig: $aiTextConfig, enabled: $enabled, llmConfig: $llmConfig, profile: $profile, rules: $rules)';
   }
 }

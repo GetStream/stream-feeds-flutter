@@ -41,7 +41,7 @@ class FeedsEnrichedCollectionResponse with _$FeedsEnrichedCollectionResponse {
   final String name;
 
   @JsonKey(name: 'status')
-  final String status;
+  final CollectionStatus status;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'updated_at')

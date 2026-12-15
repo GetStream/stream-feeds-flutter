@@ -24,10 +24,14 @@ extension type const WSAuthMessageProducts(String _) implements String {
 @JsonSerializable()
 class WSAuthMessage with _$WSAuthMessage {
   const WSAuthMessage({
+    this.eventProtocol,
     this.memberCustomInclude,
     this.products,
     required this.token,
   });
+
+  @JsonKey(name: 'event_protocol')
+  final int? eventProtocol;
 
   @JsonKey(name: 'member_custom_include')
   final List<String>? memberCustomInclude;

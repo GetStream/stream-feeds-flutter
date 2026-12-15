@@ -23,6 +23,7 @@ class DeviceResponse with _$DeviceResponse {
     this.disabledReason,
     this.hardwareId,
     required this.id,
+    this.idType,
     required this.pushProvider,
     this.pushProviderName,
     required this.userId,
@@ -45,8 +46,11 @@ class DeviceResponse with _$DeviceResponse {
   @JsonKey(name: 'id')
   final String id;
 
+  @JsonKey(name: 'id_type')
+  final String? idType;
+
   @JsonKey(name: 'push_provider')
-  final String pushProvider;
+  final PushProviderName pushProvider;
 
   @JsonKey(name: 'push_provider_name')
   final String? pushProviderName;

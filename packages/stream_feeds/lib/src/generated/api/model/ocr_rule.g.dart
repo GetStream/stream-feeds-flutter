@@ -7,7 +7,7 @@ part of 'ocr_rule.dart';
 // **************************************************************************
 
 OCRRule _$OCRRuleFromJson(Map<String, dynamic> json) => OCRRule(
-  action: json['action'] as OCRRuleAction,
+  action: json['action'] as ModerationAction,
   label: json['label'] as String,
 );
 

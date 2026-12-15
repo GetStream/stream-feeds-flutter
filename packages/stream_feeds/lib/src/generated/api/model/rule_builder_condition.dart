@@ -18,6 +18,8 @@ part 'rule_builder_condition.freezed.dart';
 @JsonSerializable()
 class RuleBuilderCondition with _$RuleBuilderCondition {
   const RuleBuilderCondition({
+    this.appChannelCountParams,
+    this.appMessageCountParams,
     this.callCustomPropertyParams,
     this.callTypeRuleParams,
     this.callViolationCountParams,
@@ -25,6 +27,7 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
     this.closedCaptionRuleParams,
     this.confidence,
     this.contentCountRuleParams,
+    this.contentCountryCodeParams,
     this.contentCustomPropertyCountParams,
     this.contentCustomPropertyParams,
     this.contentFlagCountRuleParams,
@@ -32,6 +35,7 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
     this.floodSimilarParams,
     this.imageContentParams,
     this.imageRuleParams,
+    this.intentRuleParams,
     this.ipContentCountRuleParams,
     this.ipFlagCountRuleParams,
     this.keyframeOcrRuleParams,
@@ -40,6 +44,7 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
     this.textContentParams,
     this.textRuleParams,
     this.type,
+    this.userChannelBanCountParams,
     this.userChannelCountParams,
     this.userCreatedWithinParams,
     this.userCustomPropertyParams,
@@ -52,6 +57,12 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
     this.videoContentParams,
     this.videoRuleParams,
   });
+
+  @JsonKey(name: 'app_channel_count_params')
+  final AppChannelCountParameters? appChannelCountParams;
+
+  @JsonKey(name: 'app_message_count_params')
+  final AppMessageCountParameters? appMessageCountParams;
 
   @JsonKey(name: 'call_custom_property_params')
   final CallCustomPropertyParameters? callCustomPropertyParams;
@@ -74,6 +85,9 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
   @JsonKey(name: 'content_count_rule_params')
   final ContentCountRuleParameters? contentCountRuleParams;
 
+  @JsonKey(name: 'content_country_code_params')
+  final ContentCountryCodeParameters? contentCountryCodeParams;
+
   @JsonKey(name: 'content_custom_property_count_params')
   final ContentCustomPropertyCountParameters? contentCustomPropertyCountParams;
 
@@ -94,6 +108,9 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
 
   @JsonKey(name: 'image_rule_params')
   final ImageRuleParameters? imageRuleParams;
+
+  @JsonKey(name: 'intent_rule_params')
+  final IntentRuleParameters? intentRuleParams;
 
   @JsonKey(name: 'ip_content_count_rule_params')
   final IPContentCountRuleParameters? ipContentCountRuleParams;
@@ -118,6 +135,9 @@ class RuleBuilderCondition with _$RuleBuilderCondition {
 
   @JsonKey(name: 'type')
   final String? type;
+
+  @JsonKey(name: 'user_channel_ban_count_params')
+  final UserChannelBanCountRuleParameters? userChannelBanCountParams;
 
   @JsonKey(name: 'user_channel_count_params')
   final UserChannelCountRuleParameters? userChannelCountParams;

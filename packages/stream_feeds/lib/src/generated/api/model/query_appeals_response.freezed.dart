@@ -13,33 +13,39 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$QueryAppealsResponse {
+  bool? get capped;
   String get duration;
   List<AppealItemResponse> get items;
   String? get next;
   String? get prev;
+  int? get total;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is QueryAppealsResponse &&
+            (identical(other.capped, capped) || other.capped == capped) &&
             (identical(other.duration, duration) || other.duration == duration) &&
             const DeepCollectionEquality().equals(other.items, items) &&
             (identical(other.next, next) || other.next == next) &&
-            (identical(other.prev, prev) || other.prev == prev));
+            (identical(other.prev, prev) || other.prev == prev) &&
+            (identical(other.total, total) || other.total == total));
   }
 
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    capped,
     duration,
     const DeepCollectionEquality().hash(items),
     next,
     prev,
+    total,
   );
 
   @override
   String toString() {
-    return 'QueryAppealsResponse(duration: $duration, items: $items, next: $next, prev: $prev)';
+    return 'QueryAppealsResponse(capped: $capped, duration: $duration, items: $items, next: $next, prev: $prev, total: $total)';
   }
 }

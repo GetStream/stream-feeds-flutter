@@ -35,7 +35,7 @@ mixin _$PollResponseData {
   DateTime get updatedAt;
   int get voteCount;
   Map<String, int> get voteCountsByOption;
-  PollResponseDataVotingVisibility get votingVisibility;
+  VotingVisibility get votingVisibility;
 
   @override
   bool operator ==(Object other) {

@@ -19,10 +19,12 @@ mixin _$ModerationFlagResponse {
   String? get entityCreatorId;
   String get entityId;
   String get entityType;
+  String? get id;
   List<String>? get labels;
   ModerationPayloadResponse? get moderationPayload;
   String? get reason;
   List<Map<String, Object?>> get result;
+  ModerationReviewContextResponse? get reviewContext;
   ReviewQueueItemResponse? get reviewQueueItem;
   String? get reviewQueueItemId;
   String get type;
@@ -42,10 +44,12 @@ mixin _$ModerationFlagResponse {
             (identical(other.entityCreatorId, entityCreatorId) || other.entityCreatorId == entityCreatorId) &&
             (identical(other.entityId, entityId) || other.entityId == entityId) &&
             (identical(other.entityType, entityType) || other.entityType == entityType) &&
+            (identical(other.id, id) || other.id == id) &&
             const DeepCollectionEquality().equals(other.labels, labels) &&
             (identical(other.moderationPayload, moderationPayload) || other.moderationPayload == moderationPayload) &&
             (identical(other.reason, reason) || other.reason == reason) &&
             const DeepCollectionEquality().equals(other.result, result) &&
+            (identical(other.reviewContext, reviewContext) || other.reviewContext == reviewContext) &&
             (identical(other.reviewQueueItem, reviewQueueItem) || other.reviewQueueItem == reviewQueueItem) &&
             (identical(other.reviewQueueItemId, reviewQueueItemId) || other.reviewQueueItemId == reviewQueueItemId) &&
             (identical(other.type, type) || other.type == type) &&
@@ -63,10 +67,12 @@ mixin _$ModerationFlagResponse {
     entityCreatorId,
     entityId,
     entityType,
+    id,
     const DeepCollectionEquality().hash(labels),
     moderationPayload,
     reason,
     const DeepCollectionEquality().hash(result),
+    reviewContext,
     reviewQueueItem,
     reviewQueueItemId,
     type,
@@ -77,6 +83,6 @@ mixin _$ModerationFlagResponse {
 
   @override
   String toString() {
-    return 'ModerationFlagResponse(contentPublishedAt: $contentPublishedAt, createdAt: $createdAt, custom: $custom, entityCreatorId: $entityCreatorId, entityId: $entityId, entityType: $entityType, labels: $labels, moderationPayload: $moderationPayload, reason: $reason, result: $result, reviewQueueItem: $reviewQueueItem, reviewQueueItemId: $reviewQueueItemId, type: $type, updatedAt: $updatedAt, user: $user, userId: $userId)';
+    return 'ModerationFlagResponse(contentPublishedAt: $contentPublishedAt, createdAt: $createdAt, custom: $custom, entityCreatorId: $entityCreatorId, entityId: $entityId, entityType: $entityType, id: $id, labels: $labels, moderationPayload: $moderationPayload, reason: $reason, result: $result, reviewContext: $reviewContext, reviewQueueItem: $reviewQueueItem, reviewQueueItemId: $reviewQueueItemId, type: $type, updatedAt: $updatedAt, user: $user, userId: $userId)';
   }
 }

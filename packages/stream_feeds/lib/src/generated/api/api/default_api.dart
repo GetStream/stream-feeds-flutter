@@ -176,6 +176,19 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/feeds/comments/{id}/feedback')
+  Future<Result<CommentFeedbackResponse>> commentFeedback({
+    @Path('id') required String id,
+    @Body() CommentFeedbackRequest? commentFeedbackRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/moderation/review_queue/count')
+  Future<Result<CountReviewQueueResponse>> countReviewQueue({
+    @Body() CountReviewQueueRequest? countReviewQueueRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/blocklists')
   Future<Result<CreateBlockListResponse>> createBlockList({
     @Body() required CreateBlockListRequest createBlockListRequest,
@@ -377,6 +390,12 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @DELETE('/api/v2/feeds/scheduled_activities/{id}')
+  Future<Result<DeleteScheduledActivityResponse>> deleteScheduledActivity({
+    @Path('id') required String id,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @DELETE('/api/v2/usergroups/{id}')
   Future<Result<DurationResponse>> deleteUserGroup({
     @Path('id') required String id,
@@ -441,7 +460,10 @@ abstract interface class DefaultApi {
 
   @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/users/block')
-  Future<Result<GetBlockedUsersResponse>> getBlockedUsers();
+  Future<Result<GetBlockedUsersResponse>> getBlockedUsers({
+    @Query('limit') int? limit,
+    @Query('next') String? next,
+  });
 
   @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/feeds/comments/{id}')
@@ -491,6 +513,14 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/moderation/config/{key}/versions/{version}')
+  Future<Result<GetConfigVersionResponse>> getConfigVersion({
+    @Path('key') required String key,
+    @Path('version') required int version,
+    @Query('team') String? team,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/counts')
   Future<Result<GetFeedCountsResponse>> getFeedCounts({
     @Path('feed_group_id') required String feedGroupId,
@@ -502,6 +532,20 @@ abstract interface class DefaultApi {
   Future<Result<GetFollowSuggestionsResponse>> getFollowSuggestions({
     @Path('feed_group_id') required String feedGroupId,
     @Query('limit') int? limit,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/hook/events')
+  Future<Result<GetHookEventsResponse>> getHookEvents({
+    @Query('product') List<String>? product,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/notification_status')
+  Future<Result<GetNotificationStatusResponse>> getNotificationStatus({
+    @Path('feed_group_id') required String feedGroupId,
+    @Path('feed_id') required String feedId,
+    @Query('view') String? view,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -564,6 +608,19 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/feeds/scheduled_activities/{id}')
+  Future<Result<GetScheduledActivityResponse>> getScheduledActivity({
+    @Path('id') required String id,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/feeds/users/{user_id}/trending_topics')
+  Future<Result<GetTrendingTopicsResponse>> getTrendingTopics({
+    @Path('user_id') required String userId,
+    @Query('limit') int? limit,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/usergroups/{id}')
   Future<Result<GetUserGroupResponse>> getUserGroup({
     @Path('id') required String id,
@@ -582,18 +639,18 @@ abstract interface class DefaultApi {
   Future<Result<SharedLocationsResponse>> getUserLiveLocations();
 
   @UseCallAdapter(_ResultCallAdapter)
-  @POST('/api/v2/blocklists/{id}/import')
-  Future<Result<ImportBlockListResponse>> importBlockList({
-    @Path('id') required String id,
-    @Body() required ImportBlockListRequest importBlockListRequest,
-  });
-
-  @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/blocklists')
   Future<Result<ListBlockListResponse>> listBlockLists({
     @Query('team') String? team,
     @Query('cursor') String? cursor,
     @Query('limit') int? limit,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @GET('/api/v2/moderation/config/{key}/versions')
+  Future<Result<ListConfigVersionsResponse>> listConfigVersions({
+    @Path('key') required String key,
+    @Query('team') String? team,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -614,14 +671,17 @@ abstract interface class DefaultApi {
   });
 
   Future<Result<void>> longPoll({
+    bool? close,
     WSAuthMessage? json,
   }) => _longPoll(
+    close: close,
     json: _JsonQuery.of(json),
   );
 
   @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/longpoll')
   Future<Result<void>> _longPoll({
+    @Query('close') bool? close,
     @Query('json') _JsonQuery? json,
   });
 
@@ -652,6 +712,20 @@ abstract interface class DefaultApi {
     @Path('feed_id') required String feedId,
     @Path('activity_id') required String activityId,
     @Body() PinActivityRequest? pinActivityRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/moderation/config/{key}/versions/{version}/publish')
+  Future<Result<PublishConfigVersionResponse>> publishConfigVersion({
+    @Path('key') required String key,
+    @Path('version') required int version,
+    @Body() PublishConfigVersionRequest? publishConfigVersionRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/feeds/scheduled_activities/{id}/publish_now')
+  Future<Result<PublishScheduledActivityNowResponse>> publishScheduledActivityNow({
+    @Path('id') required String id,
   });
 
   @UseCallAdapter(_ResultCallAdapter)
@@ -720,6 +794,14 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/bans/query')
+  Future<Result<QueryFeedBansResponse>> queryFeedBans({
+    @Path('feed_group_id') required String feedGroupId,
+    @Path('feed_id') required String feedId,
+    @Body() QueryFeedBansRequest? queryFeedBansRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @POST('/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/members/query')
   Future<Result<QueryFeedMembersResponse>> queryFeedMembers({
     @Path('feed_group_id') required String feedGroupId,
@@ -774,6 +856,12 @@ abstract interface class DefaultApi {
     @Body() QueryReviewQueueRequest? queryReviewQueueRequest,
   });
 
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/feeds/scheduled_activities/query')
+  Future<Result<QueryScheduledActivitiesResponse>> queryScheduledActivities({
+    @Body() QueryScheduledActivitiesRequest? queryScheduledActivitiesRequest,
+  });
+
   Future<Result<QueryUsersResponse>> queryUsers({
     QueryUsersPayload? payload,
   }) => _queryUsers(
@@ -790,6 +878,12 @@ abstract interface class DefaultApi {
   @GET('/api/v2/feeds/collections')
   Future<Result<ReadCollectionsResponse>> readCollections({
     @Query('collection_refs') List<String>? collectionRefs,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/guest/refresh')
+  Future<Result<CreateGuestResponse>> refreshGuest({
+    @Body() RefreshGuestRequest? refreshGuestRequest,
   });
 
   Future<Result<RejectFeedMemberInviteResponse>> rejectFeedMemberInvite({
@@ -854,6 +948,24 @@ abstract interface class DefaultApi {
   });
 
   @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/moderation/reveal_media')
+  Future<Result<RevealMediaResponse>> revealMedia({
+    @Body() required RevealMediaRequest revealMediaRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/moderation/config/versions')
+  Future<Result<SaveConfigVersionResponse>> saveConfigVersion({
+    @Body() required SaveConfigVersionRequest saveConfigVersionRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @POST('/api/v2/feeds/scheduled_activities')
+  Future<Result<ScheduleActivityResponse>> scheduleActivity({
+    @Body() required ScheduleActivityRequest scheduleActivityRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
   @GET('/api/v2/roles/search')
   Future<Result<SearchRolesResponse>> searchRoles({
     @Query('query') required String query,
@@ -909,9 +1021,15 @@ abstract interface class DefaultApi {
   Future<Result<UnbanResponse>> unban({
     required String targetUserId,
     String? channelCid,
+    bool? removeFutureChannelsBan,
+    String? channelType,
+    String? feedFid,
   }) => _unban(
     targetUserId: targetUserId,
     channelCid: channelCid,
+    removeFutureChannelsBan: removeFutureChannelsBan,
+    channelType: channelType,
+    feedFid: feedFid,
     body: const <String, Object?>{},
   );
 
@@ -920,6 +1038,9 @@ abstract interface class DefaultApi {
   Future<Result<UnbanResponse>> _unban({
     @Query('target_user_id') required String targetUserId,
     @Query('channel_cid') String? channelCid,
+    @Query('remove_future_channels_ban') bool? removeFutureChannelsBan,
+    @Query('channel_type') String? channelType,
+    @Query('feed_fid') String? feedFid,
     @Body() required Map<String, Object?> body,
   });
 
@@ -1075,6 +1196,13 @@ abstract interface class DefaultApi {
   Future<Result<QueueResponse>> updateQueue({
     @Path('id') required String id,
     @Body() UpdateQueueRequest? updateQueueRequest,
+  });
+
+  @UseCallAdapter(_ResultCallAdapter)
+  @PATCH('/api/v2/feeds/scheduled_activities/{id}')
+  Future<Result<UpdateScheduledActivityResponse>> updateScheduledActivity({
+    @Path('id') required String id,
+    @Body() UpdateScheduledActivityRequest? updateScheduledActivityRequest,
   });
 
   @UseCallAdapter(_ResultCallAdapter)

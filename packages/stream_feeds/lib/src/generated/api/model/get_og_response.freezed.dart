@@ -36,6 +36,7 @@ mixin _$GetOGResponse {
   String? get title;
   String? get titleLink;
   String? get type;
+  AttachmentTranscriptResponse? get voiceTranscript;
 
   @override
   bool operator ==(Object other) {
@@ -64,7 +65,8 @@ mixin _$GetOGResponse {
             (identical(other.thumbUrl, thumbUrl) || other.thumbUrl == thumbUrl) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.titleLink, titleLink) || other.titleLink == titleLink) &&
-            (identical(other.type, type) || other.type == type));
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.voiceTranscript, voiceTranscript) || other.voiceTranscript == voiceTranscript));
   }
 
   @override
@@ -93,10 +95,11 @@ mixin _$GetOGResponse {
     title,
     titleLink,
     type,
+    voiceTranscript,
   ]);
 
   @override
   String toString() {
-    return 'GetOGResponse(actions: $actions, assetUrl: $assetUrl, authorIcon: $authorIcon, authorLink: $authorLink, authorName: $authorName, color: $color, custom: $custom, duration: $duration, fallback: $fallback, fields: $fields, footer: $footer, footerIcon: $footerIcon, giphy: $giphy, imageUrl: $imageUrl, ogScrapeUrl: $ogScrapeUrl, originalHeight: $originalHeight, originalWidth: $originalWidth, pretext: $pretext, text: $text, thumbUrl: $thumbUrl, title: $title, titleLink: $titleLink, type: $type)';
+    return 'GetOGResponse(actions: $actions, assetUrl: $assetUrl, authorIcon: $authorIcon, authorLink: $authorLink, authorName: $authorName, color: $color, custom: $custom, duration: $duration, fallback: $fallback, fields: $fields, footer: $footer, footerIcon: $footerIcon, giphy: $giphy, imageUrl: $imageUrl, ogScrapeUrl: $ogScrapeUrl, originalHeight: $originalHeight, originalWidth: $originalWidth, pretext: $pretext, text: $text, thumbUrl: $thumbUrl, title: $title, titleLink: $titleLink, type: $type, voiceTranscript: $voiceTranscript)';
   }
 }

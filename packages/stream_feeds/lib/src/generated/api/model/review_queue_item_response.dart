@@ -20,6 +20,7 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
   const ReviewQueueItemResponse({
     required this.actions,
     this.activity,
+    this.agentReview,
     required this.aiTextSeverity,
     this.appeal,
     this.assignedTo,
@@ -28,6 +29,8 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
     this.completedAt,
     this.confidenceScore,
     this.configKey,
+    this.countryCode,
+    this.countryCodes,
     required this.createdAt,
     this.entityCreator,
     this.entityCreatorId,
@@ -37,6 +40,7 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
     this.escalatedAt,
     this.escalatedBy,
     this.escalationMetadata,
+    this.falsePositiveFlags,
     this.feedsV2Activity,
     this.feedsV2Reaction,
     this.feedsV3Activity,
@@ -46,8 +50,10 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
     required this.id,
     required this.languages,
     required this.latestModeratorAction,
+    required this.mediaDisplay,
     this.message,
     this.moderationPayload,
+    this.poll,
     this.reaction,
     required this.recommendedAction,
     this.reviewedAt,
@@ -63,6 +69,9 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
 
   @JsonKey(name: 'activity')
   final EnrichedActivity? activity;
+
+  @JsonKey(name: 'agent_review')
+  final AgentReviewSummaryResponse? agentReview;
 
   @JsonKey(name: 'ai_text_severity')
   final String aiTextSeverity;
@@ -88,6 +97,12 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
 
   @JsonKey(name: 'config_key')
   final String? configKey;
+
+  @JsonKey(name: 'country_code')
+  final String? countryCode;
+
+  @JsonKey(name: 'country_codes')
+  final List<String>? countryCodes;
 
   @StreamDateTimeConverter()
   @JsonKey(name: 'created_at')
@@ -118,6 +133,9 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
   @JsonKey(name: 'escalation_metadata')
   final EscalationMetadata? escalationMetadata;
 
+  @JsonKey(name: 'false_positive_flags')
+  final List<String>? falsePositiveFlags;
+
   @JsonKey(name: 'feeds_v2_activity')
   final EnrichedActivity? feedsV2Activity;
 
@@ -145,11 +163,17 @@ class ReviewQueueItemResponse with _$ReviewQueueItemResponse {
   @JsonKey(name: 'latest_moderator_action')
   final String latestModeratorAction;
 
+  @JsonKey(name: 'media_display')
+  final MediaDisplayResponse mediaDisplay;
+
   @JsonKey(name: 'message')
   final ChatMessageResponse? message;
 
   @JsonKey(name: 'moderation_payload')
   final ModerationPayloadResponse? moderationPayload;
+
+  @JsonKey(name: 'poll')
+  final PollResponseData? poll;
 
   @JsonKey(name: 'reaction')
   final Reaction? reaction;

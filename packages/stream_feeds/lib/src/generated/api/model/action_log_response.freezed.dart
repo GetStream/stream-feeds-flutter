@@ -13,6 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$ActionLogResponse {
+  AgentRecommendationResponse? get agentRecommendation;
   List<String> get aiProviders;
   DateTime get createdAt;
   Map<String, Object?> get custom;
@@ -31,6 +32,8 @@ mixin _$ActionLogResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ActionLogResponse &&
+            (identical(other.agentRecommendation, agentRecommendation) ||
+                other.agentRecommendation == agentRecommendation) &&
             const DeepCollectionEquality().equals(
               other.aiProviders,
               aiProviders,
@@ -51,6 +54,7 @@ mixin _$ActionLogResponse {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    agentRecommendation,
     const DeepCollectionEquality().hash(aiProviders),
     createdAt,
     const DeepCollectionEquality().hash(custom),
@@ -67,6 +71,6 @@ mixin _$ActionLogResponse {
 
   @override
   String toString() {
-    return 'ActionLogResponse(aiProviders: $aiProviders, createdAt: $createdAt, custom: $custom, id: $id, reason: $reason, reporterType: $reporterType, reviewQueueItem: $reviewQueueItem, targetUser: $targetUser, targetUserId: $targetUserId, type: $type, user: $user, userId: $userId)';
+    return 'ActionLogResponse(agentRecommendation: $agentRecommendation, aiProviders: $aiProviders, createdAt: $createdAt, custom: $custom, id: $id, reason: $reason, reporterType: $reporterType, reviewQueueItem: $reviewQueueItem, targetUser: $targetUser, targetUserId: $targetUserId, type: $type, user: $user, userId: $userId)';
   }
 }

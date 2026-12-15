@@ -13,39 +13,39 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PushPreferencesResponse {
-  String? get callLevel;
   String? get chatLevel;
   ChatPreferencesResponse? get chatPreferences;
   DateTime? get disabledUntil;
   String? get feedsLevel;
   FeedsPreferencesResponse? get feedsPreferences;
+  PushScheduleResponse? get schedule;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is PushPreferencesResponse &&
-            (identical(other.callLevel, callLevel) || other.callLevel == callLevel) &&
             (identical(other.chatLevel, chatLevel) || other.chatLevel == chatLevel) &&
             (identical(other.chatPreferences, chatPreferences) || other.chatPreferences == chatPreferences) &&
             (identical(other.disabledUntil, disabledUntil) || other.disabledUntil == disabledUntil) &&
             (identical(other.feedsLevel, feedsLevel) || other.feedsLevel == feedsLevel) &&
-            (identical(other.feedsPreferences, feedsPreferences) || other.feedsPreferences == feedsPreferences));
+            (identical(other.feedsPreferences, feedsPreferences) || other.feedsPreferences == feedsPreferences) &&
+            (identical(other.schedule, schedule) || other.schedule == schedule));
   }
 
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    callLevel,
     chatLevel,
     chatPreferences,
     disabledUntil,
     feedsLevel,
     feedsPreferences,
+    schedule,
   );
 
   @override
   String toString() {
-    return 'PushPreferencesResponse(callLevel: $callLevel, chatLevel: $chatLevel, chatPreferences: $chatPreferences, disabledUntil: $disabledUntil, feedsLevel: $feedsLevel, feedsPreferences: $feedsPreferences)';
+    return 'PushPreferencesResponse(chatLevel: $chatLevel, chatPreferences: $chatPreferences, disabledUntil: $disabledUntil, feedsLevel: $feedsLevel, feedsPreferences: $feedsPreferences, schedule: $schedule)';
   }
 }

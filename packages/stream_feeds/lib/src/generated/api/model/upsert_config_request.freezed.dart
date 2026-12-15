@@ -24,6 +24,7 @@ mixin _$UpsertConfigRequest {
   AIImageConfig? get awsRekognitionConfig;
   BlockListConfig? get blockListConfig;
   AITextConfig? get bodyguardConfig;
+  ModerationEngineConfigRequest? get engine;
   FloodConfig? get floodConfig;
   GoogleVisionConfig? get googleVisionConfig;
   IntentConfigRequest? get intentConfig;
@@ -60,6 +61,7 @@ mixin _$UpsertConfigRequest {
                 other.awsRekognitionConfig == awsRekognitionConfig) &&
             (identical(other.blockListConfig, blockListConfig) || other.blockListConfig == blockListConfig) &&
             (identical(other.bodyguardConfig, bodyguardConfig) || other.bodyguardConfig == bodyguardConfig) &&
+            (identical(other.engine, engine) || other.engine == engine) &&
             (identical(other.floodConfig, floodConfig) || other.floodConfig == floodConfig) &&
             (identical(other.googleVisionConfig, googleVisionConfig) ||
                 other.googleVisionConfig == googleVisionConfig) &&
@@ -88,6 +90,7 @@ mixin _$UpsertConfigRequest {
     awsRekognitionConfig,
     blockListConfig,
     bodyguardConfig,
+    engine,
     floodConfig,
     googleVisionConfig,
     intentConfig,
@@ -101,6 +104,6 @@ mixin _$UpsertConfigRequest {
 
   @override
   String toString() {
-    return 'UpsertConfigRequest(aiAudioConfig: $aiAudioConfig, aiImageConfig: $aiImageConfig, aiTextConfig: $aiTextConfig, aiVideoConfig: $aiVideoConfig, async: $async, automodPlatformCircumventionConfig: $automodPlatformCircumventionConfig, automodSemanticFiltersConfig: $automodSemanticFiltersConfig, automodToxicityConfig: $automodToxicityConfig, awsRekognitionConfig: $awsRekognitionConfig, blockListConfig: $blockListConfig, bodyguardConfig: $bodyguardConfig, floodConfig: $floodConfig, googleVisionConfig: $googleVisionConfig, intentConfig: $intentConfig, key: $key, llmConfig: $llmConfig, ruleBuilderConfig: $ruleBuilderConfig, team: $team, velocityFilterConfig: $velocityFilterConfig, videoCallRuleConfig: $videoCallRuleConfig)';
+    return 'UpsertConfigRequest(aiAudioConfig: $aiAudioConfig, aiImageConfig: $aiImageConfig, aiTextConfig: $aiTextConfig, aiVideoConfig: $aiVideoConfig, async: $async, automodPlatformCircumventionConfig: $automodPlatformCircumventionConfig, automodSemanticFiltersConfig: $automodSemanticFiltersConfig, automodToxicityConfig: $automodToxicityConfig, awsRekognitionConfig: $awsRekognitionConfig, blockListConfig: $blockListConfig, bodyguardConfig: $bodyguardConfig, engine: $engine, floodConfig: $floodConfig, googleVisionConfig: $googleVisionConfig, intentConfig: $intentConfig, key: $key, llmConfig: $llmConfig, ruleBuilderConfig: $ruleBuilderConfig, team: $team, velocityFilterConfig: $velocityFilterConfig, videoCallRuleConfig: $videoCallRuleConfig)';
   }
 }

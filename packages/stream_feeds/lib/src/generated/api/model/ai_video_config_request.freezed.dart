@@ -14,7 +14,11 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AIVideoConfigRequest {
   bool? get async;
+  AIAudioConfigRequest? get audioConfig;
   bool? get enabled;
+  KeyframeConfigRequest? get keyframeConfig;
+  List<OCRRule>? get ocrRules;
+  List<BodyguardRule>? get ocrSeverityRules;
   List<AWSRekognitionRule>? get rules;
 
   @override
@@ -23,7 +27,14 @@ mixin _$AIVideoConfigRequest {
         (other.runtimeType == runtimeType &&
             other is AIVideoConfigRequest &&
             (identical(other.async, async) || other.async == async) &&
+            (identical(other.audioConfig, audioConfig) || other.audioConfig == audioConfig) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.keyframeConfig, keyframeConfig) || other.keyframeConfig == keyframeConfig) &&
+            const DeepCollectionEquality().equals(other.ocrRules, ocrRules) &&
+            const DeepCollectionEquality().equals(
+              other.ocrSeverityRules,
+              ocrSeverityRules,
+            ) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
 
@@ -31,12 +42,16 @@ mixin _$AIVideoConfigRequest {
   int get hashCode => Object.hash(
     runtimeType,
     async,
+    audioConfig,
     enabled,
+    keyframeConfig,
+    const DeepCollectionEquality().hash(ocrRules),
+    const DeepCollectionEquality().hash(ocrSeverityRules),
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIVideoConfigRequest(async: $async, enabled: $enabled, rules: $rules)';
+    return 'AIVideoConfigRequest(async: $async, audioConfig: $audioConfig, enabled: $enabled, keyframeConfig: $keyframeConfig, ocrRules: $ocrRules, ocrSeverityRules: $ocrSeverityRules, rules: $rules)';
   }
 }

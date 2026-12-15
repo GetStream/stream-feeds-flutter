@@ -13,7 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AutomodSemanticFiltersRule {
-  AutomodSemanticFiltersRuleAction get action;
+  ModerationAction get action;
   String get name;
   double get threshold;
 

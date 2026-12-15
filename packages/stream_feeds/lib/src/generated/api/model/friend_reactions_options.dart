@@ -13,11 +13,6 @@ import '../models.dart';
 part 'friend_reactions_options.g.dart';
 part 'friend_reactions_options.freezed.dart';
 
-extension type const FriendReactionsOptionsType(String _) implements String {
-  static const following = FriendReactionsOptionsType('following');
-  static const mutual = FriendReactionsOptionsType('mutual');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -35,7 +30,7 @@ class FriendReactionsOptions with _$FriendReactionsOptions {
   final int? limit;
 
   @JsonKey(name: 'type')
-  final FriendReactionsOptionsType? type;
+  final FriendReactionType? type;
 
   Map<String, dynamic> toJson() => _$FriendReactionsOptionsToJson(this);
 

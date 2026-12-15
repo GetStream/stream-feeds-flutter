@@ -9,7 +9,7 @@ part of 'automod_semantic_filters_rule.dart';
 AutomodSemanticFiltersRule _$AutomodSemanticFiltersRuleFromJson(
   Map<String, dynamic> json,
 ) => AutomodSemanticFiltersRule(
-  action: json['action'] as AutomodSemanticFiltersRuleAction,
+  action: json['action'] as ModerationAction,
   name: json['name'] as String,
   threshold: (json['threshold'] as num).toDouble(),
 );

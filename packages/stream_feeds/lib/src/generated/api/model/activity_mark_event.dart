@@ -32,7 +32,7 @@ class ActivityMarkEvent extends core.WsEvent with _$ActivityMarkEvent implements
   final Map<String, Object?> custom;
 
   @JsonKey(name: 'feed_visibility')
-  final String? feedVisibility;
+  final FeedVisibility? feedVisibility;
 
   @JsonKey(name: 'fid')
   final String fid;

@@ -11,6 +11,7 @@ extension type const FeedOwnCapability(String _) implements String {
   static const addActivityReaction = FeedOwnCapability('add-activity-reaction');
   static const addComment = FeedOwnCapability('add-comment');
   static const addCommentReaction = FeedOwnCapability('add-comment-reaction');
+  static const banFeedMember = FeedOwnCapability('ban-feed-member');
   static const createFeed = FeedOwnCapability('create-feed');
   static const deleteAnyActivity = FeedOwnCapability('delete-any-activity');
   static const deleteAnyComment = FeedOwnCapability('delete-any-comment');

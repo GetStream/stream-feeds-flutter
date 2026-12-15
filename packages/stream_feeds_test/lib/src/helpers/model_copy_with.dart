@@ -53,9 +53,11 @@ extension ActivityResponseCopyWith on ActivityResponse {
       parent: parent,
       poll: poll ?? this.poll,
       popularity: popularity,
+      position: position,
       preview: preview,
       reactionCount: reactionCount,
       reactionGroups: reactionGroups ?? this.reactionGroups,
+      reasons: reasons,
       restrictReplies: restrictReplies,
       score: score,
       scoreVars: scoreVars,
@@ -116,7 +118,7 @@ extension CommentResponseCopyWith on CommentResponse {
   /// Returns a copy of this CommentResponse with the given fields replaced.
   CommentResponse copyWith({
     String? parentId,
-    CommentResponseStatus? status,
+    CommentStatus? status,
     String? text,
   }) {
     return CommentResponse(
@@ -129,6 +131,7 @@ extension CommentResponseCopyWith on CommentResponse {
       deletedAt: deletedAt,
       downvoteCount: downvoteCount,
       editedAt: editedAt,
+      hidden: hidden,
       i18n: i18n,
       id: id,
       latestReactions: latestReactions,
@@ -155,7 +158,7 @@ extension CommentResponseCopyWith on CommentResponse {
 extension FeedResponseCopyWith on FeedResponse {
   /// Returns a copy of this FeedResponse with the given fields replaced.
   FeedResponse copyWith({
-    FeedResponseVisibility? visibility,
+    FeedVisibility? visibility,
   }) {
     return FeedResponse(
       activityCount: activityCount,
@@ -254,6 +257,7 @@ extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
       activities: activities ?? this.activities,
       aggregatedActivities: aggregatedActivities ?? this.aggregatedActivities,
       created: created,
+      degradedSelectors: degradedSelectors,
       duration: duration,
       feed: feed ?? this.feed,
       followers: followers ?? this.followers,
@@ -266,6 +270,7 @@ extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
       notificationStatus: notificationStatus ?? this.notificationStatus,
       pinnedActivities: pinnedActivities ?? this.pinnedActivities,
       prev: prev,
+      requestId: requestId,
     );
   }
 }
@@ -480,6 +485,7 @@ extension QueryFollowsResponseCopyWith on QueryFollowsResponse {
     return QueryFollowsResponse(
       duration: duration,
       follows: follows ?? this.follows,
+      groupCounts: groupCounts,
       next: next ?? this.next,
       prev: prev,
     );

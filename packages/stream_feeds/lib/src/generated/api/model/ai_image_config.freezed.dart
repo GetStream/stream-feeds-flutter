@@ -16,6 +16,7 @@ mixin _$AIImageConfig {
   bool? get async;
   bool get enabled;
   List<OCRRule> get ocrRules;
+  List<BodyguardRule>? get ocrSeverityRules;
   List<AWSRekognitionRule> get rules;
 
   @override
@@ -26,6 +27,10 @@ mixin _$AIImageConfig {
             (identical(other.async, async) || other.async == async) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
             const DeepCollectionEquality().equals(other.ocrRules, ocrRules) &&
+            const DeepCollectionEquality().equals(
+              other.ocrSeverityRules,
+              ocrSeverityRules,
+            ) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
 
@@ -35,11 +40,12 @@ mixin _$AIImageConfig {
     async,
     enabled,
     const DeepCollectionEquality().hash(ocrRules),
+    const DeepCollectionEquality().hash(ocrSeverityRules),
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIImageConfig(async: $async, enabled: $enabled, ocrRules: $ocrRules, rules: $rules)';
+    return 'AIImageConfig(async: $async, enabled: $enabled, ocrRules: $ocrRules, ocrSeverityRules: $ocrSeverityRules, rules: $rules)';
   }
 }

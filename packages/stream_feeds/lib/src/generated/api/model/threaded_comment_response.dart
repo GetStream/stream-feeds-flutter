@@ -13,14 +13,6 @@ import '../models.dart';
 part 'threaded_comment_response.g.dart';
 part 'threaded_comment_response.freezed.dart';
 
-extension type const ThreadedCommentResponseStatus(String _) implements String {
-  static const active = ThreadedCommentResponseStatus('active');
-  static const deleted = ThreadedCommentResponseStatus('deleted');
-  static const hidden = ThreadedCommentResponseStatus('hidden');
-  static const removed = ThreadedCommentResponseStatus('removed');
-  static const shadowBlocked = ThreadedCommentResponseStatus('shadow_blocked');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -35,6 +27,7 @@ class ThreadedCommentResponse with _$ThreadedCommentResponse {
     this.deletedAt,
     required this.downvoteCount,
     this.editedAt,
+    required this.hidden,
     this.i18n,
     required this.id,
     this.latestReactions,
@@ -87,6 +80,9 @@ class ThreadedCommentResponse with _$ThreadedCommentResponse {
   @JsonKey(name: 'edited_at')
   final DateTime? editedAt;
 
+  @JsonKey(name: 'hidden')
+  final bool hidden;
+
   @JsonKey(name: 'i18n')
   final Map<String, String>? i18n;
 
@@ -133,7 +129,7 @@ class ThreadedCommentResponse with _$ThreadedCommentResponse {
   final int score;
 
   @JsonKey(name: 'status')
-  final ThreadedCommentResponseStatus status;
+  final CommentStatus status;
 
   @JsonKey(name: 'text')
   final String? text;

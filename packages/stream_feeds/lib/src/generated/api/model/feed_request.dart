@@ -13,14 +13,6 @@ import '../models.dart';
 part 'feed_request.g.dart';
 part 'feed_request.freezed.dart';
 
-extension type const FeedRequestVisibility(String _) implements String {
-  static const followers = FeedRequestVisibility('followers');
-  static const members = FeedRequestVisibility('members');
-  static const private = FeedRequestVisibility('private');
-  static const public = FeedRequestVisibility('public');
-  static const visible = FeedRequestVisibility('visible');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -66,7 +58,7 @@ class FeedRequest with _$FeedRequest {
   final String? name;
 
   @JsonKey(name: 'visibility')
-  final FeedRequestVisibility? visibility;
+  final FeedVisibility? visibility;
 
   Map<String, dynamic> toJson() => _$FeedRequestToJson(this);
 

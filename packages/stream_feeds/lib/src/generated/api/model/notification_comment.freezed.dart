@@ -16,6 +16,7 @@ mixin _$NotificationComment {
   List<Attachment>? get attachments;
   String get comment;
   String get id;
+  String? get parentId;
   String get userId;
 
   @override
@@ -29,6 +30,7 @@ mixin _$NotificationComment {
             ) &&
             (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.parentId, parentId) || other.parentId == parentId) &&
             (identical(other.userId, userId) || other.userId == userId));
   }
 
@@ -38,11 +40,12 @@ mixin _$NotificationComment {
     const DeepCollectionEquality().hash(attachments),
     comment,
     id,
+    parentId,
     userId,
   );
 
   @override
   String toString() {
-    return 'NotificationComment(attachments: $attachments, comment: $comment, id: $id, userId: $userId)';
+    return 'NotificationComment(attachments: $attachments, comment: $comment, id: $id, parentId: $parentId, userId: $userId)';
   }
 }

@@ -26,12 +26,12 @@ mixin _$UpdateActivityRequest {
   Location? get location;
   List<String>? get mentionedUserIds;
   String? get pollId;
-  UpdateActivityRequestRestrictReplies? get restrictReplies;
+  RestrictReplies? get restrictReplies;
   bool? get runActivityProcessors;
   Map<String, Object?>? get searchData;
   bool? get skipEnrichUrl;
   String? get text;
-  UpdateActivityRequestVisibility? get visibility;
+  ActivityVisibility? get visibility;
   String? get visibilityTag;
 
   @override

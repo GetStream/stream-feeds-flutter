@@ -13,39 +13,13 @@ import '../models.dart';
 part 'channel_config_with_info.g.dart';
 part 'channel_config_with_info.freezed.dart';
 
-extension type const ChannelConfigWithInfoAutomod(String _) implements String {
-  static const ai = ChannelConfigWithInfoAutomod('AI');
-  static const disabled = ChannelConfigWithInfoAutomod('disabled');
-  static const simple = ChannelConfigWithInfoAutomod('simple');
-}
-
-extension type const ChannelConfigWithInfoAutomodBehavior(String _) implements String {
-  static const block = ChannelConfigWithInfoAutomodBehavior('block');
-  static const flag = ChannelConfigWithInfoAutomodBehavior('flag');
-  static const shadowBlock = ChannelConfigWithInfoAutomodBehavior('shadow_block');
-}
-
-extension type const ChannelConfigWithInfoBlocklistBehavior(String _) implements String {
-  static const block = ChannelConfigWithInfoBlocklistBehavior('block');
-  static const flag = ChannelConfigWithInfoBlocklistBehavior('flag');
-  static const shadowBlock = ChannelConfigWithInfoBlocklistBehavior('shadow_block');
-}
-
-extension type const ChannelConfigWithInfoPushLevel(String _) implements String {
-  static const all = ChannelConfigWithInfoPushLevel('all');
-  static const allMentions = ChannelConfigWithInfoPushLevel('all_mentions');
-  static const directMentions = ChannelConfigWithInfoPushLevel('direct_mentions');
-  @Deprecated('Use directMentions instead.')
-  static const mentions = ChannelConfigWithInfoPushLevel('mentions');
-  static const none = ChannelConfigWithInfoPushLevel('none');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
 class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
   const ChannelConfigWithInfo({
     this.allowedFlagReasons,
+    this.autoTranslation,
     required this.automod,
     required this.automodBehavior,
     this.automodThresholds,
@@ -61,7 +35,10 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
     required this.deliveryEvents,
     this.grants,
     required this.markMessagesPending,
+    this.markTypes,
     required this.maxMessageLength,
+    required this.messageDeleteWindow,
+    required this.messageEditWindow,
     required this.messageRetention,
     required this.mutes,
     required this.name,
@@ -75,6 +52,10 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
     required this.readEvents,
     required this.reminders,
     required this.replies,
+    this.scheduledMessagesMaxLeadTimeSeconds,
+    this.scheduledMessagesMaxPerChannel,
+    this.scheduledMessagesMaxPerUser,
+    this.scheduledMessagesMinLeadTimeSeconds,
     required this.search,
     required this.sharedLocations,
     required this.skipLastMsgUpdateForSystemMsgs,
@@ -83,16 +64,20 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
     required this.uploads,
     required this.urlEnrichment,
     required this.userMessageReminders,
+    required this.voiceTranscription,
   });
 
   @JsonKey(name: 'allowed_flag_reasons')
   final List<String>? allowedFlagReasons;
 
+  @JsonKey(name: 'auto_translation')
+  final AutoTranslationConfig? autoTranslation;
+
   @JsonKey(name: 'automod')
-  final ChannelConfigWithInfoAutomod automod;
+  final AutomodMode automod;
 
   @JsonKey(name: 'automod_behavior')
-  final ChannelConfigWithInfoAutomodBehavior automodBehavior;
+  final ChannelModerationBehavior automodBehavior;
 
   @JsonKey(name: 'automod_thresholds')
   final Thresholds? automodThresholds;
@@ -101,7 +86,7 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
   final String? blocklist;
 
   @JsonKey(name: 'blocklist_behavior')
-  final ChannelConfigWithInfoBlocklistBehavior? blocklistBehavior;
+  final ChannelModerationBehavior? blocklistBehavior;
 
   @JsonKey(name: 'blocklists')
   final List<BlockListOptions>? blocklists;
@@ -134,8 +119,17 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
   @JsonKey(name: 'mark_messages_pending')
   final bool markMessagesPending;
 
+  @JsonKey(name: 'mark_types')
+  final List<String>? markTypes;
+
   @JsonKey(name: 'max_message_length')
   final int maxMessageLength;
+
+  @JsonKey(name: 'message_delete_window')
+  final int messageDeleteWindow;
+
+  @JsonKey(name: 'message_edit_window')
+  final int messageEditWindow;
 
   @JsonKey(name: 'message_retention')
   final String messageRetention;
@@ -156,7 +150,7 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
   final bool polls;
 
   @JsonKey(name: 'push_level')
-  final ChannelConfigWithInfoPushLevel? pushLevel;
+  final PushLevel? pushLevel;
 
   @JsonKey(name: 'push_notifications')
   final bool pushNotifications;
@@ -175,6 +169,18 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
 
   @JsonKey(name: 'replies')
   final bool replies;
+
+  @JsonKey(name: 'scheduled_messages_max_lead_time_seconds')
+  final int? scheduledMessagesMaxLeadTimeSeconds;
+
+  @JsonKey(name: 'scheduled_messages_max_per_channel')
+  final int? scheduledMessagesMaxPerChannel;
+
+  @JsonKey(name: 'scheduled_messages_max_per_user')
+  final int? scheduledMessagesMaxPerUser;
+
+  @JsonKey(name: 'scheduled_messages_min_lead_time_seconds')
+  final int? scheduledMessagesMinLeadTimeSeconds;
 
   @JsonKey(name: 'search')
   final bool search;
@@ -200,6 +206,9 @@ class ChannelConfigWithInfo with _$ChannelConfigWithInfo {
 
   @JsonKey(name: 'user_message_reminders')
   final bool userMessageReminders;
+
+  @JsonKey(name: 'voice_transcription')
+  final bool voiceTranscription;
 
   Map<String, dynamic> toJson() => _$ChannelConfigWithInfoToJson(this);
 

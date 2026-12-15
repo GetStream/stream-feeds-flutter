@@ -20,6 +20,7 @@ class OCRContentParameters with _$OCRContentParameters {
   const OCRContentParameters({
     this.harmLabels,
     this.labelOperator,
+    this.severities,
     this.severity,
   });
 
@@ -28,6 +29,9 @@ class OCRContentParameters with _$OCRContentParameters {
 
   @JsonKey(name: 'label_operator')
   final String? labelOperator;
+
+  @JsonKey(name: 'severities')
+  final List<String>? severities;
 
   @JsonKey(name: 'severity')
   final String? severity;

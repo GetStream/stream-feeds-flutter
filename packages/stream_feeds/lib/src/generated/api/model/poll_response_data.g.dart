@@ -56,7 +56,7 @@ PollResponseData _$PollResponseDataFromJson(
   voteCountsByOption: Map<String, int>.from(
     json['vote_counts_by_option'] as Map,
   ),
-  votingVisibility: json['voting_visibility'] as PollResponseDataVotingVisibility,
+  votingVisibility: json['voting_visibility'] as VotingVisibility,
 );
 
 Map<String, dynamic> _$PollResponseDataToJson(PollResponseData instance) => <String, dynamic>{

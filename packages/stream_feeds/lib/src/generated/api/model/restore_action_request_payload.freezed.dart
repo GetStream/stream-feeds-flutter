@@ -14,20 +14,22 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RestoreActionRequestPayload {
   String? get decisionReason;
+  String? get reason;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RestoreActionRequestPayload &&
-            (identical(other.decisionReason, decisionReason) || other.decisionReason == decisionReason));
+            (identical(other.decisionReason, decisionReason) || other.decisionReason == decisionReason) &&
+            (identical(other.reason, reason) || other.reason == reason));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, decisionReason);
+  int get hashCode => Object.hash(runtimeType, decisionReason, reason);
 
   @override
   String toString() {
-    return 'RestoreActionRequestPayload(decisionReason: $decisionReason)';
+    return 'RestoreActionRequestPayload(decisionReason: $decisionReason, reason: $reason)';
   }
 }

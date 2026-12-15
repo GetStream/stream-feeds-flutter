@@ -14,11 +14,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChannelConfigWithInfo {
   List<String>? get allowedFlagReasons;
-  ChannelConfigWithInfoAutomod get automod;
-  ChannelConfigWithInfoAutomodBehavior get automodBehavior;
+  AutoTranslationConfig? get autoTranslation;
+  AutomodMode get automod;
+  ChannelModerationBehavior get automodBehavior;
   Thresholds? get automodThresholds;
   String? get blocklist;
-  ChannelConfigWithInfoBlocklistBehavior? get blocklistBehavior;
+  ChannelModerationBehavior? get blocklistBehavior;
   List<BlockListOptions>? get blocklists;
   ChatPreferences? get chatPreferences;
   List<Command> get commands;
@@ -29,20 +30,27 @@ mixin _$ChannelConfigWithInfo {
   bool get deliveryEvents;
   Map<String, List<String>>? get grants;
   bool get markMessagesPending;
+  List<String>? get markTypes;
   int get maxMessageLength;
+  int get messageDeleteWindow;
+  int get messageEditWindow;
   String get messageRetention;
   bool get mutes;
   String get name;
   int? get partitionSize;
   String? get partitionTtl;
   bool get polls;
-  ChannelConfigWithInfoPushLevel? get pushLevel;
+  PushLevel? get pushLevel;
   bool get pushNotifications;
   bool get quotes;
   bool get reactions;
   bool get readEvents;
   bool get reminders;
   bool get replies;
+  int? get scheduledMessagesMaxLeadTimeSeconds;
+  int? get scheduledMessagesMaxPerChannel;
+  int? get scheduledMessagesMaxPerUser;
+  int? get scheduledMessagesMinLeadTimeSeconds;
   bool get search;
   bool get sharedLocations;
   bool get skipLastMsgUpdateForSystemMsgs;
@@ -51,6 +59,7 @@ mixin _$ChannelConfigWithInfo {
   bool get uploads;
   bool get urlEnrichment;
   bool get userMessageReminders;
+  bool get voiceTranscription;
 
   @override
   bool operator ==(Object other) {
@@ -61,6 +70,7 @@ mixin _$ChannelConfigWithInfo {
               other.allowedFlagReasons,
               allowedFlagReasons,
             ) &&
+            (identical(other.autoTranslation, autoTranslation) || other.autoTranslation == autoTranslation) &&
             (identical(other.automod, automod) || other.automod == automod) &&
             (identical(other.automodBehavior, automodBehavior) || other.automodBehavior == automodBehavior) &&
             (identical(other.automodThresholds, automodThresholds) || other.automodThresholds == automodThresholds) &&
@@ -80,7 +90,11 @@ mixin _$ChannelConfigWithInfo {
             const DeepCollectionEquality().equals(other.grants, grants) &&
             (identical(other.markMessagesPending, markMessagesPending) ||
                 other.markMessagesPending == markMessagesPending) &&
+            const DeepCollectionEquality().equals(other.markTypes, markTypes) &&
             (identical(other.maxMessageLength, maxMessageLength) || other.maxMessageLength == maxMessageLength) &&
+            (identical(other.messageDeleteWindow, messageDeleteWindow) ||
+                other.messageDeleteWindow == messageDeleteWindow) &&
+            (identical(other.messageEditWindow, messageEditWindow) || other.messageEditWindow == messageEditWindow) &&
             (identical(other.messageRetention, messageRetention) || other.messageRetention == messageRetention) &&
             (identical(other.mutes, mutes) || other.mutes == mutes) &&
             (identical(other.name, name) || other.name == name) &&
@@ -94,6 +108,26 @@ mixin _$ChannelConfigWithInfo {
             (identical(other.readEvents, readEvents) || other.readEvents == readEvents) &&
             (identical(other.reminders, reminders) || other.reminders == reminders) &&
             (identical(other.replies, replies) || other.replies == replies) &&
+            (identical(
+                  other.scheduledMessagesMaxLeadTimeSeconds,
+                  scheduledMessagesMaxLeadTimeSeconds,
+                ) ||
+                other.scheduledMessagesMaxLeadTimeSeconds == scheduledMessagesMaxLeadTimeSeconds) &&
+            (identical(
+                  other.scheduledMessagesMaxPerChannel,
+                  scheduledMessagesMaxPerChannel,
+                ) ||
+                other.scheduledMessagesMaxPerChannel == scheduledMessagesMaxPerChannel) &&
+            (identical(
+                  other.scheduledMessagesMaxPerUser,
+                  scheduledMessagesMaxPerUser,
+                ) ||
+                other.scheduledMessagesMaxPerUser == scheduledMessagesMaxPerUser) &&
+            (identical(
+                  other.scheduledMessagesMinLeadTimeSeconds,
+                  scheduledMessagesMinLeadTimeSeconds,
+                ) ||
+                other.scheduledMessagesMinLeadTimeSeconds == scheduledMessagesMinLeadTimeSeconds) &&
             (identical(other.search, search) || other.search == search) &&
             (identical(other.sharedLocations, sharedLocations) || other.sharedLocations == sharedLocations) &&
             (identical(
@@ -106,13 +140,16 @@ mixin _$ChannelConfigWithInfo {
             (identical(other.uploads, uploads) || other.uploads == uploads) &&
             (identical(other.urlEnrichment, urlEnrichment) || other.urlEnrichment == urlEnrichment) &&
             (identical(other.userMessageReminders, userMessageReminders) ||
-                other.userMessageReminders == userMessageReminders));
+                other.userMessageReminders == userMessageReminders) &&
+            (identical(other.voiceTranscription, voiceTranscription) ||
+                other.voiceTranscription == voiceTranscription));
   }
 
   @override
   int get hashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(allowedFlagReasons),
+    autoTranslation,
     automod,
     automodBehavior,
     automodThresholds,
@@ -128,7 +165,10 @@ mixin _$ChannelConfigWithInfo {
     deliveryEvents,
     const DeepCollectionEquality().hash(grants),
     markMessagesPending,
+    const DeepCollectionEquality().hash(markTypes),
     maxMessageLength,
+    messageDeleteWindow,
+    messageEditWindow,
     messageRetention,
     mutes,
     name,
@@ -142,6 +182,10 @@ mixin _$ChannelConfigWithInfo {
     readEvents,
     reminders,
     replies,
+    scheduledMessagesMaxLeadTimeSeconds,
+    scheduledMessagesMaxPerChannel,
+    scheduledMessagesMaxPerUser,
+    scheduledMessagesMinLeadTimeSeconds,
     search,
     sharedLocations,
     skipLastMsgUpdateForSystemMsgs,
@@ -150,10 +194,11 @@ mixin _$ChannelConfigWithInfo {
     uploads,
     urlEnrichment,
     userMessageReminders,
+    voiceTranscription,
   ]);
 
   @override
   String toString() {
-    return 'ChannelConfigWithInfo(allowedFlagReasons: $allowedFlagReasons, automod: $automod, automodBehavior: $automodBehavior, automodThresholds: $automodThresholds, blocklist: $blocklist, blocklistBehavior: $blocklistBehavior, blocklists: $blocklists, chatPreferences: $chatPreferences, commands: $commands, connectEvents: $connectEvents, countMessages: $countMessages, createdAt: $createdAt, customEvents: $customEvents, deliveryEvents: $deliveryEvents, grants: $grants, markMessagesPending: $markMessagesPending, maxMessageLength: $maxMessageLength, messageRetention: $messageRetention, mutes: $mutes, name: $name, partitionSize: $partitionSize, partitionTtl: $partitionTtl, polls: $polls, pushLevel: $pushLevel, pushNotifications: $pushNotifications, quotes: $quotes, reactions: $reactions, readEvents: $readEvents, reminders: $reminders, replies: $replies, search: $search, sharedLocations: $sharedLocations, skipLastMsgUpdateForSystemMsgs: $skipLastMsgUpdateForSystemMsgs, typingEvents: $typingEvents, updatedAt: $updatedAt, uploads: $uploads, urlEnrichment: $urlEnrichment, userMessageReminders: $userMessageReminders)';
+    return 'ChannelConfigWithInfo(allowedFlagReasons: $allowedFlagReasons, autoTranslation: $autoTranslation, automod: $automod, automodBehavior: $automodBehavior, automodThresholds: $automodThresholds, blocklist: $blocklist, blocklistBehavior: $blocklistBehavior, blocklists: $blocklists, chatPreferences: $chatPreferences, commands: $commands, connectEvents: $connectEvents, countMessages: $countMessages, createdAt: $createdAt, customEvents: $customEvents, deliveryEvents: $deliveryEvents, grants: $grants, markMessagesPending: $markMessagesPending, markTypes: $markTypes, maxMessageLength: $maxMessageLength, messageDeleteWindow: $messageDeleteWindow, messageEditWindow: $messageEditWindow, messageRetention: $messageRetention, mutes: $mutes, name: $name, partitionSize: $partitionSize, partitionTtl: $partitionTtl, polls: $polls, pushLevel: $pushLevel, pushNotifications: $pushNotifications, quotes: $quotes, reactions: $reactions, readEvents: $readEvents, reminders: $reminders, replies: $replies, scheduledMessagesMaxLeadTimeSeconds: $scheduledMessagesMaxLeadTimeSeconds, scheduledMessagesMaxPerChannel: $scheduledMessagesMaxPerChannel, scheduledMessagesMaxPerUser: $scheduledMessagesMaxPerUser, scheduledMessagesMinLeadTimeSeconds: $scheduledMessagesMinLeadTimeSeconds, search: $search, sharedLocations: $sharedLocations, skipLastMsgUpdateForSystemMsgs: $skipLastMsgUpdateForSystemMsgs, typingEvents: $typingEvents, updatedAt: $updatedAt, uploads: $uploads, urlEnrichment: $urlEnrichment, userMessageReminders: $userMessageReminders, voiceTranscription: $voiceTranscription)';
   }
 }

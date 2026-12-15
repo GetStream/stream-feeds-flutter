@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GetOrCreateFeedRequest {
   FeedInput? get data;
+  List<String>? get discardActors;
   EnrichmentOptions? get enrichmentOptions;
   Map<String, Object?>? get externalRanking;
   Map<String, Object?>? get filter;
@@ -27,7 +28,9 @@ mixin _$GetOrCreateFeedRequest {
   String? get next;
   bool? get overwriteInterestWeights;
   String? get prev;
+  bool? get skipFeedCreation;
   String? get view;
+  Location? get viewerLocation;
   bool? get watch;
 
   @override
@@ -36,6 +39,10 @@ mixin _$GetOrCreateFeedRequest {
         (other.runtimeType == runtimeType &&
             other is GetOrCreateFeedRequest &&
             (identical(other.data, data) || other.data == data) &&
+            const DeepCollectionEquality().equals(
+              other.discardActors,
+              discardActors,
+            ) &&
             (identical(other.enrichmentOptions, enrichmentOptions) || other.enrichmentOptions == enrichmentOptions) &&
             const DeepCollectionEquality().equals(
               other.externalRanking,
@@ -62,14 +69,17 @@ mixin _$GetOrCreateFeedRequest {
                 ) ||
                 other.overwriteInterestWeights == overwriteInterestWeights) &&
             (identical(other.prev, prev) || other.prev == prev) &&
+            (identical(other.skipFeedCreation, skipFeedCreation) || other.skipFeedCreation == skipFeedCreation) &&
             (identical(other.view, view) || other.view == view) &&
+            (identical(other.viewerLocation, viewerLocation) || other.viewerLocation == viewerLocation) &&
             (identical(other.watch, watch) || other.watch == watch));
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     data,
+    const DeepCollectionEquality().hash(discardActors),
     enrichmentOptions,
     const DeepCollectionEquality().hash(externalRanking),
     const DeepCollectionEquality().hash(filter),
@@ -83,12 +93,14 @@ mixin _$GetOrCreateFeedRequest {
     next,
     overwriteInterestWeights,
     prev,
+    skipFeedCreation,
     view,
+    viewerLocation,
     watch,
-  );
+  ]);
 
   @override
   String toString() {
-    return 'GetOrCreateFeedRequest(data: $data, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, filter: $filter, followersPagination: $followersPagination, followingPagination: $followingPagination, friendReactionsOptions: $friendReactionsOptions, idAround: $idAround, interestWeights: $interestWeights, limit: $limit, memberPagination: $memberPagination, next: $next, overwriteInterestWeights: $overwriteInterestWeights, prev: $prev, view: $view, watch: $watch)';
+    return 'GetOrCreateFeedRequest(data: $data, discardActors: $discardActors, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, filter: $filter, followersPagination: $followersPagination, followingPagination: $followingPagination, friendReactionsOptions: $friendReactionsOptions, idAround: $idAround, interestWeights: $interestWeights, limit: $limit, memberPagination: $memberPagination, next: $next, overwriteInterestWeights: $overwriteInterestWeights, prev: $prev, skipFeedCreation: $skipFeedCreation, view: $view, viewerLocation: $viewerLocation, watch: $watch)';
   }
 }

@@ -13,12 +13,6 @@ import '../models.dart';
 part 'push_preference_input.g.dart';
 part 'push_preference_input.freezed.dart';
 
-extension type const PushPreferenceInputCallLevel(String _) implements String {
-  static const all = PushPreferenceInputCallLevel('all');
-  static const default_ = PushPreferenceInputCallLevel('default');
-  static const none = PushPreferenceInputCallLevel('none');
-}
-
 extension type const PushPreferenceInputChatLevel(String _) implements String {
   static const all = PushPreferenceInputChatLevel('all');
   static const allMentions = PushPreferenceInputChatLevel('all_mentions');
@@ -40,7 +34,6 @@ extension type const PushPreferenceInputFeedsLevel(String _) implements String {
 @JsonSerializable()
 class PushPreferenceInput with _$PushPreferenceInput {
   const PushPreferenceInput({
-    this.callLevel,
     this.channelCid,
     this.chatLevel,
     this.chatPreferences,
@@ -48,11 +41,10 @@ class PushPreferenceInput with _$PushPreferenceInput {
     this.feedsLevel,
     this.feedsPreferences,
     this.removeDisable,
+    this.removeSchedule,
+    this.schedule,
     this.userId,
   });
-
-  @JsonKey(name: 'call_level')
-  final PushPreferenceInputCallLevel? callLevel;
 
   @JsonKey(name: 'channel_cid')
   final String? channelCid;
@@ -75,6 +67,12 @@ class PushPreferenceInput with _$PushPreferenceInput {
 
   @JsonKey(name: 'remove_disable')
   final bool? removeDisable;
+
+  @JsonKey(name: 'remove_schedule')
+  final bool? removeSchedule;
+
+  @JsonKey(name: 'schedule')
+  final PushScheduleInput? schedule;
 
   @JsonKey(name: 'user_id')
   final String? userId;

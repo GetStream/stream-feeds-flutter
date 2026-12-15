@@ -20,6 +20,7 @@ class QueryFollowsResponse with _$QueryFollowsResponse {
   const QueryFollowsResponse({
     required this.duration,
     required this.follows,
+    this.groupCounts,
     this.next,
     this.prev,
   });
@@ -29,6 +30,9 @@ class QueryFollowsResponse with _$QueryFollowsResponse {
 
   @JsonKey(name: 'follows')
   final List<FollowResponse> follows;
+
+  @JsonKey(name: 'group_counts')
+  final Map<String, int>? groupCounts;
 
   @JsonKey(name: 'next')
   final String? next;

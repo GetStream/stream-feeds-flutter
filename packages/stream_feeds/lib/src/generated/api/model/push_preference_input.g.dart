@@ -7,7 +7,6 @@ part of 'push_preference_input.dart';
 // **************************************************************************
 
 PushPreferenceInput _$PushPreferenceInputFromJson(Map<String, dynamic> json) => PushPreferenceInput(
-  callLevel: json['call_level'] as PushPreferenceInputCallLevel?,
   channelCid: json['channel_cid'] as String?,
   chatLevel: json['chat_level'] as PushPreferenceInputChatLevel?,
   chatPreferences: json['chat_preferences'] == null
@@ -26,13 +25,18 @@ PushPreferenceInput _$PushPreferenceInputFromJson(Map<String, dynamic> json) => 
           json['feeds_preferences'] as Map<String, dynamic>,
         ),
   removeDisable: json['remove_disable'] as bool?,
+  removeSchedule: json['remove_schedule'] as bool?,
+  schedule: json['schedule'] == null
+      ? null
+      : PushScheduleInput.fromJson(
+          json['schedule'] as Map<String, dynamic>,
+        ),
   userId: json['user_id'] as String?,
 );
 
 Map<String, dynamic> _$PushPreferenceInputToJson(
   PushPreferenceInput instance,
 ) => <String, dynamic>{
-  'call_level': instance.callLevel,
   'channel_cid': instance.channelCid,
   'chat_level': instance.chatLevel,
   'chat_preferences': instance.chatPreferences?.toJson(),
@@ -43,6 +47,8 @@ Map<String, dynamic> _$PushPreferenceInputToJson(
   'feeds_level': instance.feedsLevel,
   'feeds_preferences': instance.feedsPreferences?.toJson(),
   'remove_disable': instance.removeDisable,
+  'remove_schedule': instance.removeSchedule,
+  'schedule': instance.schedule?.toJson(),
   'user_id': instance.userId,
 };
 

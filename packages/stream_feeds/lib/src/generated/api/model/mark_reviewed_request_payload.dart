@@ -21,6 +21,7 @@ class MarkReviewedRequestPayload with _$MarkReviewedRequestPayload {
     this.contentToMarkAsReviewedLimit,
     this.decisionReason,
     this.disableMarkingContentAsReviewed,
+    this.reason,
   });
 
   @JsonKey(name: 'content_to_mark_as_reviewed_limit')
@@ -31,6 +32,9 @@ class MarkReviewedRequestPayload with _$MarkReviewedRequestPayload {
 
   @JsonKey(name: 'disable_marking_content_as_reviewed')
   final bool? disableMarkingContentAsReviewed;
+
+  @JsonKey(name: 'reason')
+  final String? reason;
 
   Map<String, dynamic> toJson() => _$MarkReviewedRequestPayloadToJson(this);
 

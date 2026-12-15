@@ -10,7 +10,7 @@ DeleteUserMessagesRequestPayload _$DeleteUserMessagesRequestPayloadFromJson(
   Map<String, dynamic> json,
 ) => DeleteUserMessagesRequestPayload(
   channelCid: json['channel_cid'] as String?,
-  deleteMessages: json['delete_messages'] as DeleteUserMessagesRequestPayloadDeleteMessages,
+  deleteMessages: json['delete_messages'] as DeleteMessages,
   deleteReactions: json['delete_reactions'] as bool?,
   entityId: json['entity_id'] as String?,
   entityType: json['entity_type'] as String?,

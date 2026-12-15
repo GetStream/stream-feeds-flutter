@@ -47,7 +47,7 @@ class ActivitySelectorConfig with _$ActivitySelectorConfig {
   final List<SortParam>? sort;
 
   @JsonKey(name: 'type')
-  final String? type;
+  final ActivitySelectorType? type;
 
   Map<String, dynamic> toJson() => _$ActivitySelectorConfigToJson(this);
 

@@ -170,7 +170,7 @@ Future<void> updateRestrictReplies() async {
   await feed.updateActivity(
     id: 'activity-id',
     request: const UpdateActivityRequest(
-      restrictReplies: UpdateActivityRequestRestrictReplies.nobody,
+      restrictReplies: RestrictReplies.nobody,
     ),
   );
 }

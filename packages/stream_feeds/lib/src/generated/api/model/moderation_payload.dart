@@ -20,6 +20,7 @@ class ModerationPayload with _$ModerationPayload {
   const ModerationPayload({
     this.audios,
     this.countryCode,
+    this.countryCodes,
     this.custom,
     this.imageIds,
     this.imageOrderedKeys,
@@ -36,6 +37,9 @@ class ModerationPayload with _$ModerationPayload {
 
   @JsonKey(name: 'country_code')
   final String? countryCode;
+
+  @JsonKey(name: 'country_codes')
+  final List<String>? countryCodes;
 
   @JsonKey(name: 'custom')
   final Map<String, Object?>? custom;

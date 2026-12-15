@@ -29,6 +29,7 @@ class UpsertConfigRequest with _$UpsertConfigRequest {
     this.awsRekognitionConfig,
     this.blockListConfig,
     this.bodyguardConfig,
+    this.engine,
     this.floodConfig,
     this.googleVisionConfig,
     this.intentConfig,
@@ -55,12 +56,15 @@ class UpsertConfigRequest with _$UpsertConfigRequest {
   @JsonKey(name: 'async')
   final bool? async;
 
+  @Deprecated('Ignored: the engine behind this config is removed. An invalid value is still rejected with 400.')
   @JsonKey(name: 'automod_platform_circumvention_config')
   final AutomodPlatformCircumventionConfig? automodPlatformCircumventionConfig;
 
+  @Deprecated('Ignored: the engine behind this config is removed. An invalid value is still rejected with 400.')
   @JsonKey(name: 'automod_semantic_filters_config')
   final AutomodSemanticFiltersConfig? automodSemanticFiltersConfig;
 
+  @Deprecated('Ignored: the engine behind this config is removed. An invalid value is still rejected with 400.')
   @JsonKey(name: 'automod_toxicity_config')
   final AutomodToxicityConfig? automodToxicityConfig;
 
@@ -72,6 +76,9 @@ class UpsertConfigRequest with _$UpsertConfigRequest {
 
   @JsonKey(name: 'bodyguard_config')
   final AITextConfig? bodyguardConfig;
+
+  @JsonKey(name: 'engine')
+  final ModerationEngineConfigRequest? engine;
 
   @JsonKey(name: 'flood_config')
   final FloodConfig? floodConfig;

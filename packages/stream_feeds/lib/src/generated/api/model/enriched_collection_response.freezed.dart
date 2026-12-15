@@ -17,7 +17,7 @@ mixin _$EnrichedCollectionResponse {
   Map<String, Object?>? get custom;
   String get id;
   String get name;
-  EnrichedCollectionResponseStatus get status;
+  CollectionStatus get status;
   DateTime? get updatedAt;
   String? get userId;
 

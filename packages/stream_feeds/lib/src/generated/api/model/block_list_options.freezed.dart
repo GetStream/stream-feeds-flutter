@@ -13,7 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$BlockListOptions {
-  BlockListOptionsBehavior get behavior;
+  ChannelModerationBehavior get behavior;
   String get blocklist;
 
   @override

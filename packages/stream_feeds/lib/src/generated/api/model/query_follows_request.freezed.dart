@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$QueryFollowsRequest {
   Map<String, Object?>? get filter;
+  bool? get includeGroupCounts;
   int? get limit;
   String? get next;
   String? get prev;
@@ -25,6 +26,8 @@ mixin _$QueryFollowsRequest {
         (other.runtimeType == runtimeType &&
             other is QueryFollowsRequest &&
             const DeepCollectionEquality().equals(other.filter, filter) &&
+            (identical(other.includeGroupCounts, includeGroupCounts) ||
+                other.includeGroupCounts == includeGroupCounts) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.prev, prev) || other.prev == prev) &&
@@ -35,6 +38,7 @@ mixin _$QueryFollowsRequest {
   int get hashCode => Object.hash(
     runtimeType,
     const DeepCollectionEquality().hash(filter),
+    includeGroupCounts,
     limit,
     next,
     prev,
@@ -43,6 +47,6 @@ mixin _$QueryFollowsRequest {
 
   @override
   String toString() {
-    return 'QueryFollowsRequest(filter: $filter, limit: $limit, next: $next, prev: $prev, sort: $sort)';
+    return 'QueryFollowsRequest(filter: $filter, includeGroupCounts: $includeGroupCounts, limit: $limit, next: $next, prev: $prev, sort: $sort)';
   }
 }

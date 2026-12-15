@@ -10,6 +10,7 @@ part of 'events.dart';
 @JsonSerializable()
 class UserBannedEvent extends core.WsEvent with _$UserBannedEvent implements WSClientEvent, WSEvent {
   const UserBannedEvent({
+    this.banFromFutureChannels,
     this.channelCustom,
     this.channelId,
     this.channelMemberCount,
@@ -29,6 +30,9 @@ class UserBannedEvent extends core.WsEvent with _$UserBannedEvent implements WSC
     required this.type,
     required this.user,
   });
+
+  @JsonKey(name: 'ban_from_future_channels')
+  final bool? banFromFutureChannels;
 
   @JsonKey(name: 'channel_custom')
   final Map<String, Object?>? channelCustom;

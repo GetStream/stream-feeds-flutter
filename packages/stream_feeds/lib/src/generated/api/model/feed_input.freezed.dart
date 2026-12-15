@@ -19,7 +19,7 @@ mixin _$FeedInput {
   Location? get location;
   List<FeedMemberRequest>? get members;
   String? get name;
-  FeedInputVisibility? get visibility;
+  FeedVisibility? get visibility;
 
   @override
   bool operator ==(Object other) {

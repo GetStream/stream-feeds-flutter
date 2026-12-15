@@ -19,7 +19,7 @@ mixin _$FeedMemberResponse {
   DateTime? get inviteRejectedAt;
   MembershipLevelResponse? get membershipLevel;
   String get role;
-  FeedMemberResponseStatus get status;
+  FeedMemberStatus get status;
   DateTime get updatedAt;
   UserResponse get user;
 

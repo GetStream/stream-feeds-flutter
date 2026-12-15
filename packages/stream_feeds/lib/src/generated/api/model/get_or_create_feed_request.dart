@@ -19,6 +19,7 @@ part 'get_or_create_feed_request.freezed.dart';
 class GetOrCreateFeedRequest with _$GetOrCreateFeedRequest {
   const GetOrCreateFeedRequest({
     this.data,
+    this.discardActors,
     this.enrichmentOptions,
     this.externalRanking,
     this.filter,
@@ -32,12 +33,17 @@ class GetOrCreateFeedRequest with _$GetOrCreateFeedRequest {
     this.next,
     this.overwriteInterestWeights,
     this.prev,
+    this.skipFeedCreation,
     this.view,
+    this.viewerLocation,
     this.watch,
   });
 
   @JsonKey(name: 'data')
   final FeedInput? data;
+
+  @JsonKey(name: 'discard_actors')
+  final List<String>? discardActors;
 
   @JsonKey(name: 'enrichment_options')
   final EnrichmentOptions? enrichmentOptions;
@@ -78,8 +84,14 @@ class GetOrCreateFeedRequest with _$GetOrCreateFeedRequest {
   @JsonKey(name: 'prev')
   final String? prev;
 
+  @JsonKey(name: 'skip_feed_creation')
+  final bool? skipFeedCreation;
+
   @JsonKey(name: 'view')
   final String? view;
+
+  @JsonKey(name: 'viewer_location')
+  final Location? viewerLocation;
 
   @JsonKey(name: 'watch')
   final bool? watch;

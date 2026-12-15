@@ -31,7 +31,7 @@ class FeedUpdatedEvent extends core.WsEvent with _$FeedUpdatedEvent implements W
   final FeedResponse feed;
 
   @JsonKey(name: 'feed_visibility')
-  final String? feedVisibility;
+  final FeedVisibility? feedVisibility;
 
   @JsonKey(name: 'fid')
   final String fid;

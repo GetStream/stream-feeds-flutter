@@ -15,7 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$TrackActivityMetricsEvent {
   String get activityId;
   int? get delta;
+  int? get dwellMs;
   String get metric;
+  int? get position;
+  String? get requestId;
 
   @override
   bool operator ==(Object other) {
@@ -24,14 +27,25 @@ mixin _$TrackActivityMetricsEvent {
             other is TrackActivityMetricsEvent &&
             (identical(other.activityId, activityId) || other.activityId == activityId) &&
             (identical(other.delta, delta) || other.delta == delta) &&
-            (identical(other.metric, metric) || other.metric == metric));
+            (identical(other.dwellMs, dwellMs) || other.dwellMs == dwellMs) &&
+            (identical(other.metric, metric) || other.metric == metric) &&
+            (identical(other.position, position) || other.position == position) &&
+            (identical(other.requestId, requestId) || other.requestId == requestId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, activityId, delta, metric);
+  int get hashCode => Object.hash(
+    runtimeType,
+    activityId,
+    delta,
+    dwellMs,
+    metric,
+    position,
+    requestId,
+  );
 
   @override
   String toString() {
-    return 'TrackActivityMetricsEvent(activityId: $activityId, delta: $delta, metric: $metric)';
+    return 'TrackActivityMetricsEvent(activityId: $activityId, delta: $delta, dwellMs: $dwellMs, metric: $metric, position: $position, requestId: $requestId)';
   }
 }

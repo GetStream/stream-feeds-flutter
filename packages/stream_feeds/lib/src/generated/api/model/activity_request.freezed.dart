@@ -28,13 +28,13 @@ mixin _$ActivityRequest {
   List<String>? get mentionedUserIds;
   String? get parentId;
   String? get pollId;
-  ActivityRequestRestrictReplies? get restrictReplies;
+  RestrictReplies? get restrictReplies;
   Map<String, Object?>? get searchData;
   bool? get skipEnrichUrl;
   bool? get skipPush;
   String? get text;
   String get type;
-  ActivityRequestVisibility? get visibility;
+  ActivityVisibility? get visibility;
   String? get visibilityTag;
 
   @override

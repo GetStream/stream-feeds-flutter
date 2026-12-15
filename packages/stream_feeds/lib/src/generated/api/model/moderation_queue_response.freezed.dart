@@ -19,6 +19,8 @@ mixin _$ModerationQueueResponse {
   Map<String, Object?> get filters;
   String get id;
   int get itemCount;
+  bool get itemCountCapped;
+  bool get itemCountPending;
   String get name;
   List<Map<String, Object?>> get sort;
   String get type;
@@ -35,6 +37,8 @@ mixin _$ModerationQueueResponse {
             const DeepCollectionEquality().equals(other.filters, filters) &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.itemCount, itemCount) || other.itemCount == itemCount) &&
+            (identical(other.itemCountCapped, itemCountCapped) || other.itemCountCapped == itemCountCapped) &&
+            (identical(other.itemCountPending, itemCountPending) || other.itemCountPending == itemCountPending) &&
             (identical(other.name, name) || other.name == name) &&
             const DeepCollectionEquality().equals(other.sort, sort) &&
             (identical(other.type, type) || other.type == type) &&
@@ -50,6 +54,8 @@ mixin _$ModerationQueueResponse {
     const DeepCollectionEquality().hash(filters),
     id,
     itemCount,
+    itemCountCapped,
+    itemCountPending,
     name,
     const DeepCollectionEquality().hash(sort),
     type,
@@ -58,6 +64,6 @@ mixin _$ModerationQueueResponse {
 
   @override
   String toString() {
-    return 'ModerationQueueResponse(createdAt: $createdAt, createdBy: $createdBy, description: $description, filters: $filters, id: $id, itemCount: $itemCount, name: $name, sort: $sort, type: $type, updatedAt: $updatedAt)';
+    return 'ModerationQueueResponse(createdAt: $createdAt, createdBy: $createdBy, description: $description, filters: $filters, id: $id, itemCount: $itemCount, itemCountCapped: $itemCountCapped, itemCountPending: $itemCountPending, name: $name, sort: $sort, type: $type, updatedAt: $updatedAt)';
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:stream_feeds/stream_feeds.dart';
+import 'package:stream_feeds/stream_feeds.dart' hide VotingVisibility;
+import 'package:stream_feeds/stream_feeds.dart' as feeds show VotingVisibility;
 
 import '../../../theme/extensions/theme_extensions.dart';
 import '../../../widgets/attachments/attachments.dart';
@@ -252,10 +253,10 @@ extension on PollOptionInputState {
 }
 
 extension on VotingVisibility {
-  CreatePollRequestVotingVisibility toRequest() {
+  feeds.VotingVisibility toRequest() {
     return switch (this) {
-      VotingVisibility.public => CreatePollRequestVotingVisibility.public,
-      VotingVisibility.anonymous => CreatePollRequestVotingVisibility.anonymous,
+      VotingVisibility.public => feeds.VotingVisibility.public,
+      VotingVisibility.anonymous => feeds.VotingVisibility.anonymous,
     };
   }
 }

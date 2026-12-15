@@ -16,6 +16,7 @@ mixin _$GetOrCreateFeedResponse {
   List<ActivityResponse> get activities;
   List<AggregatedActivityResponse> get aggregatedActivities;
   bool get created;
+  List<String>? get degradedSelectors;
   String get duration;
   FeedResponse get feed;
   List<FollowResponse> get followers;
@@ -28,6 +29,7 @@ mixin _$GetOrCreateFeedResponse {
   NotificationStatusResponse? get notificationStatus;
   List<ActivityPinResponse> get pinnedActivities;
   String? get prev;
+  String? get requestId;
 
   @override
   bool operator ==(Object other) {
@@ -43,6 +45,10 @@ mixin _$GetOrCreateFeedResponse {
               aggregatedActivities,
             ) &&
             (identical(other.created, created) || other.created == created) &&
+            const DeepCollectionEquality().equals(
+              other.degradedSelectors,
+              degradedSelectors,
+            ) &&
             (identical(other.duration, duration) || other.duration == duration) &&
             (identical(other.feed, feed) || other.feed == feed) &&
             const DeepCollectionEquality().equals(other.followers, followers) &&
@@ -60,7 +66,8 @@ mixin _$GetOrCreateFeedResponse {
               other.pinnedActivities,
               pinnedActivities,
             ) &&
-            (identical(other.prev, prev) || other.prev == prev));
+            (identical(other.prev, prev) || other.prev == prev) &&
+            (identical(other.requestId, requestId) || other.requestId == requestId));
   }
 
   @override
@@ -69,6 +76,7 @@ mixin _$GetOrCreateFeedResponse {
     const DeepCollectionEquality().hash(activities),
     const DeepCollectionEquality().hash(aggregatedActivities),
     created,
+    const DeepCollectionEquality().hash(degradedSelectors),
     duration,
     feed,
     const DeepCollectionEquality().hash(followers),
@@ -81,10 +89,11 @@ mixin _$GetOrCreateFeedResponse {
     notificationStatus,
     const DeepCollectionEquality().hash(pinnedActivities),
     prev,
+    requestId,
   );
 
   @override
   String toString() {
-    return 'GetOrCreateFeedResponse(activities: $activities, aggregatedActivities: $aggregatedActivities, created: $created, duration: $duration, feed: $feed, followers: $followers, followersPagination: $followersPagination, following: $following, followingPagination: $followingPagination, memberPagination: $memberPagination, members: $members, next: $next, notificationStatus: $notificationStatus, pinnedActivities: $pinnedActivities, prev: $prev)';
+    return 'GetOrCreateFeedResponse(activities: $activities, aggregatedActivities: $aggregatedActivities, created: $created, degradedSelectors: $degradedSelectors, duration: $duration, feed: $feed, followers: $followers, followersPagination: $followersPagination, following: $following, followingPagination: $followingPagination, memberPagination: $memberPagination, members: $members, next: $next, notificationStatus: $notificationStatus, pinnedActivities: $pinnedActivities, prev: $prev, requestId: $requestId)';
   }
 }

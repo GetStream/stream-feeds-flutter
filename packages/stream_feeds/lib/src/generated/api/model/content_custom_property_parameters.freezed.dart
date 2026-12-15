@@ -13,6 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$ContentCustomPropertyParameters {
+  Object? get expectedValue;
   String? get operator;
   String? get propertyKey;
 
@@ -21,15 +22,24 @@ mixin _$ContentCustomPropertyParameters {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ContentCustomPropertyParameters &&
+            const DeepCollectionEquality().equals(
+              other.expectedValue,
+              expectedValue,
+            ) &&
             (identical(other.operator, operator) || other.operator == operator) &&
             (identical(other.propertyKey, propertyKey) || other.propertyKey == propertyKey));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, operator, propertyKey);
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(expectedValue),
+    operator,
+    propertyKey,
+  );
 
   @override
   String toString() {
-    return 'ContentCustomPropertyParameters(operator: $operator, propertyKey: $propertyKey)';
+    return 'ContentCustomPropertyParameters(expectedValue: $expectedValue, operator: $operator, propertyKey: $propertyKey)';
   }
 }

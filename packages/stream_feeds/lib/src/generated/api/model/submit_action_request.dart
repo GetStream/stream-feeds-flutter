@@ -14,6 +14,7 @@ part 'submit_action_request.g.dart';
 part 'submit_action_request.freezed.dart';
 
 extension type const SubmitActionRequestActionType(String _) implements String {
+  static const agentRecommendation = SubmitActionRequestActionType('agent_recommendation');
   static const ban = SubmitActionRequestActionType('ban');
   static const block = SubmitActionRequestActionType('block');
   static const bypass = SubmitActionRequestActionType('bypass');
@@ -22,6 +23,9 @@ extension type const SubmitActionRequestActionType(String _) implements String {
   static const deleteActivity = SubmitActionRequestActionType('delete_activity');
   static const deleteComment = SubmitActionRequestActionType('delete_comment');
   static const deleteMessage = SubmitActionRequestActionType('delete_message');
+  static const deletePoll = SubmitActionRequestActionType('delete_poll');
+  static const deletePollAnswer = SubmitActionRequestActionType('delete_poll_answer');
+  static const deletePollOption = SubmitActionRequestActionType('delete_poll_option');
   static const deleteReaction = SubmitActionRequestActionType('delete_reaction');
   static const deleteUser = SubmitActionRequestActionType('delete_user');
   static const deleteUserMessages = SubmitActionRequestActionType('delete_user_messages');
@@ -44,6 +48,7 @@ extension type const SubmitActionRequestActionType(String _) implements String {
 class SubmitActionRequest with _$SubmitActionRequest {
   const SubmitActionRequest({
     required this.actionType,
+    this.agentRecommendation,
     this.appealId,
     this.ban,
     this.block,
@@ -52,6 +57,9 @@ class SubmitActionRequest with _$SubmitActionRequest {
     this.deleteActivity,
     this.deleteComment,
     this.deleteMessage,
+    this.deletePoll,
+    this.deletePollAnswer,
+    this.deletePollOption,
     this.deleteReaction,
     this.deleteUser,
     this.deleteUserMessages,
@@ -68,6 +76,9 @@ class SubmitActionRequest with _$SubmitActionRequest {
 
   @JsonKey(name: 'action_type')
   final SubmitActionRequestActionType actionType;
+
+  @JsonKey(name: 'agent_recommendation')
+  final AgentRecommendationPayload? agentRecommendation;
 
   @JsonKey(name: 'appeal_id')
   final String? appealId;
@@ -92,6 +103,15 @@ class SubmitActionRequest with _$SubmitActionRequest {
 
   @JsonKey(name: 'delete_message')
   final DeleteMessageRequestPayload? deleteMessage;
+
+  @JsonKey(name: 'delete_poll')
+  final DeletePollRequestPayload? deletePoll;
+
+  @JsonKey(name: 'delete_poll_answer')
+  final DeletePollAnswerRequestPayload? deletePollAnswer;
+
+  @JsonKey(name: 'delete_poll_option')
+  final DeletePollOptionRequestPayload? deletePollOption;
 
   @JsonKey(name: 'delete_reaction')
   final DeleteReactionRequestPayload? deleteReaction;

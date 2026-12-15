@@ -31,10 +31,12 @@ class ConfigResponse with _$ConfigResponse {
     this.availableBodyguardProfiles,
     this.blockListConfig,
     required this.createdAt,
+    this.engine,
     this.floodConfig,
     this.intentConfig,
     required this.key,
     this.llmConfig,
+    this.publishedVersion,
     required this.supportedVideoCallHarmTypes,
     required this.team,
     required this.updatedAt,
@@ -63,12 +65,15 @@ class ConfigResponse with _$ConfigResponse {
   @JsonKey(name: 'async')
   final bool async;
 
+  @Deprecated('Always null: the engine behind this config is removed.')
   @JsonKey(name: 'automod_platform_circumvention_config')
   final AutomodPlatformCircumventionConfig? automodPlatformCircumventionConfig;
 
+  @Deprecated('Always null: the engine behind this config is removed.')
   @JsonKey(name: 'automod_semantic_filters_config')
   final AutomodSemanticFiltersConfig? automodSemanticFiltersConfig;
 
+  @Deprecated('Always null: the engine behind this config is removed.')
   @JsonKey(name: 'automod_toxicity_config')
   final AutomodToxicityConfig? automodToxicityConfig;
 
@@ -82,6 +87,9 @@ class ConfigResponse with _$ConfigResponse {
   @JsonKey(name: 'created_at')
   final DateTime createdAt;
 
+  @JsonKey(name: 'engine')
+  final ModerationEngineConfigResponse? engine;
+
   @JsonKey(name: 'flood_config')
   final FloodConfig? floodConfig;
 
@@ -93,6 +101,9 @@ class ConfigResponse with _$ConfigResponse {
 
   @JsonKey(name: 'llm_config')
   final LLMConfig? llmConfig;
+
+  @JsonKey(name: 'published_version')
+  final int? publishedVersion;
 
   @JsonKey(name: 'supported_video_call_harm_types')
   final List<String> supportedVideoCallHarmTypes;

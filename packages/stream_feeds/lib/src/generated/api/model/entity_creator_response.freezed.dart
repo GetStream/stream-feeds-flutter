@@ -29,7 +29,6 @@ mixin _$EntityCreatorResponse {
   DateTime? get lastActive;
   String? get name;
   bool get online;
-  DateTime? get revokeTokensIssuedBefore;
   String get role;
   List<String> get teams;
   Map<String, String>? get teamsRole;
@@ -60,11 +59,6 @@ mixin _$EntityCreatorResponse {
             (identical(other.lastActive, lastActive) || other.lastActive == lastActive) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.online, online) || other.online == online) &&
-            (identical(
-                  other.revokeTokensIssuedBefore,
-                  revokeTokensIssuedBefore,
-                ) ||
-                other.revokeTokensIssuedBefore == revokeTokensIssuedBefore) &&
             (identical(other.role, role) || other.role == role) &&
             const DeepCollectionEquality().equals(other.teams, teams) &&
             const DeepCollectionEquality().equals(other.teamsRole, teamsRole) &&
@@ -90,7 +84,6 @@ mixin _$EntityCreatorResponse {
     lastActive,
     name,
     online,
-    revokeTokensIssuedBefore,
     role,
     const DeepCollectionEquality().hash(teams),
     const DeepCollectionEquality().hash(teamsRole),
@@ -99,6 +92,6 @@ mixin _$EntityCreatorResponse {
 
   @override
   String toString() {
-    return 'EntityCreatorResponse(avgResponseTime: $avgResponseTime, banCount: $banCount, banned: $banned, blockedUserIds: $blockedUserIds, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, deletedContentCount: $deletedContentCount, flaggedCount: $flaggedCount, id: $id, image: $image, language: $language, lastActive: $lastActive, name: $name, online: $online, revokeTokensIssuedBefore: $revokeTokensIssuedBefore, role: $role, teams: $teams, teamsRole: $teamsRole, updatedAt: $updatedAt)';
+    return 'EntityCreatorResponse(avgResponseTime: $avgResponseTime, banCount: $banCount, banned: $banned, blockedUserIds: $blockedUserIds, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, deletedContentCount: $deletedContentCount, flaggedCount: $flaggedCount, id: $id, image: $image, language: $language, lastActive: $lastActive, name: $name, online: $online, role: $role, teams: $teams, teamsRole: $teamsRole, updatedAt: $updatedAt)';
   }
 }

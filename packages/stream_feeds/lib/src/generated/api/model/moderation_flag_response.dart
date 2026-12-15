@@ -24,10 +24,12 @@ class ModerationFlagResponse with _$ModerationFlagResponse {
     this.entityCreatorId,
     required this.entityId,
     required this.entityType,
+    this.id,
     this.labels,
     this.moderationPayload,
     this.reason,
     required this.result,
+    this.reviewContext,
     this.reviewQueueItem,
     this.reviewQueueItemId,
     required this.type,
@@ -56,6 +58,9 @@ class ModerationFlagResponse with _$ModerationFlagResponse {
   @JsonKey(name: 'entity_type')
   final String entityType;
 
+  @JsonKey(name: 'id')
+  final String? id;
+
   @JsonKey(name: 'labels')
   final List<String>? labels;
 
@@ -67,6 +72,9 @@ class ModerationFlagResponse with _$ModerationFlagResponse {
 
   @JsonKey(name: 'result')
   final List<Map<String, Object?>> result;
+
+  @JsonKey(name: 'review_context')
+  final ModerationReviewContextResponse? reviewContext;
 
   @JsonKey(name: 'review_queue_item')
   final ReviewQueueItemResponse? reviewQueueItem;

@@ -13,6 +13,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$WSAuthMessage {
+  int? get eventProtocol;
   List<String>? get memberCustomInclude;
   List<WSAuthMessageProducts>? get products;
   String get token;
@@ -22,6 +23,7 @@ mixin _$WSAuthMessage {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is WSAuthMessage &&
+            (identical(other.eventProtocol, eventProtocol) || other.eventProtocol == eventProtocol) &&
             const DeepCollectionEquality().equals(
               other.memberCustomInclude,
               memberCustomInclude,
@@ -33,6 +35,7 @@ mixin _$WSAuthMessage {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    eventProtocol,
     const DeepCollectionEquality().hash(memberCustomInclude),
     const DeepCollectionEquality().hash(products),
     token,
@@ -40,6 +43,6 @@ mixin _$WSAuthMessage {
 
   @override
   String toString() {
-    return 'WSAuthMessage(memberCustomInclude: $memberCustomInclude, products: $products, token: $token)';
+    return 'WSAuthMessage(eventProtocol: $eventProtocol, memberCustomInclude: $memberCustomInclude, products: $products, token: $token)';
   }
 }

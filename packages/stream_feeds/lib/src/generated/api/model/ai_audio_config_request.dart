@@ -18,9 +18,17 @@ part 'ai_audio_config_request.freezed.dart';
 @JsonSerializable()
 class AIAudioConfigRequest with _$AIAudioConfigRequest {
   const AIAudioConfigRequest({
+    this.aiTextConfig,
+    this.llmConfig,
     this.profile,
     this.rules,
   });
+
+  @JsonKey(name: 'ai_text_config')
+  final AITextConfig? aiTextConfig;
+
+  @JsonKey(name: 'llm_config')
+  final LLMConfig? llmConfig;
 
   @JsonKey(name: 'profile')
   final String? profile;

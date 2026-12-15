@@ -16,7 +16,7 @@ mixin _$ActivityAddedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -61,7 +61,7 @@ mixin _$ActivityDeletedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -144,7 +144,7 @@ mixin _$ActivityFeedbackEvent {
 mixin _$ActivityMarkEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   bool? get markAllRead;
   bool? get markAllSeen;
@@ -204,7 +204,7 @@ mixin _$ActivityMarkEvent {
 mixin _$ActivityPinnedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PinActivityResponse get pinnedActivity;
   DateTime? get receivedAt;
@@ -250,7 +250,7 @@ mixin _$ActivityReactionAddedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -298,7 +298,7 @@ mixin _$ActivityReactionDeletedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -346,7 +346,7 @@ mixin _$ActivityReactionUpdatedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -394,7 +394,7 @@ mixin _$ActivityRemovedFromFeedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -439,7 +439,7 @@ mixin _$ActivityRestoredEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -483,7 +483,7 @@ mixin _$ActivityRestoredEvent {
 mixin _$ActivityUnpinnedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PinActivityResponse get pinnedActivity;
   DateTime? get receivedAt;
@@ -529,7 +529,7 @@ mixin _$ActivityUpdatedEvent {
   ActivityResponse get activity;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -806,7 +806,7 @@ mixin _$CommentAddedEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -853,7 +853,7 @@ mixin _$CommentDeletedEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -894,12 +894,51 @@ mixin _$CommentDeletedEvent {
 }
 
 /// @nodoc
+mixin _$CommentFeedbackEvent {
+  CommentFeedbackEventPayload get commentFeedback;
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  DateTime? get receivedAt;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is CommentFeedbackEvent &&
+            (identical(other.commentFeedback, commentFeedback) || other.commentFeedback == commentFeedback) &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    commentFeedback,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    receivedAt,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'CommentFeedbackEvent(commentFeedback: $commentFeedback, createdAt: $createdAt, custom: $custom, receivedAt: $receivedAt, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
 mixin _$CommentReactionAddedEvent {
   ActivityResponse get activity;
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -949,7 +988,7 @@ mixin _$CommentReactionDeletedEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -995,7 +1034,7 @@ mixin _$CommentReactionUpdatedEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedsReactionResponse get reaction;
   DateTime? get receivedAt;
@@ -1045,7 +1084,7 @@ mixin _$CommentRestoredEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -1090,7 +1129,7 @@ mixin _$CommentUpdatedEvent {
   CommentResponse get comment;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -1135,7 +1174,7 @@ mixin _$FeedCreatedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
   FeedResponse get feed;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   List<FeedMemberResponse> get members;
   DateTime? get receivedAt;
@@ -1182,7 +1221,7 @@ mixin _$FeedCreatedEvent {
 mixin _$FeedDeletedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -1225,7 +1264,7 @@ mixin _$FeedGroupChangedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
   FeedGroup? get feedGroup;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -1269,7 +1308,7 @@ mixin _$FeedGroupChangedEvent {
 mixin _$FeedGroupDeletedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   String get groupId;
   DateTime? get receivedAt;
@@ -1311,7 +1350,7 @@ mixin _$FeedGroupDeletedEvent {
 mixin _$FeedGroupRestoredEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   String get groupId;
   DateTime? get receivedAt;
@@ -1353,7 +1392,7 @@ mixin _$FeedGroupRestoredEvent {
 mixin _$FeedMemberAddedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedMemberResponse get member;
   DateTime? get receivedAt;
@@ -1398,7 +1437,7 @@ mixin _$FeedMemberAddedEvent {
 mixin _$FeedMemberRemovedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   String get memberId;
   DateTime? get receivedAt;
@@ -1443,7 +1482,7 @@ mixin _$FeedMemberRemovedEvent {
 mixin _$FeedMemberUpdatedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FeedMemberResponse get member;
   DateTime? get receivedAt;
@@ -1489,7 +1528,7 @@ mixin _$FeedUpdatedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
   FeedResponse get feed;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -1533,7 +1572,7 @@ mixin _$FeedUpdatedEvent {
 mixin _$FollowCreatedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FollowResponse get follow;
   DateTime? get receivedAt;
@@ -1575,7 +1614,7 @@ mixin _$FollowCreatedEvent {
 mixin _$FollowDeletedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FollowResponse get follow;
   DateTime? get receivedAt;
@@ -1617,7 +1656,7 @@ mixin _$FollowDeletedEvent {
 mixin _$FollowUpdatedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   FollowResponse get follow;
   DateTime? get receivedAt;
@@ -1786,7 +1825,7 @@ mixin _$NotificationFeedUpdatedEvent {
   List<AggregatedActivityResponse>? get aggregatedActivities;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   NotificationStatusResponse? get notificationStatus;
   DateTime? get receivedAt;
@@ -1837,7 +1876,7 @@ mixin _$NotificationFeedUpdatedEvent {
 mixin _$PollClosedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   DateTime? get receivedAt;
@@ -1879,7 +1918,7 @@ mixin _$PollClosedFeedEvent {
 mixin _$PollDeletedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   DateTime? get receivedAt;
@@ -1921,7 +1960,7 @@ mixin _$PollDeletedFeedEvent {
 mixin _$PollUpdatedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   DateTime? get receivedAt;
@@ -1963,7 +2002,7 @@ mixin _$PollUpdatedFeedEvent {
 mixin _$PollVoteCastedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   PollVoteResponseData get pollVote;
@@ -2008,7 +2047,7 @@ mixin _$PollVoteCastedFeedEvent {
 mixin _$PollVoteChangedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   PollVoteResponseData get pollVote;
@@ -2053,7 +2092,7 @@ mixin _$PollVoteChangedFeedEvent {
 mixin _$PollVoteRemovedFeedEvent {
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   PollResponseData get poll;
   PollVoteResponseData get pollVote;
@@ -2095,12 +2134,255 @@ mixin _$PollVoteRemovedFeedEvent {
 }
 
 /// @nodoc
+mixin _$PromotedTopicsUpdatedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  FeedVisibility? get feedVisibility;
+  String get fid;
+  List<PromotedTopicSummary> get promotedTopics;
+  DateTime? get receivedAt;
+  String get type;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PromotedTopicsUpdatedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.feedVisibility, feedVisibility) || other.feedVisibility == feedVisibility) &&
+            (identical(other.fid, fid) || other.fid == fid) &&
+            const DeepCollectionEquality().equals(
+              other.promotedTopics,
+              promotedTopics,
+            ) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.type, type) || other.type == type));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    feedVisibility,
+    fid,
+    const DeepCollectionEquality().hash(promotedTopics),
+    receivedAt,
+    type,
+  );
+
+  @override
+  String toString() {
+    return 'PromotedTopicsUpdatedEvent(createdAt: $createdAt, custom: $custom, feedVisibility: $feedVisibility, fid: $fid, promotedTopics: $promotedTopics, receivedAt: $receivedAt, type: $type)';
+  }
+}
+
+/// @nodoc
+mixin _$ScheduledActivityCreatedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  DateTime? get receivedAt;
+  ScheduledActivityResponse get scheduledActivity;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduledActivityCreatedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.scheduledActivity, scheduledActivity) || other.scheduledActivity == scheduledActivity) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    receivedAt,
+    scheduledActivity,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'ScheduledActivityCreatedEvent(createdAt: $createdAt, custom: $custom, receivedAt: $receivedAt, scheduledActivity: $scheduledActivity, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
+mixin _$ScheduledActivityDeletedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  DateTime? get receivedAt;
+  ScheduledActivityResponse get scheduledActivity;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduledActivityDeletedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.scheduledActivity, scheduledActivity) || other.scheduledActivity == scheduledActivity) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    receivedAt,
+    scheduledActivity,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'ScheduledActivityDeletedEvent(createdAt: $createdAt, custom: $custom, receivedAt: $receivedAt, scheduledActivity: $scheduledActivity, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
+mixin _$ScheduledActivityFailedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  ScheduledActivityFailureReason get failureReason;
+  DateTime? get receivedAt;
+  ScheduledActivityResponse get scheduledActivity;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduledActivityFailedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.failureReason, failureReason) || other.failureReason == failureReason) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.scheduledActivity, scheduledActivity) || other.scheduledActivity == scheduledActivity) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    failureReason,
+    receivedAt,
+    scheduledActivity,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'ScheduledActivityFailedEvent(createdAt: $createdAt, custom: $custom, failureReason: $failureReason, receivedAt: $receivedAt, scheduledActivity: $scheduledActivity, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
+mixin _$ScheduledActivityPublishedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  DateTime? get receivedAt;
+  ScheduledActivityResponse get scheduledActivity;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduledActivityPublishedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.scheduledActivity, scheduledActivity) || other.scheduledActivity == scheduledActivity) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    receivedAt,
+    scheduledActivity,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'ScheduledActivityPublishedEvent(createdAt: $createdAt, custom: $custom, receivedAt: $receivedAt, scheduledActivity: $scheduledActivity, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
+mixin _$ScheduledActivityUpdatedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  DateTime? get receivedAt;
+  ScheduledActivityResponse get scheduledActivity;
+  String get type;
+  UserResponseCommonFields? get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ScheduledActivityUpdatedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.scheduledActivity, scheduledActivity) || other.scheduledActivity == scheduledActivity) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    receivedAt,
+    scheduledActivity,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'ScheduledActivityUpdatedEvent(createdAt: $createdAt, custom: $custom, receivedAt: $receivedAt, scheduledActivity: $scheduledActivity, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
 mixin _$StoriesFeedUpdatedEvent {
   List<ActivityResponse>? get activities;
   List<AggregatedActivityResponse>? get aggregatedActivities;
   DateTime get createdAt;
   Map<String, Object?> get custom;
-  String? get feedVisibility;
+  FeedVisibility? get feedVisibility;
   String get fid;
   DateTime? get receivedAt;
   String get type;
@@ -2150,6 +2432,7 @@ mixin _$StoriesFeedUpdatedEvent {
 
 /// @nodoc
 mixin _$UserBannedEvent {
+  bool? get banFromFutureChannels;
   Map<String, Object?>? get channelCustom;
   String? get channelId;
   int? get channelMemberCount;
@@ -2174,6 +2457,8 @@ mixin _$UserBannedEvent {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UserBannedEvent &&
+            (identical(other.banFromFutureChannels, banFromFutureChannels) ||
+                other.banFromFutureChannels == banFromFutureChannels) &&
             const DeepCollectionEquality().equals(
               other.channelCustom,
               channelCustom,
@@ -2200,8 +2485,9 @@ mixin _$UserBannedEvent {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
+    banFromFutureChannels,
     const DeepCollectionEquality().hash(channelCustom),
     channelId,
     channelMemberCount,
@@ -2220,11 +2506,11 @@ mixin _$UserBannedEvent {
     totalBans,
     type,
     user,
-  );
+  ]);
 
   @override
   String toString() {
-    return 'UserBannedEvent(channelCustom: $channelCustom, channelId: $channelId, channelMemberCount: $channelMemberCount, channelMessageCount: $channelMessageCount, channelType: $channelType, cid: $cid, createdAt: $createdAt, createdBy: $createdBy, custom: $custom, expiration: $expiration, reason: $reason, receivedAt: $receivedAt, reviewQueueItemId: $reviewQueueItemId, shadow: $shadow, team: $team, totalBans: $totalBans, type: $type, user: $user)';
+    return 'UserBannedEvent(banFromFutureChannels: $banFromFutureChannels, channelCustom: $channelCustom, channelId: $channelId, channelMemberCount: $channelMemberCount, channelMessageCount: $channelMessageCount, channelType: $channelType, cid: $cid, createdAt: $createdAt, createdBy: $createdBy, custom: $custom, expiration: $expiration, reason: $reason, receivedAt: $receivedAt, reviewQueueItemId: $reviewQueueItemId, shadow: $shadow, team: $team, totalBans: $totalBans, type: $type, user: $user)';
   }
 }
 
@@ -2264,6 +2550,66 @@ mixin _$UserDeactivatedEvent {
   @override
   String toString() {
     return 'UserDeactivatedEvent(createdAt: $createdAt, createdBy: $createdBy, custom: $custom, receivedAt: $receivedAt, type: $type, user: $user)';
+  }
+}
+
+/// @nodoc
+mixin _$UserDeletedEvent {
+  DateTime get createdAt;
+  Map<String, Object?> get custom;
+  String get deleteConversation;
+  bool get deleteConversationChannels;
+  String get deleteMessages;
+  String get deleteUser;
+  bool get hardDelete;
+  bool get markMessagesDeleted;
+  DateTime? get receivedAt;
+  String get type;
+  UserResponseCommonFields get user;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is UserDeletedEvent &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.deleteConversation, deleteConversation) ||
+                other.deleteConversation == deleteConversation) &&
+            (identical(
+                  other.deleteConversationChannels,
+                  deleteConversationChannels,
+                ) ||
+                other.deleteConversationChannels == deleteConversationChannels) &&
+            (identical(other.deleteMessages, deleteMessages) || other.deleteMessages == deleteMessages) &&
+            (identical(other.deleteUser, deleteUser) || other.deleteUser == deleteUser) &&
+            (identical(other.hardDelete, hardDelete) || other.hardDelete == hardDelete) &&
+            (identical(other.markMessagesDeleted, markMessagesDeleted) ||
+                other.markMessagesDeleted == markMessagesDeleted) &&
+            (identical(other.receivedAt, receivedAt) || other.receivedAt == receivedAt) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    createdAt,
+    const DeepCollectionEquality().hash(custom),
+    deleteConversation,
+    deleteConversationChannels,
+    deleteMessages,
+    deleteUser,
+    hardDelete,
+    markMessagesDeleted,
+    receivedAt,
+    type,
+    user,
+  );
+
+  @override
+  String toString() {
+    return 'UserDeletedEvent(createdAt: $createdAt, custom: $custom, deleteConversation: $deleteConversation, deleteConversationChannels: $deleteConversationChannels, deleteMessages: $deleteMessages, deleteUser: $deleteUser, hardDelete: $hardDelete, markMessagesDeleted: $markMessagesDeleted, receivedAt: $receivedAt, type: $type, user: $user)';
   }
 }
 

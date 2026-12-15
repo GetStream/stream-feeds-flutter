@@ -13,18 +13,6 @@ import '../models.dart';
 part 'activity_request.g.dart';
 part 'activity_request.freezed.dart';
 
-extension type const ActivityRequestRestrictReplies(String _) implements String {
-  static const everyone = ActivityRequestRestrictReplies('everyone');
-  static const nobody = ActivityRequestRestrictReplies('nobody');
-  static const peopleIFollow = ActivityRequestRestrictReplies('people_i_follow');
-}
-
-extension type const ActivityRequestVisibility(String _) implements String {
-  static const private = ActivityRequestVisibility('private');
-  static const public = ActivityRequestVisibility('public');
-  static const tag = ActivityRequestVisibility('tag');
-}
-
 @Freezed(copyWith: false)
 @immutable
 @JsonSerializable()
@@ -102,7 +90,7 @@ class ActivityRequest with _$ActivityRequest {
   final String? pollId;
 
   @JsonKey(name: 'restrict_replies')
-  final ActivityRequestRestrictReplies? restrictReplies;
+  final RestrictReplies? restrictReplies;
 
   @JsonKey(name: 'search_data')
   final Map<String, Object?>? searchData;
@@ -120,7 +108,7 @@ class ActivityRequest with _$ActivityRequest {
   final String type;
 
   @JsonKey(name: 'visibility')
-  final ActivityRequestVisibility? visibility;
+  final ActivityVisibility? visibility;
 
   @JsonKey(name: 'visibility_tag')
   final String? visibilityTag;

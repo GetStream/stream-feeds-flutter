@@ -28,6 +28,7 @@ class EnrichedActivity with _$EnrichedActivity {
     this.reactionCounts,
     this.score,
     this.target,
+    this.time,
     this.to,
     this.verb,
   });
@@ -61,6 +62,9 @@ class EnrichedActivity with _$EnrichedActivity {
 
   @JsonKey(name: 'target')
   final Data? target;
+
+  @JsonKey(name: 'time')
+  final String? time;
 
   @JsonKey(name: 'to')
   final List<String>? to;

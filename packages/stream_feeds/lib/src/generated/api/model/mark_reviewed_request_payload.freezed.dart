@@ -16,6 +16,7 @@ mixin _$MarkReviewedRequestPayload {
   int? get contentToMarkAsReviewedLimit;
   String? get decisionReason;
   bool? get disableMarkingContentAsReviewed;
+  String? get reason;
 
   @override
   bool operator ==(Object other) {
@@ -32,7 +33,8 @@ mixin _$MarkReviewedRequestPayload {
                   other.disableMarkingContentAsReviewed,
                   disableMarkingContentAsReviewed,
                 ) ||
-                other.disableMarkingContentAsReviewed == disableMarkingContentAsReviewed));
+                other.disableMarkingContentAsReviewed == disableMarkingContentAsReviewed) &&
+            (identical(other.reason, reason) || other.reason == reason));
   }
 
   @override
@@ -41,10 +43,11 @@ mixin _$MarkReviewedRequestPayload {
     contentToMarkAsReviewedLimit,
     decisionReason,
     disableMarkingContentAsReviewed,
+    reason,
   );
 
   @override
   String toString() {
-    return 'MarkReviewedRequestPayload(contentToMarkAsReviewedLimit: $contentToMarkAsReviewedLimit, decisionReason: $decisionReason, disableMarkingContentAsReviewed: $disableMarkingContentAsReviewed)';
+    return 'MarkReviewedRequestPayload(contentToMarkAsReviewedLimit: $contentToMarkAsReviewedLimit, decisionReason: $decisionReason, disableMarkingContentAsReviewed: $disableMarkingContentAsReviewed, reason: $reason)';
   }
 }

@@ -103,9 +103,11 @@ abstract mixin class $ModerationConfigDataCopyWith<$Res> {
     AITextConfig? aiTextConfig,
     AIVideoConfigResponse? aiVideoConfig,
     bool async,
+    @Deprecated('Always null: the engine behind this config is removed.')
     AutomodPlatformCircumventionConfig? automodPlatformCircumventionConfig,
+    @Deprecated('Always null: the engine behind this config is removed.')
     AutomodSemanticFiltersConfig? automodSemanticFiltersConfig,
-    AutomodToxicityConfig? automodToxicityConfig,
+    @Deprecated('Always null: the engine behind this config is removed.') AutomodToxicityConfig? automodToxicityConfig,
     BlockListConfig? blockListConfig,
     DateTime createdAt,
     String key,

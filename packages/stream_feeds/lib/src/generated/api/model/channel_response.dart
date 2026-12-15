@@ -18,6 +18,7 @@ part 'channel_response.freezed.dart';
 @JsonSerializable()
 class ChannelResponse with _$ChannelResponse {
   const ChannelResponse({
+    this.activeMemberCount,
     this.autoTranslationEnabled,
     this.autoTranslationLanguage,
     this.blocked,
@@ -30,6 +31,7 @@ class ChannelResponse with _$ChannelResponse {
     this.deletedAt,
     required this.disabled,
     this.filterTags,
+    this.fork,
     required this.frozen,
     this.hidden,
     this.hideMessagesBefore,
@@ -47,6 +49,9 @@ class ChannelResponse with _$ChannelResponse {
     required this.type,
     required this.updatedAt,
   });
+
+  @JsonKey(name: 'active_member_count')
+  final int? activeMemberCount;
 
   @JsonKey(name: 'auto_translation_enabled')
   final bool? autoTranslationEnabled;
@@ -85,6 +90,9 @@ class ChannelResponse with _$ChannelResponse {
 
   @JsonKey(name: 'filter_tags')
   final List<String>? filterTags;
+
+  @JsonKey(name: 'fork')
+  final ChannelForkSummary? fork;
 
   @JsonKey(name: 'frozen')
   final bool frozen;

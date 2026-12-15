@@ -16,7 +16,7 @@ mixin _$BanActionRequestPayload {
   bool? get banFromFutureChannels;
   bool? get channelBanOnly;
   String? get channelCid;
-  BanActionRequestPayloadDeleteMessages? get deleteMessages;
+  DeleteMessages? get deleteMessages;
   bool? get ipBan;
   String? get reason;
   bool? get shadow;

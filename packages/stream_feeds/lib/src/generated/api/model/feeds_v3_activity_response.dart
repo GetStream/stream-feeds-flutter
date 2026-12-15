@@ -189,7 +189,7 @@ class FeedsV3ActivityResponse with _$FeedsV3ActivityResponse {
   final Map<String, FeedsReactionGroupResponse> reactionGroups;
 
   @JsonKey(name: 'restrict_replies')
-  final String restrictReplies;
+  final RestrictReplies restrictReplies;
 
   @JsonKey(name: 'score')
   final double score;
@@ -220,7 +220,7 @@ class FeedsV3ActivityResponse with _$FeedsV3ActivityResponse {
   final UserResponse user;
 
   @JsonKey(name: 'visibility')
-  final String visibility;
+  final ActivityVisibility visibility;
 
   @JsonKey(name: 'visibility_tag')
   final String? visibilityTag;

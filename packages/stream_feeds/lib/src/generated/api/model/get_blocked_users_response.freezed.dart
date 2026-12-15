@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$GetBlockedUsersResponse {
   List<BlockedUserResponse> get blocks;
   String get duration;
+  String? get next;
 
   @override
   bool operator ==(Object other) {
@@ -22,7 +23,8 @@ mixin _$GetBlockedUsersResponse {
         (other.runtimeType == runtimeType &&
             other is GetBlockedUsersResponse &&
             const DeepCollectionEquality().equals(other.blocks, blocks) &&
-            (identical(other.duration, duration) || other.duration == duration));
+            (identical(other.duration, duration) || other.duration == duration) &&
+            (identical(other.next, next) || other.next == next));
   }
 
   @override
@@ -30,10 +32,11 @@ mixin _$GetBlockedUsersResponse {
     runtimeType,
     const DeepCollectionEquality().hash(blocks),
     duration,
+    next,
   );
 
   @override
   String toString() {
-    return 'GetBlockedUsersResponse(blocks: $blocks, duration: $duration)';
+    return 'GetBlockedUsersResponse(blocks: $blocks, duration: $duration, next: $next)';
   }
 }

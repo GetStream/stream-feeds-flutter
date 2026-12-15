@@ -18,13 +18,21 @@ part 'ai_audio_config_response.freezed.dart';
 @JsonSerializable()
 class AIAudioConfigResponse with _$AIAudioConfigResponse {
   const AIAudioConfigResponse({
+    this.aiTextConfig,
     required this.enabled,
+    this.llmConfig,
     required this.profile,
     required this.rules,
   });
 
+  @JsonKey(name: 'ai_text_config')
+  final AITextConfig? aiTextConfig;
+
   @JsonKey(name: 'enabled')
   final bool enabled;
+
+  @JsonKey(name: 'llm_config')
+  final LLMConfig? llmConfig;
 
   @JsonKey(name: 'profile')
   final String profile;

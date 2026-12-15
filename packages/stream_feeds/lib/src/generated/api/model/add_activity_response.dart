@@ -21,6 +21,7 @@ class AddActivityResponse with _$AddActivityResponse {
     required this.activity,
     required this.duration,
     this.mentionNotificationsCreated,
+    this.skippedExisting,
   });
 
   @JsonKey(name: 'activity')
@@ -31,6 +32,9 @@ class AddActivityResponse with _$AddActivityResponse {
 
   @JsonKey(name: 'mention_notifications_created')
   final int? mentionNotificationsCreated;
+
+  @JsonKey(name: 'skipped_existing')
+  final List<String>? skippedExisting;
 
   Map<String, dynamic> toJson() => _$AddActivityResponseToJson(this);
 

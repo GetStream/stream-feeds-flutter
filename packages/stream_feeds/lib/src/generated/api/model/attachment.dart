@@ -40,6 +40,7 @@ class Attachment with _$Attachment {
     this.title,
     this.titleLink,
     this.type,
+    this.voiceTranscript,
   });
 
   @JsonKey(name: 'actions')
@@ -107,6 +108,9 @@ class Attachment with _$Attachment {
 
   @JsonKey(name: 'type')
   final String? type;
+
+  @JsonKey(name: 'voice_transcript')
+  final AttachmentTranscriptResponse? voiceTranscript;
 
   Map<String, dynamic> toJson() => _$AttachmentToJson(this);
 

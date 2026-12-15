@@ -19,7 +19,7 @@ mixin _$ChannelMetadata {
   DateTime? get lastMessageAt;
   int? get memberCount;
   int? get messageCount;
-  String? get pushLevel;
+  PushLevel? get pushLevel;
   String? get team;
   String get type;
 

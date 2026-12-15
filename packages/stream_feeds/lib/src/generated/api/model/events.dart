@@ -30,6 +30,7 @@ part 'bookmark_folder_updated_event.dart';
 part 'bookmark_updated_event.dart';
 part 'comment_added_event.dart';
 part 'comment_deleted_event.dart';
+part 'comment_feedback_event.dart';
 part 'comment_reaction_added_event.dart';
 part 'comment_reaction_deleted_event.dart';
 part 'comment_reaction_updated_event.dart';
@@ -57,9 +58,16 @@ part 'poll_updated_feed_event.dart';
 part 'poll_vote_casted_feed_event.dart';
 part 'poll_vote_changed_feed_event.dart';
 part 'poll_vote_removed_feed_event.dart';
+part 'promoted_topics_updated_event.dart';
+part 'scheduled_activity_created_event.dart';
+part 'scheduled_activity_deleted_event.dart';
+part 'scheduled_activity_failed_event.dart';
+part 'scheduled_activity_published_event.dart';
+part 'scheduled_activity_updated_event.dart';
 part 'stories_feed_updated_event.dart';
 part 'user_banned_event.dart';
 part 'user_deactivated_event.dart';
+part 'user_deleted_event.dart';
 part 'user_reactivated_event.dart';
 part 'user_unbanned_event.dart';
 part 'user_updated_event.dart';
@@ -100,6 +108,7 @@ sealed class WSClientEvent implements core.WsEvent {
       'feeds.bookmark_folder.updated' => BookmarkFolderUpdatedEvent.fromJson(json),
       'feeds.comment.added' => CommentAddedEvent.fromJson(json),
       'feeds.comment.deleted' => CommentDeletedEvent.fromJson(json),
+      'feeds.comment.feedback' => CommentFeedbackEvent.fromJson(json),
       'feeds.comment.reaction.added' => CommentReactionAddedEvent.fromJson(json),
       'feeds.comment.reaction.deleted' => CommentReactionDeletedEvent.fromJson(json),
       'feeds.comment.reaction.updated' => CommentReactionUpdatedEvent.fromJson(json),
@@ -124,12 +133,19 @@ sealed class WSClientEvent implements core.WsEvent {
       'feeds.poll.vote_casted' => PollVoteCastedFeedEvent.fromJson(json),
       'feeds.poll.vote_changed' => PollVoteChangedFeedEvent.fromJson(json),
       'feeds.poll.vote_removed' => PollVoteRemovedFeedEvent.fromJson(json),
+      'feeds.promoted_topics.updated' => PromotedTopicsUpdatedEvent.fromJson(json),
+      'feeds.scheduled_activity.created' => ScheduledActivityCreatedEvent.fromJson(json),
+      'feeds.scheduled_activity.deleted' => ScheduledActivityDeletedEvent.fromJson(json),
+      'feeds.scheduled_activity.failed' => ScheduledActivityFailedEvent.fromJson(json),
+      'feeds.scheduled_activity.published' => ScheduledActivityPublishedEvent.fromJson(json),
+      'feeds.scheduled_activity.updated' => ScheduledActivityUpdatedEvent.fromJson(json),
       'feeds.stories_feed.updated' => StoriesFeedUpdatedEvent.fromJson(json),
       'moderation.custom_action' => ModerationCustomActionEvent.fromJson(json),
       'moderation.flagged' => ModerationFlaggedEvent.fromJson(json),
       'moderation.mark_reviewed' => ModerationMarkReviewedEvent.fromJson(json),
       'user.banned' => UserBannedEvent.fromJson(json),
       'user.deactivated' => UserDeactivatedEvent.fromJson(json),
+      'user.deleted' => UserDeletedEvent.fromJson(json),
       'user.reactivated' => UserReactivatedEvent.fromJson(json),
       'user.unbanned' => UserUnbannedEvent.fromJson(json),
       'user.updated' => UserUpdatedEvent.fromJson(json),
@@ -184,6 +200,7 @@ sealed class WSEvent implements core.WsEvent {
       'feeds.bookmark_folder.updated' => BookmarkFolderUpdatedEvent.fromJson(json),
       'feeds.comment.added' => CommentAddedEvent.fromJson(json),
       'feeds.comment.deleted' => CommentDeletedEvent.fromJson(json),
+      'feeds.comment.feedback' => CommentFeedbackEvent.fromJson(json),
       'feeds.comment.reaction.added' => CommentReactionAddedEvent.fromJson(json),
       'feeds.comment.reaction.deleted' => CommentReactionDeletedEvent.fromJson(json),
       'feeds.comment.reaction.updated' => CommentReactionUpdatedEvent.fromJson(json),
@@ -208,12 +225,19 @@ sealed class WSEvent implements core.WsEvent {
       'feeds.poll.vote_casted' => PollVoteCastedFeedEvent.fromJson(json),
       'feeds.poll.vote_changed' => PollVoteChangedFeedEvent.fromJson(json),
       'feeds.poll.vote_removed' => PollVoteRemovedFeedEvent.fromJson(json),
+      'feeds.promoted_topics.updated' => PromotedTopicsUpdatedEvent.fromJson(json),
+      'feeds.scheduled_activity.created' => ScheduledActivityCreatedEvent.fromJson(json),
+      'feeds.scheduled_activity.deleted' => ScheduledActivityDeletedEvent.fromJson(json),
+      'feeds.scheduled_activity.failed' => ScheduledActivityFailedEvent.fromJson(json),
+      'feeds.scheduled_activity.published' => ScheduledActivityPublishedEvent.fromJson(json),
+      'feeds.scheduled_activity.updated' => ScheduledActivityUpdatedEvent.fromJson(json),
       'feeds.stories_feed.updated' => StoriesFeedUpdatedEvent.fromJson(json),
       'moderation.custom_action' => ModerationCustomActionEvent.fromJson(json),
       'moderation.flagged' => ModerationFlaggedEvent.fromJson(json),
       'moderation.mark_reviewed' => ModerationMarkReviewedEvent.fromJson(json),
       'user.banned' => UserBannedEvent.fromJson(json),
       'user.deactivated' => UserDeactivatedEvent.fromJson(json),
+      'user.deleted' => UserDeletedEvent.fromJson(json),
       'user.reactivated' => UserReactivatedEvent.fromJson(json),
       'user.unbanned' => UserUnbannedEvent.fromJson(json),
       'user.updated' => UserUpdatedEvent.fromJson(json),

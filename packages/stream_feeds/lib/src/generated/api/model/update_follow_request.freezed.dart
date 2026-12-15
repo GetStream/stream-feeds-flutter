@@ -19,7 +19,7 @@ mixin _$UpdateFollowRequest {
   Map<String, Object?>? get custom;
   bool? get enrichOwnFields;
   String? get followerRole;
-  UpdateFollowRequestPushPreference? get pushPreference;
+  FollowPushPreference? get pushPreference;
   bool? get skipPush;
   String get source;
   String get target;

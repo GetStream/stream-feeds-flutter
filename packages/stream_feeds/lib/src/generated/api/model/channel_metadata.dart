@@ -49,7 +49,7 @@ class ChannelMetadata with _$ChannelMetadata {
   final int? messageCount;
 
   @JsonKey(name: 'push_level')
-  final String? pushLevel;
+  final PushLevel? pushLevel;
 
   @JsonKey(name: 'team')
   final String? team;

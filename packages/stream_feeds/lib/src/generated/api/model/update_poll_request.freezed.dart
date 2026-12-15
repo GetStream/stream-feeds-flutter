@@ -23,7 +23,7 @@ mixin _$UpdatePollRequest {
   int? get maxVotesAllowed;
   String get name;
   List<PollOptionRequest>? get options;
-  UpdatePollRequestVotingVisibility? get votingVisibility;
+  VotingVisibility? get votingVisibility;
 
   @override
   bool operator ==(Object other) {

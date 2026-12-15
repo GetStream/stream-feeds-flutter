@@ -37,7 +37,7 @@ mixin _$FeedSuggestionResponse {
   String? get reason;
   double? get recommendationScore;
   DateTime get updatedAt;
-  FeedSuggestionResponseVisibility? get visibility;
+  FeedVisibility? get visibility;
 
   @override
   bool operator ==(Object other) {

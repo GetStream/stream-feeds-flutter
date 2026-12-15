@@ -34,7 +34,7 @@ mixin _$ChannelMemberResponse {
   String? get status;
   DateTime get updatedAt;
   UserResponse? get user;
-  String? get userId;
+  String get userId;
 
   @override
   bool operator ==(Object other) {

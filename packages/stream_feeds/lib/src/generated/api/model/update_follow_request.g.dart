@@ -13,7 +13,7 @@ UpdateFollowRequest _$UpdateFollowRequestFromJson(Map<String, dynamic> json) => 
   custom: json['custom'] as Map<String, dynamic>?,
   enrichOwnFields: json['enrich_own_fields'] as bool?,
   followerRole: json['follower_role'] as String?,
-  pushPreference: json['push_preference'] as UpdateFollowRequestPushPreference?,
+  pushPreference: json['push_preference'] as FollowPushPreference?,
   skipPush: json['skip_push'] as bool?,
   source: json['source'] as String,
   target: json['target'] as String,

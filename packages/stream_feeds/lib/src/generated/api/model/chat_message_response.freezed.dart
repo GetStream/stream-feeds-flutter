@@ -19,6 +19,7 @@ mixin _$ChatMessageResponse {
   DateTime get createdAt;
   Map<String, Object?> get custom;
   DateTime? get deletedAt;
+  UserResponse? get deletedBy;
   bool? get deletedForMe;
   int get deletedReplyCount;
   ChatDraftResponse? get draft;
@@ -27,6 +28,7 @@ mixin _$ChatMessageResponse {
   String get id;
   Map<String, List<String>>? get imageLabels;
   List<ChatReactionResponse> get latestReactions;
+  Map<String, ChatMarkGroupResponse>? get markGroups;
   ChannelMemberPartialResponse? get member;
   bool get mentionedChannel;
   List<String>? get mentionedGroupIds;
@@ -37,6 +39,7 @@ mixin _$ChatMessageResponse {
   DateTime? get messageTextUpdatedAt;
   String? get mml;
   ChatModerationV2Response? get moderation;
+  List<ChatOwnMarkResponse>? get ownMarks;
   List<ChatReactionResponse> get ownReactions;
   String? get parentId;
   DateTime? get pinExpires;
@@ -77,6 +80,7 @@ mixin _$ChatMessageResponse {
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             const DeepCollectionEquality().equals(other.custom, custom) &&
             (identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt) &&
+            (identical(other.deletedBy, deletedBy) || other.deletedBy == deletedBy) &&
             (identical(other.deletedForMe, deletedForMe) || other.deletedForMe == deletedForMe) &&
             (identical(other.deletedReplyCount, deletedReplyCount) || other.deletedReplyCount == deletedReplyCount) &&
             (identical(other.draft, draft) || other.draft == draft) &&
@@ -90,6 +94,10 @@ mixin _$ChatMessageResponse {
             const DeepCollectionEquality().equals(
               other.latestReactions,
               latestReactions,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other.markGroups,
+              markGroups,
             ) &&
             (identical(other.member, member) || other.member == member) &&
             (identical(other.mentionedChannel, mentionedChannel) || other.mentionedChannel == mentionedChannel) &&
@@ -114,6 +122,7 @@ mixin _$ChatMessageResponse {
                 other.messageTextUpdatedAt == messageTextUpdatedAt) &&
             (identical(other.mml, mml) || other.mml == mml) &&
             (identical(other.moderation, moderation) || other.moderation == moderation) &&
+            const DeepCollectionEquality().equals(other.ownMarks, ownMarks) &&
             const DeepCollectionEquality().equals(
               other.ownReactions,
               ownReactions,
@@ -168,6 +177,7 @@ mixin _$ChatMessageResponse {
     createdAt,
     const DeepCollectionEquality().hash(custom),
     deletedAt,
+    deletedBy,
     deletedForMe,
     deletedReplyCount,
     draft,
@@ -176,6 +186,7 @@ mixin _$ChatMessageResponse {
     id,
     const DeepCollectionEquality().hash(imageLabels),
     const DeepCollectionEquality().hash(latestReactions),
+    const DeepCollectionEquality().hash(markGroups),
     member,
     mentionedChannel,
     const DeepCollectionEquality().hash(mentionedGroupIds),
@@ -186,6 +197,7 @@ mixin _$ChatMessageResponse {
     messageTextUpdatedAt,
     mml,
     moderation,
+    const DeepCollectionEquality().hash(ownMarks),
     const DeepCollectionEquality().hash(ownReactions),
     parentId,
     pinExpires,
@@ -215,6 +227,6 @@ mixin _$ChatMessageResponse {
 
   @override
   String toString() {
-    return 'ChatMessageResponse(attachments: $attachments, cid: $cid, command: $command, createdAt: $createdAt, custom: $custom, deletedAt: $deletedAt, deletedForMe: $deletedForMe, deletedReplyCount: $deletedReplyCount, draft: $draft, html: $html, i18n: $i18n, id: $id, imageLabels: $imageLabels, latestReactions: $latestReactions, member: $member, mentionedChannel: $mentionedChannel, mentionedGroupIds: $mentionedGroupIds, mentionedGroups: $mentionedGroups, mentionedHere: $mentionedHere, mentionedRoles: $mentionedRoles, mentionedUsers: $mentionedUsers, messageTextUpdatedAt: $messageTextUpdatedAt, mml: $mml, moderation: $moderation, ownReactions: $ownReactions, parentId: $parentId, pinExpires: $pinExpires, pinned: $pinned, pinnedAt: $pinnedAt, pinnedBy: $pinnedBy, poll: $poll, pollId: $pollId, quotedMessage: $quotedMessage, quotedMessageId: $quotedMessageId, reactionCounts: $reactionCounts, reactionGroups: $reactionGroups, reactionScores: $reactionScores, reminder: $reminder, replyCount: $replyCount, restrictedVisibility: $restrictedVisibility, shadowed: $shadowed, sharedLocation: $sharedLocation, showInChannel: $showInChannel, silent: $silent, text: $text, threadParticipants: $threadParticipants, type: $type, updatedAt: $updatedAt, user: $user)';
+    return 'ChatMessageResponse(attachments: $attachments, cid: $cid, command: $command, createdAt: $createdAt, custom: $custom, deletedAt: $deletedAt, deletedBy: $deletedBy, deletedForMe: $deletedForMe, deletedReplyCount: $deletedReplyCount, draft: $draft, html: $html, i18n: $i18n, id: $id, imageLabels: $imageLabels, latestReactions: $latestReactions, markGroups: $markGroups, member: $member, mentionedChannel: $mentionedChannel, mentionedGroupIds: $mentionedGroupIds, mentionedGroups: $mentionedGroups, mentionedHere: $mentionedHere, mentionedRoles: $mentionedRoles, mentionedUsers: $mentionedUsers, messageTextUpdatedAt: $messageTextUpdatedAt, mml: $mml, moderation: $moderation, ownMarks: $ownMarks, ownReactions: $ownReactions, parentId: $parentId, pinExpires: $pinExpires, pinned: $pinned, pinnedAt: $pinnedAt, pinnedBy: $pinnedBy, poll: $poll, pollId: $pollId, quotedMessage: $quotedMessage, quotedMessageId: $quotedMessageId, reactionCounts: $reactionCounts, reactionGroups: $reactionGroups, reactionScores: $reactionScores, reminder: $reminder, replyCount: $replyCount, restrictedVisibility: $restrictedVisibility, shadowed: $shadowed, sharedLocation: $sharedLocation, showInChannel: $showInChannel, silent: $silent, text: $text, threadParticipants: $threadParticipants, type: $type, updatedAt: $updatedAt, user: $user)';
   }
 }

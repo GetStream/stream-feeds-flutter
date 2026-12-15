@@ -11,7 +11,7 @@ FriendReactionsOptions _$FriendReactionsOptionsFromJson(
 ) => FriendReactionsOptions(
   enabled: json['enabled'] as bool?,
   limit: (json['limit'] as num?)?.toInt(),
-  type: json['type'] as FriendReactionsOptionsType?,
+  type: json['type'] as FriendReactionType?,
 );
 
 Map<String, dynamic> _$FriendReactionsOptionsToJson(

@@ -18,9 +18,13 @@ part 'call_custom_property_parameters.freezed.dart';
 @JsonSerializable()
 class CallCustomPropertyParameters with _$CallCustomPropertyParameters {
   const CallCustomPropertyParameters({
+    this.expectedValue,
     this.operator,
     this.propertyKey,
   });
+
+  @JsonKey(name: 'expected_value')
+  final Object? expectedValue;
 
   @JsonKey(name: 'operator')
   final String? operator;

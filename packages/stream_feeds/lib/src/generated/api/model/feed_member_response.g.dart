@@ -25,7 +25,7 @@ FeedMemberResponse _$FeedMemberResponseFromJson(Map<String, dynamic> json) => Fe
           json['membership_level'] as Map<String, dynamic>,
         ),
   role: json['role'] as String,
-  status: json['status'] as FeedMemberResponseStatus,
+  status: json['status'] as FeedMemberStatus,
   updatedAt: const StreamDateTimeConverter().fromJson(
     json['updated_at'] as Object,
   ),

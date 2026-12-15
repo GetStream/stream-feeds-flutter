@@ -24,7 +24,7 @@ mixin _$CreatePollRequest {
   String get name;
   List<PollOptionInput>? get options;
   String? get team;
-  CreatePollRequestVotingVisibility? get votingVisibility;
+  VotingVisibility? get votingVisibility;
 
   @override
   bool operator ==(Object other) {

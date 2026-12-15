@@ -20,6 +20,7 @@ class EnrichedReaction with _$EnrichedReaction {
   const EnrichedReaction({
     required this.activityId,
     this.childrenCounts,
+    this.createdAt,
     this.data,
     this.id,
     required this.kind,
@@ -27,6 +28,7 @@ class EnrichedReaction with _$EnrichedReaction {
     this.ownChildren,
     this.parent,
     this.targetFeeds,
+    this.updatedAt,
     this.user,
     required this.userId,
   });
@@ -36,6 +38,9 @@ class EnrichedReaction with _$EnrichedReaction {
 
   @JsonKey(name: 'children_counts')
   final Map<String, int>? childrenCounts;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
 
   @JsonKey(name: 'data')
   final Map<String, Object?>? data;
@@ -57,6 +62,9 @@ class EnrichedReaction with _$EnrichedReaction {
 
   @JsonKey(name: 'target_feeds')
   final List<String>? targetFeeds;
+
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   @JsonKey(name: 'user')
   final Data? user;

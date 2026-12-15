@@ -51,7 +51,7 @@ mixin _$FeedsV3ActivityResponse {
   bool get preview;
   int get reactionCount;
   Map<String, FeedsReactionGroupResponse> get reactionGroups;
-  String get restrictReplies;
+  RestrictReplies get restrictReplies;
   double get score;
   Map<String, Object?>? get scoreVars;
   Map<String, Object?> get searchData;
@@ -61,7 +61,7 @@ mixin _$FeedsV3ActivityResponse {
   String get type;
   DateTime get updatedAt;
   UserResponse get user;
-  String get visibility;
+  ActivityVisibility get visibility;
   String? get visibilityTag;
 
   @override

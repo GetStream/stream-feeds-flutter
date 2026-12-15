@@ -13,6 +13,8 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$RuleBuilderCondition {
+  AppChannelCountParameters? get appChannelCountParams;
+  AppMessageCountParameters? get appMessageCountParams;
   CallCustomPropertyParameters? get callCustomPropertyParams;
   CallTypeRuleParameters? get callTypeRuleParams;
   CallViolationCountParameters? get callViolationCountParams;
@@ -20,6 +22,7 @@ mixin _$RuleBuilderCondition {
   ClosedCaptionRuleParameters? get closedCaptionRuleParams;
   double? get confidence;
   ContentCountRuleParameters? get contentCountRuleParams;
+  ContentCountryCodeParameters? get contentCountryCodeParams;
   ContentCustomPropertyCountParameters? get contentCustomPropertyCountParams;
   ContentCustomPropertyParameters? get contentCustomPropertyParams;
   FlagCountRuleParameters? get contentFlagCountRuleParams;
@@ -27,6 +30,7 @@ mixin _$RuleBuilderCondition {
   FloodSimilarRuleParameters? get floodSimilarParams;
   ImageContentParameters? get imageContentParams;
   ImageRuleParameters? get imageRuleParams;
+  IntentRuleParameters? get intentRuleParams;
   IPContentCountRuleParameters? get ipContentCountRuleParams;
   IPFlagCountRuleParameters? get ipFlagCountRuleParams;
   KeyframeOCRRuleParameters? get keyframeOcrRuleParams;
@@ -35,6 +39,7 @@ mixin _$RuleBuilderCondition {
   TextContentParameters? get textContentParams;
   TextRuleParameters? get textRuleParams;
   String? get type;
+  UserChannelBanCountRuleParameters? get userChannelBanCountParams;
   UserChannelCountRuleParameters? get userChannelCountParams;
   UserCreatedWithinParameters? get userCreatedWithinParams;
   UserCustomPropertyParameters? get userCustomPropertyParams;
@@ -52,6 +57,10 @@ mixin _$RuleBuilderCondition {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RuleBuilderCondition &&
+            (identical(other.appChannelCountParams, appChannelCountParams) ||
+                other.appChannelCountParams == appChannelCountParams) &&
+            (identical(other.appMessageCountParams, appMessageCountParams) ||
+                other.appMessageCountParams == appMessageCountParams) &&
             (identical(
                   other.callCustomPropertyParams,
                   callCustomPropertyParams,
@@ -78,6 +87,11 @@ mixin _$RuleBuilderCondition {
             (identical(other.contentCountRuleParams, contentCountRuleParams) ||
                 other.contentCountRuleParams == contentCountRuleParams) &&
             (identical(
+                  other.contentCountryCodeParams,
+                  contentCountryCodeParams,
+                ) ||
+                other.contentCountryCodeParams == contentCountryCodeParams) &&
+            (identical(
                   other.contentCustomPropertyCountParams,
                   contentCustomPropertyCountParams,
                 ) ||
@@ -99,6 +113,7 @@ mixin _$RuleBuilderCondition {
             (identical(other.imageContentParams, imageContentParams) ||
                 other.imageContentParams == imageContentParams) &&
             (identical(other.imageRuleParams, imageRuleParams) || other.imageRuleParams == imageRuleParams) &&
+            (identical(other.intentRuleParams, intentRuleParams) || other.intentRuleParams == intentRuleParams) &&
             (identical(
                   other.ipContentCountRuleParams,
                   ipContentCountRuleParams,
@@ -114,6 +129,11 @@ mixin _$RuleBuilderCondition {
             (identical(other.textContentParams, textContentParams) || other.textContentParams == textContentParams) &&
             (identical(other.textRuleParams, textRuleParams) || other.textRuleParams == textRuleParams) &&
             (identical(other.type, type) || other.type == type) &&
+            (identical(
+                  other.userChannelBanCountParams,
+                  userChannelBanCountParams,
+                ) ||
+                other.userChannelBanCountParams == userChannelBanCountParams) &&
             (identical(other.userChannelCountParams, userChannelCountParams) ||
                 other.userChannelCountParams == userChannelCountParams) &&
             (identical(
@@ -156,6 +176,8 @@ mixin _$RuleBuilderCondition {
   @override
   int get hashCode => Object.hashAll([
     runtimeType,
+    appChannelCountParams,
+    appMessageCountParams,
     callCustomPropertyParams,
     callTypeRuleParams,
     callViolationCountParams,
@@ -163,6 +185,7 @@ mixin _$RuleBuilderCondition {
     closedCaptionRuleParams,
     confidence,
     contentCountRuleParams,
+    contentCountryCodeParams,
     contentCustomPropertyCountParams,
     contentCustomPropertyParams,
     contentFlagCountRuleParams,
@@ -170,6 +193,7 @@ mixin _$RuleBuilderCondition {
     floodSimilarParams,
     imageContentParams,
     imageRuleParams,
+    intentRuleParams,
     ipContentCountRuleParams,
     ipFlagCountRuleParams,
     keyframeOcrRuleParams,
@@ -178,6 +202,7 @@ mixin _$RuleBuilderCondition {
     textContentParams,
     textRuleParams,
     type,
+    userChannelBanCountParams,
     userChannelCountParams,
     userCreatedWithinParams,
     userCustomPropertyParams,
@@ -193,6 +218,6 @@ mixin _$RuleBuilderCondition {
 
   @override
   String toString() {
-    return 'RuleBuilderCondition(callCustomPropertyParams: $callCustomPropertyParams, callTypeRuleParams: $callTypeRuleParams, callViolationCountParams: $callViolationCountParams, channelMessageCountRuleParams: $channelMessageCountRuleParams, closedCaptionRuleParams: $closedCaptionRuleParams, confidence: $confidence, contentCountRuleParams: $contentCountRuleParams, contentCustomPropertyCountParams: $contentCustomPropertyCountParams, contentCustomPropertyParams: $contentCustomPropertyParams, contentFlagCountRuleParams: $contentFlagCountRuleParams, floodIdenticalParams: $floodIdenticalParams, floodSimilarParams: $floodSimilarParams, imageContentParams: $imageContentParams, imageRuleParams: $imageRuleParams, ipContentCountRuleParams: $ipContentCountRuleParams, ipFlagCountRuleParams: $ipFlagCountRuleParams, keyframeOcrRuleParams: $keyframeOcrRuleParams, keyframeRuleParams: $keyframeRuleParams, ocrContentParams: $ocrContentParams, textContentParams: $textContentParams, textRuleParams: $textRuleParams, type: $type, userChannelCountParams: $userChannelCountParams, userCreatedWithinParams: $userCreatedWithinParams, userCustomPropertyParams: $userCustomPropertyParams, userFlagCountRuleParams: $userFlagCountRuleParams, userIdenticalContentCountParams: $userIdenticalContentCountParams, userIdenticalImageCountParams: $userIdenticalImageCountParams, userReactionCountParams: $userReactionCountParams, userRoleParams: $userRoleParams, userRuleParams: $userRuleParams, videoContentParams: $videoContentParams, videoRuleParams: $videoRuleParams)';
+    return 'RuleBuilderCondition(appChannelCountParams: $appChannelCountParams, appMessageCountParams: $appMessageCountParams, callCustomPropertyParams: $callCustomPropertyParams, callTypeRuleParams: $callTypeRuleParams, callViolationCountParams: $callViolationCountParams, channelMessageCountRuleParams: $channelMessageCountRuleParams, closedCaptionRuleParams: $closedCaptionRuleParams, confidence: $confidence, contentCountRuleParams: $contentCountRuleParams, contentCountryCodeParams: $contentCountryCodeParams, contentCustomPropertyCountParams: $contentCustomPropertyCountParams, contentCustomPropertyParams: $contentCustomPropertyParams, contentFlagCountRuleParams: $contentFlagCountRuleParams, floodIdenticalParams: $floodIdenticalParams, floodSimilarParams: $floodSimilarParams, imageContentParams: $imageContentParams, imageRuleParams: $imageRuleParams, intentRuleParams: $intentRuleParams, ipContentCountRuleParams: $ipContentCountRuleParams, ipFlagCountRuleParams: $ipFlagCountRuleParams, keyframeOcrRuleParams: $keyframeOcrRuleParams, keyframeRuleParams: $keyframeRuleParams, ocrContentParams: $ocrContentParams, textContentParams: $textContentParams, textRuleParams: $textRuleParams, type: $type, userChannelBanCountParams: $userChannelBanCountParams, userChannelCountParams: $userChannelCountParams, userCreatedWithinParams: $userCreatedWithinParams, userCustomPropertyParams: $userCustomPropertyParams, userFlagCountRuleParams: $userFlagCountRuleParams, userIdenticalContentCountParams: $userIdenticalContentCountParams, userIdenticalImageCountParams: $userIdenticalImageCountParams, userReactionCountParams: $userReactionCountParams, userRoleParams: $userRoleParams, userRuleParams: $userRuleParams, videoContentParams: $videoContentParams, videoRuleParams: $videoRuleParams)';
   }
 }

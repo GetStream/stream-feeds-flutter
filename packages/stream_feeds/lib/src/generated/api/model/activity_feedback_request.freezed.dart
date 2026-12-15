@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ActivityFeedbackRequest {
   bool? get hide;
+  String? get requestId;
   bool? get showLess;
   bool? get showMore;
 
@@ -23,15 +24,16 @@ mixin _$ActivityFeedbackRequest {
         (other.runtimeType == runtimeType &&
             other is ActivityFeedbackRequest &&
             (identical(other.hide, hide) || other.hide == hide) &&
+            (identical(other.requestId, requestId) || other.requestId == requestId) &&
             (identical(other.showLess, showLess) || other.showLess == showLess) &&
             (identical(other.showMore, showMore) || other.showMore == showMore));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, hide, showLess, showMore);
+  int get hashCode => Object.hash(runtimeType, hide, requestId, showLess, showMore);
 
   @override
   String toString() {
-    return 'ActivityFeedbackRequest(hide: $hide, showLess: $showLess, showMore: $showMore)';
+    return 'ActivityFeedbackRequest(hide: $hide, requestId: $requestId, showLess: $showLess, showMore: $showMore)';
   }
 }

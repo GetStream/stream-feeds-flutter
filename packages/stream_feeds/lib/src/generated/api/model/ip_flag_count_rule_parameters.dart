@@ -19,6 +19,7 @@ part 'ip_flag_count_rule_parameters.freezed.dart';
 class IPFlagCountRuleParameters with _$IPFlagCountRuleParameters {
   const IPFlagCountRuleParameters({
     this.harmLabels,
+    this.severities,
     this.severity,
     this.threshold,
     this.timeWindow,
@@ -26,6 +27,9 @@ class IPFlagCountRuleParameters with _$IPFlagCountRuleParameters {
 
   @JsonKey(name: 'harm_labels')
   final List<String>? harmLabels;
+
+  @JsonKey(name: 'severities')
+  final List<String>? severities;
 
   @JsonKey(name: 'severity')
   final String? severity;

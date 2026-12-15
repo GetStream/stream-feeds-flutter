@@ -19,7 +19,7 @@ mixin _$ActivitySelectorConfig {
   int? get minPopularity;
   Map<String, Object?>? get params;
   List<SortParam>? get sort;
-  String? get type;
+  ActivitySelectorType? get type;
 
   @override
   bool operator ==(Object other) {

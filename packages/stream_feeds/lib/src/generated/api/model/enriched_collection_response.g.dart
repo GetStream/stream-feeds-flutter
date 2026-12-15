@@ -16,7 +16,7 @@ EnrichedCollectionResponse _$EnrichedCollectionResponseFromJson(
   custom: json['custom'] as Map<String, dynamic>?,
   id: json['id'] as String,
   name: json['name'] as String,
-  status: json['status'] as EnrichedCollectionResponseStatus,
+  status: json['status'] as CollectionStatus,
   updatedAt: _$JsonConverterFromJson<Object, DateTime>(
     json['updated_at'],
     const StreamDateTimeConverter().fromJson,

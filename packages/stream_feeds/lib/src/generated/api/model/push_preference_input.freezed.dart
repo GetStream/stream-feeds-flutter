@@ -13,7 +13,6 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$PushPreferenceInput {
-  PushPreferenceInputCallLevel? get callLevel;
   String? get channelCid;
   PushPreferenceInputChatLevel? get chatLevel;
   ChatPreferencesInput? get chatPreferences;
@@ -21,6 +20,8 @@ mixin _$PushPreferenceInput {
   PushPreferenceInputFeedsLevel? get feedsLevel;
   FeedsPreferences? get feedsPreferences;
   bool? get removeDisable;
+  bool? get removeSchedule;
+  PushScheduleInput? get schedule;
   String? get userId;
 
   @override
@@ -28,7 +29,6 @@ mixin _$PushPreferenceInput {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is PushPreferenceInput &&
-            (identical(other.callLevel, callLevel) || other.callLevel == callLevel) &&
             (identical(other.channelCid, channelCid) || other.channelCid == channelCid) &&
             (identical(other.chatLevel, chatLevel) || other.chatLevel == chatLevel) &&
             (identical(other.chatPreferences, chatPreferences) || other.chatPreferences == chatPreferences) &&
@@ -36,13 +36,14 @@ mixin _$PushPreferenceInput {
             (identical(other.feedsLevel, feedsLevel) || other.feedsLevel == feedsLevel) &&
             (identical(other.feedsPreferences, feedsPreferences) || other.feedsPreferences == feedsPreferences) &&
             (identical(other.removeDisable, removeDisable) || other.removeDisable == removeDisable) &&
+            (identical(other.removeSchedule, removeSchedule) || other.removeSchedule == removeSchedule) &&
+            (identical(other.schedule, schedule) || other.schedule == schedule) &&
             (identical(other.userId, userId) || other.userId == userId));
   }
 
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    callLevel,
     channelCid,
     chatLevel,
     chatPreferences,
@@ -50,11 +51,13 @@ mixin _$PushPreferenceInput {
     feedsLevel,
     feedsPreferences,
     removeDisable,
+    removeSchedule,
+    schedule,
     userId,
   );
 
   @override
   String toString() {
-    return 'PushPreferenceInput(callLevel: $callLevel, channelCid: $channelCid, chatLevel: $chatLevel, chatPreferences: $chatPreferences, disabledUntil: $disabledUntil, feedsLevel: $feedsLevel, feedsPreferences: $feedsPreferences, removeDisable: $removeDisable, userId: $userId)';
+    return 'PushPreferenceInput(channelCid: $channelCid, chatLevel: $chatLevel, chatPreferences: $chatPreferences, disabledUntil: $disabledUntil, feedsLevel: $feedsLevel, feedsPreferences: $feedsPreferences, removeDisable: $removeDisable, removeSchedule: $removeSchedule, schedule: $schedule, userId: $userId)';
   }
 }

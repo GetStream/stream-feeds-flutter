@@ -21,6 +21,7 @@ class FeedsNotificationComment with _$FeedsNotificationComment {
     this.attachments,
     required this.comment,
     required this.id,
+    this.parentId,
     required this.userId,
   });
 
@@ -32,6 +33,9 @@ class FeedsNotificationComment with _$FeedsNotificationComment {
 
   @JsonKey(name: 'id')
   final String id;
+
+  @JsonKey(name: 'parent_id')
+  final String? parentId;
 
   @JsonKey(name: 'user_id')
   final String userId;

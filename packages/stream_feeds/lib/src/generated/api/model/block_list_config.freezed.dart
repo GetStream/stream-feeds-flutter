@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$BlockListConfig {
   bool? get async;
   bool get enabled;
+  bool? get explicitUrlsOnly;
   bool? get matchSubstring;
   List<BlockListRule> get rules;
 
@@ -25,6 +26,7 @@ mixin _$BlockListConfig {
             other is BlockListConfig &&
             (identical(other.async, async) || other.async == async) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.explicitUrlsOnly, explicitUrlsOnly) || other.explicitUrlsOnly == explicitUrlsOnly) &&
             (identical(other.matchSubstring, matchSubstring) || other.matchSubstring == matchSubstring) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
@@ -34,12 +36,13 @@ mixin _$BlockListConfig {
     runtimeType,
     async,
     enabled,
+    explicitUrlsOnly,
     matchSubstring,
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'BlockListConfig(async: $async, enabled: $enabled, matchSubstring: $matchSubstring, rules: $rules)';
+    return 'BlockListConfig(async: $async, enabled: $enabled, explicitUrlsOnly: $explicitUrlsOnly, matchSubstring: $matchSubstring, rules: $rules)';
   }
 }

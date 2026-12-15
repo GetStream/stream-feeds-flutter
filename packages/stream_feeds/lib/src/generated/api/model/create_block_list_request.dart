@@ -35,6 +35,7 @@ class CreateBlockListRequest with _$CreateBlockListRequest {
     required this.name,
     this.team,
     this.type,
+    this.validate,
     required this.words,
   });
 
@@ -58,6 +59,9 @@ class CreateBlockListRequest with _$CreateBlockListRequest {
 
   @JsonKey(name: 'type')
   final CreateBlockListRequestType? type;
+
+  @JsonKey(name: 'validate')
+  final bool? validate;
 
   @JsonKey(name: 'words')
   final List<String> words;
