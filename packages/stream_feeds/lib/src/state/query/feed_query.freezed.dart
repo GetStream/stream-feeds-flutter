@@ -25,6 +25,7 @@ mixin _$FeedQuery {
   int? get followingLimit;
   Map<String, double>? get interestWeights;
   int? get memberLimit;
+  bool? get skipFeedCreation;
   String? get view;
   bool get watch;
 
@@ -57,6 +58,7 @@ mixin _$FeedQuery {
               interestWeights,
             ) &&
             (identical(other.memberLimit, memberLimit) || other.memberLimit == memberLimit) &&
+            (identical(other.skipFeedCreation, skipFeedCreation) || other.skipFeedCreation == skipFeedCreation) &&
             (identical(other.view, view) || other.view == view) &&
             (identical(other.watch, watch) || other.watch == watch));
   }
@@ -76,13 +78,14 @@ mixin _$FeedQuery {
     followingLimit,
     const DeepCollectionEquality().hash(interestWeights),
     memberLimit,
+    skipFeedCreation,
     view,
     watch,
   );
 
   @override
   String toString() {
-    return 'FeedQuery(fid: $fid, activityFilter: $activityFilter, activityLimit: $activityLimit, activityNext: $activityNext, activityPrevious: $activityPrevious, data: $data, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, followerLimit: $followerLimit, followingLimit: $followingLimit, interestWeights: $interestWeights, memberLimit: $memberLimit, view: $view, watch: $watch)';
+    return 'FeedQuery(fid: $fid, activityFilter: $activityFilter, activityLimit: $activityLimit, activityNext: $activityNext, activityPrevious: $activityPrevious, data: $data, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, followerLimit: $followerLimit, followingLimit: $followingLimit, interestWeights: $interestWeights, memberLimit: $memberLimit, skipFeedCreation: $skipFeedCreation, view: $view, watch: $watch)';
   }
 }
 
@@ -103,6 +106,7 @@ abstract mixin class $FeedQueryCopyWith<$Res> {
     int? followingLimit,
     Map<String, double>? interestWeights,
     int? memberLimit,
+    bool? skipFeedCreation,
     String? view,
     bool watch,
   });
@@ -132,6 +136,7 @@ class _$FeedQueryCopyWithImpl<$Res> implements $FeedQueryCopyWith<$Res> {
     Object? followingLimit = freezed,
     Object? interestWeights = freezed,
     Object? memberLimit = freezed,
+    Object? skipFeedCreation = freezed,
     Object? view = freezed,
     Object? watch = null,
   }) {
@@ -185,6 +190,10 @@ class _$FeedQueryCopyWithImpl<$Res> implements $FeedQueryCopyWith<$Res> {
             ? _self.memberLimit
             : memberLimit // ignore: cast_nullable_to_non_nullable
                   as int?,
+        skipFeedCreation: freezed == skipFeedCreation
+            ? _self.skipFeedCreation
+            : skipFeedCreation // ignore: cast_nullable_to_non_nullable
+                  as bool?,
         view: freezed == view
             ? _self.view
             : view // ignore: cast_nullable_to_non_nullable

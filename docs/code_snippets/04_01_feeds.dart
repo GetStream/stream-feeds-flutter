@@ -22,6 +22,20 @@ Future<void> creatingAFeed() async {
   await feed2.getOrCreate();
 }
 
+Future<void> readingAFeedWithoutCreatingIt() async {
+  // Reads another user's feed only if it exists; it is never created.
+  // If the feed doesn't exist, getOrCreate fails with a 404.
+  final feed = client.feedFromQuery(
+    const FeedQuery(
+      fid: FeedId(group: 'user', id: 'jack'),
+      skipFeedCreation: true,
+    ),
+  );
+
+  final result = await feed.getOrCreate();
+  final feedExists = result.isSuccess;
+}
+
 Future<void> readingAFeed() async {
   final feed = client.feed(group: 'user', id: 'john');
   await feed.getOrCreate();

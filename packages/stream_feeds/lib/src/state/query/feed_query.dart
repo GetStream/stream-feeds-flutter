@@ -40,6 +40,7 @@ class FeedQuery with _$FeedQuery {
     this.followingLimit,
     this.interestWeights,
     this.memberLimit,
+    this.skipFeedCreation,
     this.view,
     this.watch = true,
   });
@@ -109,6 +110,25 @@ class FeedQuery with _$FeedQuery {
   @override
   final int? memberLimit;
 
+  /// Whether to read the feed only if it already exists, without creating it.
+  ///
+  /// When `true`, `Feed.getOrCreate()` fails with a [StreamApiException] whose
+  /// `statusCode` is 404 if the feed doesn't exist, instead of creating it.
+  /// Use this to open another user's feed, such as on a profile page: a
+  /// client can't create another user's personal feed, so that call would
+  /// otherwise fail with a 403.
+  ///
+  /// ```dart
+  /// final profileFeed = client.feedFromQuery(
+  ///   FeedQuery(
+  ///     fid: FeedId(group: 'user', id: otherUserId),
+  ///     skipFeedCreation: true,
+  ///   ),
+  /// );
+  /// ```
+  @override
+  final bool? skipFeedCreation;
+
   /// Overwrite the default ranking or aggregation logic for this feed (for example: good for split testing).
   @override
   final String? view;
@@ -135,6 +155,7 @@ extension FeedQueryRequest on FeedQuery {
       followingPagination: followingLimit?.let((it) => PagerRequest(limit: it)),
       interestWeights: interestWeights,
       memberPagination: memberLimit?.let((it) => PagerRequest(limit: it)),
+      skipFeedCreation: skipFeedCreation,
     );
   }
 }
