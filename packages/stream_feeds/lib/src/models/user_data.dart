@@ -24,7 +24,7 @@ class UserData with _$UserData {
     this.lastActive,
     this.name,
     required this.online,
-    @Deprecated('Always null: the API no longer returns it.') this.revokeTokensIssuedBefore,
+    @Deprecated('No longer supported. Always null.') this.revokeTokensIssuedBefore,
     required this.role,
     this.teams = const [],
     required this.updatedAt,
@@ -76,7 +76,7 @@ class UserData with _$UserData {
   final bool online;
 
   /// The date and time before which tokens should be revoked, if applicable.
-  @Deprecated('Always null: the API no longer returns it.')
+  @Deprecated('No longer supported. Always null.')
   @override
   final DateTime? revokeTokensIssuedBefore;
 

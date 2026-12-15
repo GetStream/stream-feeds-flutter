@@ -17,9 +17,9 @@ class ModerationConfigData with _$ModerationConfigData {
     this.aiTextConfig,
     this.aiVideoConfig,
     required this.async,
-    @Deprecated('Always null: the engine behind this config is removed.') this.automodPlatformCircumventionConfig,
-    @Deprecated('Always null: the engine behind this config is removed.') this.automodSemanticFiltersConfig,
-    @Deprecated('Always null: the engine behind this config is removed.') this.automodToxicityConfig,
+    @Deprecated('No longer supported. Always null.') this.automodPlatformCircumventionConfig,
+    @Deprecated('No longer supported. Always null.') this.automodSemanticFiltersConfig,
+    @Deprecated('No longer supported. Always null.') this.automodToxicityConfig,
     this.blockListConfig,
     required this.createdAt,
     required this.key,
@@ -45,17 +45,17 @@ class ModerationConfigData with _$ModerationConfigData {
   final bool async;
 
   /// Configuration for platform circumvention detection.
-  @Deprecated('Always null: the engine behind this config is removed.')
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodPlatformCircumventionConfig? automodPlatformCircumventionConfig;
 
   /// Configuration for semantic filters that detect harmful content patterns.
-  @Deprecated('Always null: the engine behind this config is removed.')
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodSemanticFiltersConfig? automodSemanticFiltersConfig;
 
   /// Configuration for toxicity detection in user-generated content.
-  @Deprecated('Always null: the engine behind this config is removed.')
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodToxicityConfig? automodToxicityConfig;
 
@@ -99,12 +99,6 @@ extension ModerationConfigDataMapper on ConfigResponse {
       aiTextConfig: aiTextConfig,
       aiVideoConfig: aiVideoConfig,
       async: async,
-      // ignore: deprecated_member_use_from_same_package
-      automodPlatformCircumventionConfig: automodPlatformCircumventionConfig,
-      // ignore: deprecated_member_use_from_same_package
-      automodSemanticFiltersConfig: automodSemanticFiltersConfig,
-      // ignore: deprecated_member_use_from_same_package
-      automodToxicityConfig: automodToxicityConfig,
       blockListConfig: blockListConfig,
       createdAt: createdAt,
       key: key,

@@ -268,3 +268,13 @@ typedef UpdateFollowRequestPushPreference = FollowPushPreference;
 /// Use [VotingVisibility] instead.
 @Deprecated('Renamed to VotingVisibility. Migrate to VotingVisibility.')
 typedef UpdatePollRequestVotingVisibility = VotingVisibility;
+
+// SDK enum types folded into the generated ones they duplicated.
+
+/// Use [ActivityVisibility] instead.
+@Deprecated('Renamed to ActivityVisibility. Migrate to ActivityVisibility.')
+typedef ActivityDataVisibility = ActivityVisibility;
+
+/// Use [RestrictReplies] instead.
+@Deprecated('Renamed to RestrictReplies. Migrate to RestrictReplies.')
+typedef ActivityRestrictReplies = RestrictReplies;

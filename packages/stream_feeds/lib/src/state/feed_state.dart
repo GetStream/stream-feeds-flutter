@@ -910,7 +910,6 @@ extension on FeedState {
 }
 
 extension on NotificationStatusResponse {
-  // Returns this status with the given fields replaced, keeping the rest.
   NotificationStatusResponse _update({
     int? unread,
     int? unseen,

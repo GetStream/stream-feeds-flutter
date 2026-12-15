@@ -5587,7 +5587,7 @@ void main() {
         final result = await tester.feed.addActivity(
           request: const FeedAddActivityRequest(
             type: 'post',
-            restrictReplies: ActivityRestrictReplies.peopleIFollow,
+            restrictReplies: RestrictReplies.peopleIFollow,
           ),
         );
 
@@ -5623,7 +5623,7 @@ void main() {
         final activity = tester.feedState.activities.firstWhere(
           (a) => a.id == 'activity-1',
         );
-        expect(activity.restrictReplies, equals(ActivityRestrictReplies.nobody));
+        expect(activity.restrictReplies, equals(RestrictReplies.nobody));
       },
     );
 
@@ -5702,7 +5702,7 @@ void main() {
         );
         expect(
           activity.restrictReplies,
-          equals(ActivityRestrictReplies.peopleIFollow),
+          equals(RestrictReplies.peopleIFollow),
         );
       },
     );
@@ -5730,7 +5730,7 @@ void main() {
         );
         expect(
           activity.restrictReplies,
-          equals(const ActivityRestrictReplies('some_future_value')),
+          equals(const RestrictReplies('some_future_value')),
         );
       },
     );
@@ -5775,7 +5775,7 @@ void main() {
 
         expect(result.isSuccess, isTrue);
         final activity = result.getOrThrow();
-        expect(activity.restrictReplies, equals(ActivityRestrictReplies.nobody));
+        expect(activity.restrictReplies, equals(RestrictReplies.nobody));
       },
       verify: (tester) => tester.verifyApi(
         (api) => api.updateActivity(

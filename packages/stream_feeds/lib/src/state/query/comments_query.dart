@@ -259,9 +259,7 @@ extension type const CommentsSort(String sort) implements String {
 extension CommentsSortExtension on CommentsSort {
   /// Converts the [CommentsSort] to the corresponding [api.QueryCommentsRequestSort].
   ///
-  /// Both sides are `String`-backed, so the value is sent as-is — a caller can
-  /// pass a sort this client version doesn't declare and it still reaches the
-  /// API intact.
+  /// Sort values this version does not declare are sent unchanged.
   api.QueryCommentsRequestSort toRequest() => api.QueryCommentsRequestSort(sort);
 
   /// Compares two [CommentsSortDataFields] instances based on the current sort criteria.

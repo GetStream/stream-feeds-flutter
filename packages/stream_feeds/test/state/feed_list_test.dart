@@ -234,7 +234,8 @@ void main() {
             fid: 'user:feed-1',
             feed: createDefaultFeedResponse(
               id: 'feed-1',
-            ).copyWith(visibility: FeedVisibility.private),
+              visibility: FeedVisibility.private,
+            ),
           ),
         );
 
@@ -262,7 +263,8 @@ void main() {
             fid: 'user:feed-1',
             feed: createDefaultFeedResponse(
               id: 'feed-1',
-            ).copyWith(visibility: FeedVisibility.private),
+              visibility: FeedVisibility.private,
+            ),
           ),
         );
 

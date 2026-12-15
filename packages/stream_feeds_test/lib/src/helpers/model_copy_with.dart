@@ -1,11 +1,9 @@
-// Test-only stand-ins for the `copyWith` the generated API models no longer
-// have. Each covers only the fields the tests replace.
+// Test-only `copyWith` extensions for generated API models, covering only the
+// fields the tests replace.
 
 import 'package:stream_feeds/stream_feeds.dart';
 
-/// Test-only `copyWith` for [ActivityResponse].
 extension ActivityResponseCopyWith on ActivityResponse {
-  /// Returns a copy of this ActivityResponse with the given fields replaced.
   ActivityResponse copyWith({
     FeedResponse? currentFeed,
     Map<String, Object?>? custom,
@@ -75,9 +73,7 @@ extension ActivityResponseCopyWith on ActivityResponse {
   }
 }
 
-/// Test-only `copyWith` for [BookmarkFolderResponse].
 extension BookmarkFolderResponseCopyWith on BookmarkFolderResponse {
-  /// Returns a copy of this BookmarkFolderResponse with the given fields replaced.
   BookmarkFolderResponse copyWith({
     String? name,
   }) {
@@ -92,9 +88,7 @@ extension BookmarkFolderResponseCopyWith on BookmarkFolderResponse {
   }
 }
 
-/// Test-only `copyWith` for [BookmarkResponse].
 extension BookmarkResponseCopyWith on BookmarkResponse {
-  /// Returns a copy of this BookmarkResponse with the given fields replaced.
   BookmarkResponse copyWith({
     Map<String, Object?>? custom,
   }) {
@@ -113,9 +107,7 @@ extension BookmarkResponseCopyWith on BookmarkResponse {
   }
 }
 
-/// Test-only `copyWith` for [CommentResponse].
 extension CommentResponseCopyWith on CommentResponse {
-  /// Returns a copy of this CommentResponse with the given fields replaced.
   CommentResponse copyWith({
     String? parentId,
     CommentStatus? status,
@@ -154,42 +146,7 @@ extension CommentResponseCopyWith on CommentResponse {
   }
 }
 
-/// Test-only `copyWith` for [FeedResponse].
-extension FeedResponseCopyWith on FeedResponse {
-  /// Returns a copy of this FeedResponse with the given fields replaced.
-  FeedResponse copyWith({
-    FeedVisibility? visibility,
-  }) {
-    return FeedResponse(
-      activityCount: activityCount,
-      createdAt: createdAt,
-      createdBy: createdBy,
-      custom: custom,
-      deletedAt: deletedAt,
-      description: description,
-      feed: feed,
-      filterTags: filterTags,
-      followerCount: followerCount,
-      followingCount: followingCount,
-      groupId: groupId,
-      id: id,
-      location: location,
-      memberCount: memberCount,
-      name: name,
-      ownCapabilities: ownCapabilities,
-      ownFollowings: ownFollowings,
-      ownFollows: ownFollows,
-      ownMembership: ownMembership,
-      pinCount: pinCount,
-      updatedAt: updatedAt,
-      visibility: visibility ?? this.visibility,
-    );
-  }
-}
-
-/// Test-only `copyWith` for [FeedsReactionResponse].
 extension FeedsReactionResponseCopyWith on FeedsReactionResponse {
-  /// Returns a copy of this FeedsReactionResponse with the given fields replaced.
   FeedsReactionResponse copyWith({
     Map<String, Object?>? custom,
   }) {
@@ -205,9 +162,7 @@ extension FeedsReactionResponseCopyWith on FeedsReactionResponse {
   }
 }
 
-/// Test-only `copyWith` for [GetCommentRepliesResponse].
 extension GetCommentRepliesResponseCopyWith on GetCommentRepliesResponse {
-  /// Returns a copy of this GetCommentRepliesResponse with the given fields replaced.
   GetCommentRepliesResponse copyWith({
     List<ThreadedCommentResponse>? comments,
     String? next,
@@ -222,9 +177,7 @@ extension GetCommentRepliesResponseCopyWith on GetCommentRepliesResponse {
   }
 }
 
-/// Test-only `copyWith` for [GetCommentsResponse].
 extension GetCommentsResponseCopyWith on GetCommentsResponse {
-  /// Returns a copy of this GetCommentsResponse with the given fields replaced.
   GetCommentsResponse copyWith({
     List<ThreadedCommentResponse>? comments,
     String? next,
@@ -241,9 +194,7 @@ extension GetCommentsResponseCopyWith on GetCommentsResponse {
   }
 }
 
-/// Test-only `copyWith` for [GetOrCreateFeedResponse].
 extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
-  /// Returns a copy of this GetOrCreateFeedResponse with the given fields replaced.
   GetOrCreateFeedResponse copyWith({
     List<ActivityResponse>? activities,
     List<AggregatedActivityResponse>? aggregatedActivities,
@@ -275,9 +226,7 @@ extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
   }
 }
 
-/// Test-only `copyWith` for [PollResponseData].
 extension PollResponseDataCopyWith on PollResponseData {
-  /// Returns a copy of this PollResponseData with the given fields replaced.
   PollResponseData copyWith({
     bool? isClosed,
     String? name,
@@ -310,9 +259,7 @@ extension PollResponseDataCopyWith on PollResponseData {
   }
 }
 
-/// Test-only `copyWith` for [PollVoteResponseData].
 extension PollVoteResponseDataCopyWith on PollVoteResponseData {
-  /// Returns a copy of this PollVoteResponseData with the given fields replaced.
   PollVoteResponseData copyWith({
     String? optionId,
   }) {
@@ -331,9 +278,7 @@ extension PollVoteResponseDataCopyWith on PollVoteResponseData {
   }
 }
 
-/// Test-only `copyWith` for [PollVotesResponse].
 extension PollVotesResponseCopyWith on PollVotesResponse {
-  /// Returns a copy of this PollVotesResponse with the given fields replaced.
   PollVotesResponse copyWith({
     String? next,
     List<PollVoteResponseData>? votes,
@@ -347,9 +292,7 @@ extension PollVotesResponseCopyWith on PollVotesResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryActivitiesResponse].
 extension QueryActivitiesResponseCopyWith on QueryActivitiesResponse {
-  /// Returns a copy of this QueryActivitiesResponse with the given fields replaced.
   QueryActivitiesResponse copyWith({
     List<ActivityResponse>? activities,
     String? next,
@@ -363,9 +306,7 @@ extension QueryActivitiesResponseCopyWith on QueryActivitiesResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryActivityReactionsResponse].
 extension QueryActivityReactionsResponseCopyWith on QueryActivityReactionsResponse {
-  /// Returns a copy of this QueryActivityReactionsResponse with the given fields replaced.
   QueryActivityReactionsResponse copyWith({
     String? next,
     List<FeedsReactionResponse>? reactions,
@@ -379,9 +320,7 @@ extension QueryActivityReactionsResponseCopyWith on QueryActivityReactionsRespon
   }
 }
 
-/// Test-only `copyWith` for [QueryBookmarkFoldersResponse].
 extension QueryBookmarkFoldersResponseCopyWith on QueryBookmarkFoldersResponse {
-  /// Returns a copy of this QueryBookmarkFoldersResponse with the given fields replaced.
   QueryBookmarkFoldersResponse copyWith({
     List<BookmarkFolderResponse>? bookmarkFolders,
     String? next,
@@ -395,9 +334,7 @@ extension QueryBookmarkFoldersResponseCopyWith on QueryBookmarkFoldersResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryBookmarksResponse].
 extension QueryBookmarksResponseCopyWith on QueryBookmarksResponse {
-  /// Returns a copy of this QueryBookmarksResponse with the given fields replaced.
   QueryBookmarksResponse copyWith({
     List<BookmarkResponse>? bookmarks,
     String? next,
@@ -411,9 +348,7 @@ extension QueryBookmarksResponseCopyWith on QueryBookmarksResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryCommentReactionsResponse].
 extension QueryCommentReactionsResponseCopyWith on QueryCommentReactionsResponse {
-  /// Returns a copy of this QueryCommentReactionsResponse with the given fields replaced.
   QueryCommentReactionsResponse copyWith({
     String? next,
     List<FeedsReactionResponse>? reactions,
@@ -427,9 +362,7 @@ extension QueryCommentReactionsResponseCopyWith on QueryCommentReactionsResponse
   }
 }
 
-/// Test-only `copyWith` for [QueryCommentsResponse].
 extension QueryCommentsResponseCopyWith on QueryCommentsResponse {
-  /// Returns a copy of this QueryCommentsResponse with the given fields replaced.
   QueryCommentsResponse copyWith({
     List<CommentResponse>? comments,
     String? next,
@@ -443,9 +376,7 @@ extension QueryCommentsResponseCopyWith on QueryCommentsResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryFeedMembersResponse].
 extension QueryFeedMembersResponseCopyWith on QueryFeedMembersResponse {
-  /// Returns a copy of this QueryFeedMembersResponse with the given fields replaced.
   QueryFeedMembersResponse copyWith({
     List<FeedMemberResponse>? members,
     String? next,
@@ -459,9 +390,7 @@ extension QueryFeedMembersResponseCopyWith on QueryFeedMembersResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryFeedsResponse].
 extension QueryFeedsResponseCopyWith on QueryFeedsResponse {
-  /// Returns a copy of this QueryFeedsResponse with the given fields replaced.
   QueryFeedsResponse copyWith({
     List<FeedResponse>? feeds,
     String? next,
@@ -475,9 +404,7 @@ extension QueryFeedsResponseCopyWith on QueryFeedsResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryFollowsResponse].
 extension QueryFollowsResponseCopyWith on QueryFollowsResponse {
-  /// Returns a copy of this QueryFollowsResponse with the given fields replaced.
   QueryFollowsResponse copyWith({
     List<FollowResponse>? follows,
     String? next,
@@ -492,9 +419,7 @@ extension QueryFollowsResponseCopyWith on QueryFollowsResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryModerationConfigsResponse].
 extension QueryModerationConfigsResponseCopyWith on QueryModerationConfigsResponse {
-  /// Returns a copy of this QueryModerationConfigsResponse with the given fields replaced.
   QueryModerationConfigsResponse copyWith({
     List<ConfigResponse>? configs,
     String? next,
@@ -508,9 +433,7 @@ extension QueryModerationConfigsResponseCopyWith on QueryModerationConfigsRespon
   }
 }
 
-/// Test-only `copyWith` for [QueryPollsResponse].
 extension QueryPollsResponseCopyWith on QueryPollsResponse {
-  /// Returns a copy of this QueryPollsResponse with the given fields replaced.
   QueryPollsResponse copyWith({
     String? next,
     List<PollResponseData>? polls,
@@ -524,9 +447,7 @@ extension QueryPollsResponseCopyWith on QueryPollsResponse {
   }
 }
 
-/// Test-only `copyWith` for [QueryUsersResponse].
 extension QueryUsersResponseCopyWith on QueryUsersResponse {
-  /// Returns a copy of this QueryUsersResponse with the given fields replaced.
   QueryUsersResponse copyWith({
     List<FullUserResponse>? users,
   }) {

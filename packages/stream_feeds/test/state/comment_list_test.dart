@@ -452,7 +452,8 @@ void main() {
             comment: createDefaultCommentResponse(
               id: 'comment-1',
               objectId: 'obj-1',
-            ).copyWith(status: CommentStatus.deleted),
+              status: CommentStatus.deleted,
+            ),
           ),
         );
 
@@ -481,7 +482,8 @@ void main() {
             comment: createDefaultCommentResponse(
               id: 'comment-1',
               objectId: 'obj-1',
-            ).copyWith(status: CommentStatus.deleted),
+              status: CommentStatus.deleted,
+            ),
           ),
         );
 
