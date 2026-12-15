@@ -23,8 +23,7 @@ Future<void> creatingAFeed() async {
 }
 
 Future<void> readingAFeedWithoutCreatingIt() async {
-  // Reads another user's feed only if it exists; it is never created.
-  // If the feed doesn't exist, getOrCreate fails with a 404.
+  // Fails with a not-found error instead of creating the feed if it doesn't exist.
   final feed = client.feedFromQuery(
     const FeedQuery(
       fid: FeedId(group: 'user', id: 'jack'),
@@ -33,7 +32,8 @@ Future<void> readingAFeedWithoutCreatingIt() async {
   );
 
   final result = await feed.getOrCreate();
-  final feedExists = result.isSuccess;
+  final error = result.exceptionOrNull();
+  final feedIsMissing = error is StreamApiException && error.code == StreamErrorCode.notFound;
 }
 
 Future<void> readingAFeed() async {

@@ -15,7 +15,7 @@
 
 ### ✨ Features
 
-- `FeedQuery` takes `skipFeedCreation`: with `true`, `Feed.getOrCreate()` reads the feed only if it exists and fails with a 404 otherwise, instead of creating it. Use it to open another user's feed, which a client can't create
+- `FeedQuery` takes `skipFeedCreation`; pass `true` and `Feed.getOrCreate()` fails with a not-found error instead of creating a feed that doesn't exist
 
 ### 🔄 Changed
 

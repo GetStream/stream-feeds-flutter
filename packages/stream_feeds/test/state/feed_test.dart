@@ -80,7 +80,11 @@ void main() {
         const FeedQuery(fid: feedId, skipFeedCreation: true),
       ),
       body: (tester) async {
-        const notFound = StreamApiException(message: 'feed not found', statusCode: 404);
+        const notFound = StreamApiException(
+          message: 'feed not found',
+          statusCode: 404,
+          code: StreamErrorCode.notFound,
+        );
         tester.mockApiFailure(
           (api) => api.getOrCreateFeed(
             feedId: feedId.id,
@@ -100,6 +104,19 @@ void main() {
         expect(tester.feedState.feed, isNull);
       },
     );
+
+    test('FeedQuery rejects skipFeedCreation combined with data', () {
+      expect(
+        () => FeedQuery(
+          fid: feedId,
+          skipFeedCreation: true,
+          // Not const: a const FeedQuery would fail at compile time instead of throwing.
+          // ignore: prefer_const_constructors
+          data: FeedInputData(name: 'feed'),
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+    });
 
     feedTest(
       'stopWatching() - should stop watching feed',

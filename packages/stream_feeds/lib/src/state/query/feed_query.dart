@@ -43,7 +43,10 @@ class FeedQuery with _$FeedQuery {
     this.skipFeedCreation,
     this.view,
     this.watch = true,
-  });
+  }) : assert(
+         skipFeedCreation != true || data == null,
+         'data only applies when creating a feed; it cannot be combined with skipFeedCreation.',
+       );
 
   /// The unique identifier for the feed.
   @override
@@ -112,11 +115,11 @@ class FeedQuery with _$FeedQuery {
 
   /// Whether to read the feed only if it already exists, without creating it.
   ///
-  /// When `true`, `Feed.getOrCreate()` fails with a [StreamApiException] whose
-  /// `statusCode` is 404 if the feed doesn't exist, instead of creating it.
-  /// Use this to open another user's feed, such as on a profile page: a
-  /// client can't create another user's personal feed, so that call would
-  /// otherwise fail with a 403.
+  /// If true and the feed doesn't exist, `Feed.getOrCreate()` fails with a
+  /// [StreamApiException] whose [StreamApiException.code] is
+  /// [StreamErrorCode.notFound]. Use this to open a feed the current user
+  /// can't create, such as another user's feed. Can't be combined with
+  /// [data], which only applies when creating the feed.
   ///
   /// ```dart
   /// final profileFeed = client.feedFromQuery(
