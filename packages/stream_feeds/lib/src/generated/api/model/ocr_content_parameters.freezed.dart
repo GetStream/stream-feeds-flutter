@@ -15,17 +15,8 @@ T _$identity<T>(T value) => value;
 mixin _$OCRContentParameters {
   List<String>? get harmLabels;
   String? get labelOperator;
+  List<String>? get severities;
   String? get severity;
-
-  /// Create a copy of OCRContentParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $OCRContentParametersCopyWith<OCRContentParameters> get copyWith =>
-      _$OCRContentParametersCopyWithImpl<OCRContentParameters>(
-        this as OCRContentParameters,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -37,6 +28,10 @@ mixin _$OCRContentParameters {
               harmLabels,
             ) &&
             (identical(other.labelOperator, labelOperator) || other.labelOperator == labelOperator) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity));
   }
 
@@ -45,60 +40,12 @@ mixin _$OCRContentParameters {
     runtimeType,
     const DeepCollectionEquality().hash(harmLabels),
     labelOperator,
+    const DeepCollectionEquality().hash(severities),
     severity,
   );
 
   @override
   String toString() {
-    return 'OCRContentParameters(harmLabels: $harmLabels, labelOperator: $labelOperator, severity: $severity)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $OCRContentParametersCopyWith<$Res> {
-  factory $OCRContentParametersCopyWith(
-    OCRContentParameters value,
-    $Res Function(OCRContentParameters) _then,
-  ) = _$OCRContentParametersCopyWithImpl;
-  @useResult
-  $Res call({
-    List<String>? harmLabels,
-    String? labelOperator,
-    String? severity,
-  });
-}
-
-/// @nodoc
-class _$OCRContentParametersCopyWithImpl<$Res> implements $OCRContentParametersCopyWith<$Res> {
-  _$OCRContentParametersCopyWithImpl(this._self, this._then);
-
-  final OCRContentParameters _self;
-  final $Res Function(OCRContentParameters) _then;
-
-  /// Create a copy of OCRContentParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? harmLabels = freezed,
-    Object? labelOperator = freezed,
-    Object? severity = freezed,
-  }) {
-    return _then(
-      OCRContentParameters(
-        harmLabels: freezed == harmLabels
-            ? _self.harmLabels
-            : harmLabels // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        labelOperator: freezed == labelOperator
-            ? _self.labelOperator
-            : labelOperator // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        severity: freezed == severity
-            ? _self.severity
-            : severity // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return 'OCRContentParameters(harmLabels: $harmLabels, labelOperator: $labelOperator, severities: $severities, severity: $severity)';
   }
 }

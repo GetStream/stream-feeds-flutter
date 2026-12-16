@@ -16,16 +16,6 @@ mixin _$UserInterestRequest {
   String get tag;
   double? get weight;
 
-  /// Create a copy of UserInterestRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UserInterestRequestCopyWith<UserInterestRequest> get copyWith =>
-      _$UserInterestRequestCopyWithImpl<UserInterestRequest>(
-        this as UserInterestRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$UserInterestRequest {
   @override
   String toString() {
     return 'UserInterestRequest(tag: $tag, weight: $weight)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UserInterestRequestCopyWith<$Res> {
-  factory $UserInterestRequestCopyWith(
-    UserInterestRequest value,
-    $Res Function(UserInterestRequest) _then,
-  ) = _$UserInterestRequestCopyWithImpl;
-  @useResult
-  $Res call({String tag, double? weight});
-}
-
-/// @nodoc
-class _$UserInterestRequestCopyWithImpl<$Res> implements $UserInterestRequestCopyWith<$Res> {
-  _$UserInterestRequestCopyWithImpl(this._self, this._then);
-
-  final UserInterestRequest _self;
-  final $Res Function(UserInterestRequest) _then;
-
-  /// Create a copy of UserInterestRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? tag = null, Object? weight = freezed}) {
-    return _then(
-      UserInterestRequest(
-        tag: null == tag
-            ? _self.tag
-            : tag // ignore: cast_nullable_to_non_nullable
-                  as String,
-        weight: freezed == weight
-            ? _self.weight
-            : weight // ignore: cast_nullable_to_non_nullable
-                  as double?,
-      ),
-    );
   }
 }

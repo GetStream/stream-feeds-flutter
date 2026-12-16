@@ -26,21 +26,10 @@ mixin _$UserResponseCommonFields {
   DateTime? get lastActive;
   String? get name;
   bool get online;
-  DateTime? get revokeTokensIssuedBefore;
   String get role;
   List<String> get teams;
   Map<String, String>? get teamsRole;
   DateTime get updatedAt;
-
-  /// Create a copy of UserResponseCommonFields
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UserResponseCommonFieldsCopyWith<UserResponseCommonFields> get copyWith =>
-      _$UserResponseCommonFieldsCopyWithImpl<UserResponseCommonFields>(
-        this as UserResponseCommonFields,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -63,11 +52,6 @@ mixin _$UserResponseCommonFields {
             (identical(other.lastActive, lastActive) || other.lastActive == lastActive) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.online, online) || other.online == online) &&
-            (identical(
-                  other.revokeTokensIssuedBefore,
-                  revokeTokensIssuedBefore,
-                ) ||
-                other.revokeTokensIssuedBefore == revokeTokensIssuedBefore) &&
             (identical(other.role, role) || other.role == role) &&
             const DeepCollectionEquality().equals(other.teams, teams) &&
             const DeepCollectionEquality().equals(other.teamsRole, teamsRole) &&
@@ -90,7 +74,6 @@ mixin _$UserResponseCommonFields {
     lastActive,
     name,
     online,
-    revokeTokensIssuedBefore,
     role,
     const DeepCollectionEquality().hash(teams),
     const DeepCollectionEquality().hash(teamsRole),
@@ -99,145 +82,6 @@ mixin _$UserResponseCommonFields {
 
   @override
   String toString() {
-    return 'UserResponseCommonFields(avgResponseTime: $avgResponseTime, banned: $banned, blockedUserIds: $blockedUserIds, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, id: $id, image: $image, language: $language, lastActive: $lastActive, name: $name, online: $online, revokeTokensIssuedBefore: $revokeTokensIssuedBefore, role: $role, teams: $teams, teamsRole: $teamsRole, updatedAt: $updatedAt)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UserResponseCommonFieldsCopyWith<$Res> {
-  factory $UserResponseCommonFieldsCopyWith(
-    UserResponseCommonFields value,
-    $Res Function(UserResponseCommonFields) _then,
-  ) = _$UserResponseCommonFieldsCopyWithImpl;
-  @useResult
-  $Res call({
-    int? avgResponseTime,
-    bool banned,
-    List<String> blockedUserIds,
-    DateTime createdAt,
-    Map<String, Object?> custom,
-    DateTime? deactivatedAt,
-    DateTime? deletedAt,
-    String id,
-    String? image,
-    String language,
-    DateTime? lastActive,
-    String? name,
-    bool online,
-    DateTime? revokeTokensIssuedBefore,
-    String role,
-    List<String> teams,
-    Map<String, String>? teamsRole,
-    DateTime updatedAt,
-  });
-}
-
-/// @nodoc
-class _$UserResponseCommonFieldsCopyWithImpl<$Res> implements $UserResponseCommonFieldsCopyWith<$Res> {
-  _$UserResponseCommonFieldsCopyWithImpl(this._self, this._then);
-
-  final UserResponseCommonFields _self;
-  final $Res Function(UserResponseCommonFields) _then;
-
-  /// Create a copy of UserResponseCommonFields
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? avgResponseTime = freezed,
-    Object? banned = null,
-    Object? blockedUserIds = null,
-    Object? createdAt = null,
-    Object? custom = null,
-    Object? deactivatedAt = freezed,
-    Object? deletedAt = freezed,
-    Object? id = null,
-    Object? image = freezed,
-    Object? language = null,
-    Object? lastActive = freezed,
-    Object? name = freezed,
-    Object? online = null,
-    Object? revokeTokensIssuedBefore = freezed,
-    Object? role = null,
-    Object? teams = null,
-    Object? teamsRole = freezed,
-    Object? updatedAt = null,
-  }) {
-    return _then(
-      UserResponseCommonFields(
-        avgResponseTime: freezed == avgResponseTime
-            ? _self.avgResponseTime
-            : avgResponseTime // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        banned: null == banned
-            ? _self.banned
-            : banned // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        blockedUserIds: null == blockedUserIds
-            ? _self.blockedUserIds
-            : blockedUserIds // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        createdAt: null == createdAt
-            ? _self.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-        custom: null == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>,
-        deactivatedAt: freezed == deactivatedAt
-            ? _self.deactivatedAt
-            : deactivatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        deletedAt: freezed == deletedAt
-            ? _self.deletedAt
-            : deletedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        image: freezed == image
-            ? _self.image
-            : image // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        language: null == language
-            ? _self.language
-            : language // ignore: cast_nullable_to_non_nullable
-                  as String,
-        lastActive: freezed == lastActive
-            ? _self.lastActive
-            : lastActive // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        name: freezed == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        online: null == online
-            ? _self.online
-            : online // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        revokeTokensIssuedBefore: freezed == revokeTokensIssuedBefore
-            ? _self.revokeTokensIssuedBefore
-            : revokeTokensIssuedBefore // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        role: null == role
-            ? _self.role
-            : role // ignore: cast_nullable_to_non_nullable
-                  as String,
-        teams: null == teams
-            ? _self.teams
-            : teams // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        teamsRole: freezed == teamsRole
-            ? _self.teamsRole
-            : teamsRole // ignore: cast_nullable_to_non_nullable
-                  as Map<String, String>?,
-        updatedAt: null == updatedAt
-            ? _self.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
+    return 'UserResponseCommonFields(avgResponseTime: $avgResponseTime, banned: $banned, blockedUserIds: $blockedUserIds, createdAt: $createdAt, custom: $custom, deactivatedAt: $deactivatedAt, deletedAt: $deletedAt, id: $id, image: $image, language: $language, lastActive: $lastActive, name: $name, online: $online, role: $role, teams: $teams, teamsRole: $teamsRole, updatedAt: $updatedAt)';
   }
 }

@@ -18,16 +18,6 @@ mixin _$GetFeedCountsResponse {
   String get duration;
   int get totalCount;
 
-  /// Create a copy of GetFeedCountsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetFeedCountsResponseCopyWith<GetFeedCountsResponse> get copyWith =>
-      _$GetFeedCountsResponseCopyWithImpl<GetFeedCountsResponse>(
-        this as GetFeedCountsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$GetFeedCountsResponse {
   @override
   String toString() {
     return 'GetFeedCountsResponse(activityCount: $activityCount, commentCount: $commentCount, duration: $duration, totalCount: $totalCount)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetFeedCountsResponseCopyWith<$Res> {
-  factory $GetFeedCountsResponseCopyWith(
-    GetFeedCountsResponse value,
-    $Res Function(GetFeedCountsResponse) _then,
-  ) = _$GetFeedCountsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    int activityCount,
-    int commentCount,
-    String duration,
-    int totalCount,
-  });
-}
-
-/// @nodoc
-class _$GetFeedCountsResponseCopyWithImpl<$Res> implements $GetFeedCountsResponseCopyWith<$Res> {
-  _$GetFeedCountsResponseCopyWithImpl(this._self, this._then);
-
-  final GetFeedCountsResponse _self;
-  final $Res Function(GetFeedCountsResponse) _then;
-
-  /// Create a copy of GetFeedCountsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activityCount = null,
-    Object? commentCount = null,
-    Object? duration = null,
-    Object? totalCount = null,
-  }) {
-    return _then(
-      GetFeedCountsResponse(
-        activityCount: null == activityCount
-            ? _self.activityCount
-            : activityCount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        commentCount: null == commentCount
-            ? _self.commentCount
-            : commentCount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        totalCount: null == totalCount
-            ? _self.totalCount
-            : totalCount // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
   }
 }

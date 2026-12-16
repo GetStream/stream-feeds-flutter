@@ -18,19 +18,10 @@ mixin _$TextContentParameters {
   List<String>? get harmLabels;
   String? get labelOperator;
   Map<String, String>? get llmHarmLabels;
+  List<String>? get severities;
   String? get severity;
   int? get textLength;
   String? get textLengthOperator;
-
-  /// Create a copy of TextContentParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TextContentParametersCopyWith<TextContentParameters> get copyWith =>
-      _$TextContentParametersCopyWithImpl<TextContentParameters>(
-        this as TextContentParameters,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -51,6 +42,10 @@ mixin _$TextContentParameters {
               other.llmHarmLabels,
               llmHarmLabels,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity) &&
             (identical(other.textLength, textLength) || other.textLength == textLength) &&
             (identical(other.textLengthOperator, textLengthOperator) ||
@@ -65,6 +60,7 @@ mixin _$TextContentParameters {
     const DeepCollectionEquality().hash(harmLabels),
     labelOperator,
     const DeepCollectionEquality().hash(llmHarmLabels),
+    const DeepCollectionEquality().hash(severities),
     severity,
     textLength,
     textLengthOperator,
@@ -72,85 +68,6 @@ mixin _$TextContentParameters {
 
   @override
   String toString() {
-    return 'TextContentParameters(blocklistMatch: $blocklistMatch, containsUrl: $containsUrl, harmLabels: $harmLabels, labelOperator: $labelOperator, llmHarmLabels: $llmHarmLabels, severity: $severity, textLength: $textLength, textLengthOperator: $textLengthOperator)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $TextContentParametersCopyWith<$Res> {
-  factory $TextContentParametersCopyWith(
-    TextContentParameters value,
-    $Res Function(TextContentParameters) _then,
-  ) = _$TextContentParametersCopyWithImpl;
-  @useResult
-  $Res call({
-    List<String>? blocklistMatch,
-    bool? containsUrl,
-    List<String>? harmLabels,
-    String? labelOperator,
-    Map<String, String>? llmHarmLabels,
-    String? severity,
-    int? textLength,
-    String? textLengthOperator,
-  });
-}
-
-/// @nodoc
-class _$TextContentParametersCopyWithImpl<$Res> implements $TextContentParametersCopyWith<$Res> {
-  _$TextContentParametersCopyWithImpl(this._self, this._then);
-
-  final TextContentParameters _self;
-  final $Res Function(TextContentParameters) _then;
-
-  /// Create a copy of TextContentParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? blocklistMatch = freezed,
-    Object? containsUrl = freezed,
-    Object? harmLabels = freezed,
-    Object? labelOperator = freezed,
-    Object? llmHarmLabels = freezed,
-    Object? severity = freezed,
-    Object? textLength = freezed,
-    Object? textLengthOperator = freezed,
-  }) {
-    return _then(
-      TextContentParameters(
-        blocklistMatch: freezed == blocklistMatch
-            ? _self.blocklistMatch
-            : blocklistMatch // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        containsUrl: freezed == containsUrl
-            ? _self.containsUrl
-            : containsUrl // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        harmLabels: freezed == harmLabels
-            ? _self.harmLabels
-            : harmLabels // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        labelOperator: freezed == labelOperator
-            ? _self.labelOperator
-            : labelOperator // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        llmHarmLabels: freezed == llmHarmLabels
-            ? _self.llmHarmLabels
-            : llmHarmLabels // ignore: cast_nullable_to_non_nullable
-                  as Map<String, String>?,
-        severity: freezed == severity
-            ? _self.severity
-            : severity // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        textLength: freezed == textLength
-            ? _self.textLength
-            : textLength // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        textLengthOperator: freezed == textLengthOperator
-            ? _self.textLengthOperator
-            : textLengthOperator // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return 'TextContentParameters(blocklistMatch: $blocklistMatch, containsUrl: $containsUrl, harmLabels: $harmLabels, labelOperator: $labelOperator, llmHarmLabels: $llmHarmLabels, severities: $severities, severity: $severity, textLength: $textLength, textLengthOperator: $textLengthOperator)';
   }
 }

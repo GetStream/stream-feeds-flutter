@@ -18,16 +18,6 @@ mixin _$BatchQueryActivityReactionsResponse {
   String? get prev;
   List<FeedsReactionResponse> get reactions;
 
-  /// Create a copy of BatchQueryActivityReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $BatchQueryActivityReactionsResponseCopyWith<BatchQueryActivityReactionsResponse> get copyWith =>
-      _$BatchQueryActivityReactionsResponseCopyWithImpl<BatchQueryActivityReactionsResponse>(
-        this as BatchQueryActivityReactionsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,61 +41,5 @@ mixin _$BatchQueryActivityReactionsResponse {
   @override
   String toString() {
     return 'BatchQueryActivityReactionsResponse(duration: $duration, next: $next, prev: $prev, reactions: $reactions)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $BatchQueryActivityReactionsResponseCopyWith<$Res> {
-  factory $BatchQueryActivityReactionsResponseCopyWith(
-    BatchQueryActivityReactionsResponse value,
-    $Res Function(BatchQueryActivityReactionsResponse) _then,
-  ) = _$BatchQueryActivityReactionsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    String? next,
-    String? prev,
-    List<FeedsReactionResponse> reactions,
-  });
-}
-
-/// @nodoc
-class _$BatchQueryActivityReactionsResponseCopyWithImpl<$Res>
-    implements $BatchQueryActivityReactionsResponseCopyWith<$Res> {
-  _$BatchQueryActivityReactionsResponseCopyWithImpl(this._self, this._then);
-
-  final BatchQueryActivityReactionsResponse _self;
-  final $Res Function(BatchQueryActivityReactionsResponse) _then;
-
-  /// Create a copy of BatchQueryActivityReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? reactions = null,
-  }) {
-    return _then(
-      BatchQueryActivityReactionsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reactions: null == reactions
-            ? _self.reactions
-            : reactions // ignore: cast_nullable_to_non_nullable
-                  as List<FeedsReactionResponse>,
-      ),
-    );
   }
 }

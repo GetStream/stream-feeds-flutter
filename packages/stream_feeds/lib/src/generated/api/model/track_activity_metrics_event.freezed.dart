@@ -15,17 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$TrackActivityMetricsEvent {
   String get activityId;
   int? get delta;
+  int? get dwellMs;
   String get metric;
-
-  /// Create a copy of TrackActivityMetricsEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TrackActivityMetricsEventCopyWith<TrackActivityMetricsEvent> get copyWith =>
-      _$TrackActivityMetricsEventCopyWithImpl<TrackActivityMetricsEvent>(
-        this as TrackActivityMetricsEvent,
-        _$identity,
-      );
+  int? get position;
+  String? get requestId;
 
   @override
   bool operator ==(Object other) {
@@ -34,59 +27,25 @@ mixin _$TrackActivityMetricsEvent {
             other is TrackActivityMetricsEvent &&
             (identical(other.activityId, activityId) || other.activityId == activityId) &&
             (identical(other.delta, delta) || other.delta == delta) &&
-            (identical(other.metric, metric) || other.metric == metric));
+            (identical(other.dwellMs, dwellMs) || other.dwellMs == dwellMs) &&
+            (identical(other.metric, metric) || other.metric == metric) &&
+            (identical(other.position, position) || other.position == position) &&
+            (identical(other.requestId, requestId) || other.requestId == requestId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, activityId, delta, metric);
+  int get hashCode => Object.hash(
+    runtimeType,
+    activityId,
+    delta,
+    dwellMs,
+    metric,
+    position,
+    requestId,
+  );
 
   @override
   String toString() {
-    return 'TrackActivityMetricsEvent(activityId: $activityId, delta: $delta, metric: $metric)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $TrackActivityMetricsEventCopyWith<$Res> {
-  factory $TrackActivityMetricsEventCopyWith(
-    TrackActivityMetricsEvent value,
-    $Res Function(TrackActivityMetricsEvent) _then,
-  ) = _$TrackActivityMetricsEventCopyWithImpl;
-  @useResult
-  $Res call({String activityId, int? delta, String metric});
-}
-
-/// @nodoc
-class _$TrackActivityMetricsEventCopyWithImpl<$Res> implements $TrackActivityMetricsEventCopyWith<$Res> {
-  _$TrackActivityMetricsEventCopyWithImpl(this._self, this._then);
-
-  final TrackActivityMetricsEvent _self;
-  final $Res Function(TrackActivityMetricsEvent) _then;
-
-  /// Create a copy of TrackActivityMetricsEvent
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activityId = null,
-    Object? delta = freezed,
-    Object? metric = null,
-  }) {
-    return _then(
-      TrackActivityMetricsEvent(
-        activityId: null == activityId
-            ? _self.activityId
-            : activityId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        delta: freezed == delta
-            ? _self.delta
-            : delta // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        metric: null == metric
-            ? _self.metric
-            : metric // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return 'TrackActivityMetricsEvent(activityId: $activityId, delta: $delta, dwellMs: $dwellMs, metric: $metric, position: $position, requestId: $requestId)';
   }
 }

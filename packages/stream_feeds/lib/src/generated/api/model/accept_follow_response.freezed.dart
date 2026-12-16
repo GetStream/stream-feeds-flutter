@@ -16,16 +16,6 @@ mixin _$AcceptFollowResponse {
   String get duration;
   FollowResponse get follow;
 
-  /// Create a copy of AcceptFollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AcceptFollowResponseCopyWith<AcceptFollowResponse> get copyWith =>
-      _$AcceptFollowResponseCopyWithImpl<AcceptFollowResponse>(
-        this as AcceptFollowResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$AcceptFollowResponse {
   @override
   String toString() {
     return 'AcceptFollowResponse(duration: $duration, follow: $follow)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AcceptFollowResponseCopyWith<$Res> {
-  factory $AcceptFollowResponseCopyWith(
-    AcceptFollowResponse value,
-    $Res Function(AcceptFollowResponse) _then,
-  ) = _$AcceptFollowResponseCopyWithImpl;
-  @useResult
-  $Res call({String duration, FollowResponse follow});
-}
-
-/// @nodoc
-class _$AcceptFollowResponseCopyWithImpl<$Res> implements $AcceptFollowResponseCopyWith<$Res> {
-  _$AcceptFollowResponseCopyWithImpl(this._self, this._then);
-
-  final AcceptFollowResponse _self;
-  final $Res Function(AcceptFollowResponse) _then;
-
-  /// Create a copy of AcceptFollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? duration = null, Object? follow = null}) {
-    return _then(
-      AcceptFollowResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        follow: null == follow
-            ? _self.follow
-            : follow // ignore: cast_nullable_to_non_nullable
-                  as FollowResponse,
-      ),
-    );
   }
 }

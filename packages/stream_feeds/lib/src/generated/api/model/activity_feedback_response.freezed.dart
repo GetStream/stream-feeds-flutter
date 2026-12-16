@@ -16,16 +16,6 @@ mixin _$ActivityFeedbackResponse {
   String get activityId;
   String get duration;
 
-  /// Create a copy of ActivityFeedbackResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $ActivityFeedbackResponseCopyWith<ActivityFeedbackResponse> get copyWith =>
-      _$ActivityFeedbackResponseCopyWithImpl<ActivityFeedbackResponse>(
-        this as ActivityFeedbackResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$ActivityFeedbackResponse {
   @override
   String toString() {
     return 'ActivityFeedbackResponse(activityId: $activityId, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $ActivityFeedbackResponseCopyWith<$Res> {
-  factory $ActivityFeedbackResponseCopyWith(
-    ActivityFeedbackResponse value,
-    $Res Function(ActivityFeedbackResponse) _then,
-  ) = _$ActivityFeedbackResponseCopyWithImpl;
-  @useResult
-  $Res call({String activityId, String duration});
-}
-
-/// @nodoc
-class _$ActivityFeedbackResponseCopyWithImpl<$Res> implements $ActivityFeedbackResponseCopyWith<$Res> {
-  _$ActivityFeedbackResponseCopyWithImpl(this._self, this._then);
-
-  final ActivityFeedbackResponse _self;
-  final $Res Function(ActivityFeedbackResponse) _then;
-
-  /// Create a copy of ActivityFeedbackResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? activityId = null, Object? duration = null}) {
-    return _then(
-      ActivityFeedbackResponse(
-        activityId: null == activityId
-            ? _self.activityId
-            : activityId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

@@ -1,3 +1,22 @@
+## Upcoming
+
+### 💥 BREAKING CHANGES
+
+- The generated API models (`ActivityResponse`, `AddActivityRequest`, …) no longer have `copyWith`; construct a new instance instead
+- Generated enum types have a public constructor and no `fromJson`/`toJson`: use `FeedVisibility('value')` instead of `FeedVisibility.fromJson('value')`
+- `WSEvent` is sealed and `WSEvent.fromJson` returns the event itself; `.wrapped` is removed
+- `ChannelConfigWithInfoAutomod.aI` is now `AutomodMode.ai`
+- Per-model enum types are replaced by shared ones (for example `FeedResponseVisibility` → `FeedVisibility`, `AddActivityRequestRestrictReplies` → `RestrictReplies`); the old names remain as deprecated typedefs
+- `FeedVisibility`, `CollectionStatus`, `CommentStatus`, `FeedMemberStatus`, `FollowStatus`, `FollowPushPreference`, `ActivityDataVisibility` and `ActivityRestrictReplies` are now the generated types and no longer have `.value`; they implement `String`, so use the value directly. `ActivityDataVisibility` and `ActivityRestrictReplies` remain as deprecated typedefs for `ActivityVisibility` and `RestrictReplies`
+- `FeedVisibilityMapper.toRequest()` is removed; pass `FeedVisibility` directly
+- `CommentResponse` and `ThreadedCommentResponse` take a required `hidden`, and `OwnUserResponse` a required `blockedUserIds`
+- `PushPreferenceInput.callLevel`, `PushPreferenceInputCallLevel`, `UserResponse.revokeTokensIssuedBefore` and the `importBlockList` endpoint are removed
+- `UserData.revokeTokensIssuedBefore` and the three `automod*Config` fields on `ModerationConfigData` are deprecated and always `null`
+
+### 🔄 Changed
+
+- Updated the API spec to v242.0.0
+
 ## 0.6.3
 
 ### ✨ Features

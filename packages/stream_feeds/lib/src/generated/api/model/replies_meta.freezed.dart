@@ -18,13 +18,6 @@ mixin _$RepliesMeta {
   String? get nextCursor;
   int get remaining;
 
-  /// Create a copy of RepliesMeta
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $RepliesMetaCopyWith<RepliesMeta> get copyWith =>
-      _$RepliesMetaCopyWithImpl<RepliesMeta>(this as RepliesMeta, _$identity);
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -42,60 +35,5 @@ mixin _$RepliesMeta {
   @override
   String toString() {
     return 'RepliesMeta(depthTruncated: $depthTruncated, hasMore: $hasMore, nextCursor: $nextCursor, remaining: $remaining)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $RepliesMetaCopyWith<$Res> {
-  factory $RepliesMetaCopyWith(
-    RepliesMeta value,
-    $Res Function(RepliesMeta) _then,
-  ) = _$RepliesMetaCopyWithImpl;
-  @useResult
-  $Res call({
-    bool depthTruncated,
-    bool hasMore,
-    String? nextCursor,
-    int remaining,
-  });
-}
-
-/// @nodoc
-class _$RepliesMetaCopyWithImpl<$Res> implements $RepliesMetaCopyWith<$Res> {
-  _$RepliesMetaCopyWithImpl(this._self, this._then);
-
-  final RepliesMeta _self;
-  final $Res Function(RepliesMeta) _then;
-
-  /// Create a copy of RepliesMeta
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? depthTruncated = null,
-    Object? hasMore = null,
-    Object? nextCursor = freezed,
-    Object? remaining = null,
-  }) {
-    return _then(
-      RepliesMeta(
-        depthTruncated: null == depthTruncated
-            ? _self.depthTruncated
-            : depthTruncated // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        hasMore: null == hasMore
-            ? _self.hasMore
-            : hasMore // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        nextCursor: freezed == nextCursor
-            ? _self.nextCursor
-            : nextCursor // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        remaining: null == remaining
-            ? _self.remaining
-            : remaining // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
   }
 }

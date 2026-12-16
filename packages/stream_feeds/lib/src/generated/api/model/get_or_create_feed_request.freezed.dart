@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GetOrCreateFeedRequest {
   FeedInput? get data;
+  List<String>? get discardActors;
   EnrichmentOptions? get enrichmentOptions;
   Map<String, Object?>? get externalRanking;
   Map<String, Object?>? get filter;
@@ -27,18 +28,10 @@ mixin _$GetOrCreateFeedRequest {
   String? get next;
   bool? get overwriteInterestWeights;
   String? get prev;
+  bool? get skipFeedCreation;
   String? get view;
+  Location? get viewerLocation;
   bool? get watch;
-
-  /// Create a copy of GetOrCreateFeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetOrCreateFeedRequestCopyWith<GetOrCreateFeedRequest> get copyWith =>
-      _$GetOrCreateFeedRequestCopyWithImpl<GetOrCreateFeedRequest>(
-        this as GetOrCreateFeedRequest,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -46,6 +39,10 @@ mixin _$GetOrCreateFeedRequest {
         (other.runtimeType == runtimeType &&
             other is GetOrCreateFeedRequest &&
             (identical(other.data, data) || other.data == data) &&
+            const DeepCollectionEquality().equals(
+              other.discardActors,
+              discardActors,
+            ) &&
             (identical(other.enrichmentOptions, enrichmentOptions) || other.enrichmentOptions == enrichmentOptions) &&
             const DeepCollectionEquality().equals(
               other.externalRanking,
@@ -72,14 +69,17 @@ mixin _$GetOrCreateFeedRequest {
                 ) ||
                 other.overwriteInterestWeights == overwriteInterestWeights) &&
             (identical(other.prev, prev) || other.prev == prev) &&
+            (identical(other.skipFeedCreation, skipFeedCreation) || other.skipFeedCreation == skipFeedCreation) &&
             (identical(other.view, view) || other.view == view) &&
+            (identical(other.viewerLocation, viewerLocation) || other.viewerLocation == viewerLocation) &&
             (identical(other.watch, watch) || other.watch == watch));
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     data,
+    const DeepCollectionEquality().hash(discardActors),
     enrichmentOptions,
     const DeepCollectionEquality().hash(externalRanking),
     const DeepCollectionEquality().hash(filter),
@@ -93,139 +93,14 @@ mixin _$GetOrCreateFeedRequest {
     next,
     overwriteInterestWeights,
     prev,
+    skipFeedCreation,
     view,
+    viewerLocation,
     watch,
-  );
+  ]);
 
   @override
   String toString() {
-    return 'GetOrCreateFeedRequest(data: $data, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, filter: $filter, followersPagination: $followersPagination, followingPagination: $followingPagination, friendReactionsOptions: $friendReactionsOptions, idAround: $idAround, interestWeights: $interestWeights, limit: $limit, memberPagination: $memberPagination, next: $next, overwriteInterestWeights: $overwriteInterestWeights, prev: $prev, view: $view, watch: $watch)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetOrCreateFeedRequestCopyWith<$Res> {
-  factory $GetOrCreateFeedRequestCopyWith(
-    GetOrCreateFeedRequest value,
-    $Res Function(GetOrCreateFeedRequest) _then,
-  ) = _$GetOrCreateFeedRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    FeedInput? data,
-    EnrichmentOptions? enrichmentOptions,
-    Map<String, Object?>? externalRanking,
-    Map<String, Object?>? filter,
-    PagerRequest? followersPagination,
-    PagerRequest? followingPagination,
-    FriendReactionsOptions? friendReactionsOptions,
-    String? idAround,
-    Map<String, double>? interestWeights,
-    int? limit,
-    PagerRequest? memberPagination,
-    String? next,
-    bool? overwriteInterestWeights,
-    String? prev,
-    String? view,
-    bool? watch,
-  });
-}
-
-/// @nodoc
-class _$GetOrCreateFeedRequestCopyWithImpl<$Res> implements $GetOrCreateFeedRequestCopyWith<$Res> {
-  _$GetOrCreateFeedRequestCopyWithImpl(this._self, this._then);
-
-  final GetOrCreateFeedRequest _self;
-  final $Res Function(GetOrCreateFeedRequest) _then;
-
-  /// Create a copy of GetOrCreateFeedRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? data = freezed,
-    Object? enrichmentOptions = freezed,
-    Object? externalRanking = freezed,
-    Object? filter = freezed,
-    Object? followersPagination = freezed,
-    Object? followingPagination = freezed,
-    Object? friendReactionsOptions = freezed,
-    Object? idAround = freezed,
-    Object? interestWeights = freezed,
-    Object? limit = freezed,
-    Object? memberPagination = freezed,
-    Object? next = freezed,
-    Object? overwriteInterestWeights = freezed,
-    Object? prev = freezed,
-    Object? view = freezed,
-    Object? watch = freezed,
-  }) {
-    return _then(
-      GetOrCreateFeedRequest(
-        data: freezed == data
-            ? _self.data
-            : data // ignore: cast_nullable_to_non_nullable
-                  as FeedInput?,
-        enrichmentOptions: freezed == enrichmentOptions
-            ? _self.enrichmentOptions
-            : enrichmentOptions // ignore: cast_nullable_to_non_nullable
-                  as EnrichmentOptions?,
-        externalRanking: freezed == externalRanking
-            ? _self.externalRanking
-            : externalRanking // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        filter: freezed == filter
-            ? _self.filter
-            : filter // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        followersPagination: freezed == followersPagination
-            ? _self.followersPagination
-            : followersPagination // ignore: cast_nullable_to_non_nullable
-                  as PagerRequest?,
-        followingPagination: freezed == followingPagination
-            ? _self.followingPagination
-            : followingPagination // ignore: cast_nullable_to_non_nullable
-                  as PagerRequest?,
-        friendReactionsOptions: freezed == friendReactionsOptions
-            ? _self.friendReactionsOptions
-            : friendReactionsOptions // ignore: cast_nullable_to_non_nullable
-                  as FriendReactionsOptions?,
-        idAround: freezed == idAround
-            ? _self.idAround
-            : idAround // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        interestWeights: freezed == interestWeights
-            ? _self.interestWeights
-            : interestWeights // ignore: cast_nullable_to_non_nullable
-                  as Map<String, double>?,
-        limit: freezed == limit
-            ? _self.limit
-            : limit // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        memberPagination: freezed == memberPagination
-            ? _self.memberPagination
-            : memberPagination // ignore: cast_nullable_to_non_nullable
-                  as PagerRequest?,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        overwriteInterestWeights: freezed == overwriteInterestWeights
-            ? _self.overwriteInterestWeights
-            : overwriteInterestWeights // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        view: freezed == view
-            ? _self.view
-            : view // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        watch: freezed == watch
-            ? _self.watch
-            : watch // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
+    return 'GetOrCreateFeedRequest(data: $data, discardActors: $discardActors, enrichmentOptions: $enrichmentOptions, externalRanking: $externalRanking, filter: $filter, followersPagination: $followersPagination, followingPagination: $followingPagination, friendReactionsOptions: $friendReactionsOptions, idAround: $idAround, interestWeights: $interestWeights, limit: $limit, memberPagination: $memberPagination, next: $next, overwriteInterestWeights: $overwriteInterestWeights, prev: $prev, skipFeedCreation: $skipFeedCreation, view: $view, viewerLocation: $viewerLocation, watch: $watch)';
   }
 }

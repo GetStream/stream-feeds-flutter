@@ -16,16 +16,8 @@ mixin _$AIImageConfig {
   bool? get async;
   bool get enabled;
   List<OCRRule> get ocrRules;
+  List<BodyguardRule>? get ocrSeverityRules;
   List<AWSRekognitionRule> get rules;
-
-  /// Create a copy of AIImageConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AIImageConfigCopyWith<AIImageConfig> get copyWith => _$AIImageConfigCopyWithImpl<AIImageConfig>(
-    this as AIImageConfig,
-    _$identity,
-  );
 
   @override
   bool operator ==(Object other) {
@@ -35,6 +27,10 @@ mixin _$AIImageConfig {
             (identical(other.async, async) || other.async == async) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
             const DeepCollectionEquality().equals(other.ocrRules, ocrRules) &&
+            const DeepCollectionEquality().equals(
+              other.ocrSeverityRules,
+              ocrSeverityRules,
+            ) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
 
@@ -44,66 +40,12 @@ mixin _$AIImageConfig {
     async,
     enabled,
     const DeepCollectionEquality().hash(ocrRules),
+    const DeepCollectionEquality().hash(ocrSeverityRules),
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIImageConfig(async: $async, enabled: $enabled, ocrRules: $ocrRules, rules: $rules)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AIImageConfigCopyWith<$Res> {
-  factory $AIImageConfigCopyWith(
-    AIImageConfig value,
-    $Res Function(AIImageConfig) _then,
-  ) = _$AIImageConfigCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? async,
-    bool enabled,
-    List<OCRRule> ocrRules,
-    List<AWSRekognitionRule> rules,
-  });
-}
-
-/// @nodoc
-class _$AIImageConfigCopyWithImpl<$Res> implements $AIImageConfigCopyWith<$Res> {
-  _$AIImageConfigCopyWithImpl(this._self, this._then);
-
-  final AIImageConfig _self;
-  final $Res Function(AIImageConfig) _then;
-
-  /// Create a copy of AIImageConfig
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? async = freezed,
-    Object? enabled = null,
-    Object? ocrRules = null,
-    Object? rules = null,
-  }) {
-    return _then(
-      AIImageConfig(
-        async: freezed == async
-            ? _self.async
-            : async // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        enabled: null == enabled
-            ? _self.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        ocrRules: null == ocrRules
-            ? _self.ocrRules
-            : ocrRules // ignore: cast_nullable_to_non_nullable
-                  as List<OCRRule>,
-        rules: null == rules
-            ? _self.rules
-            : rules // ignore: cast_nullable_to_non_nullable
-                  as List<AWSRekognitionRule>,
-      ),
-    );
+    return 'AIImageConfig(async: $async, enabled: $enabled, ocrRules: $ocrRules, ocrSeverityRules: $ocrSeverityRules, rules: $rules)';
   }
 }

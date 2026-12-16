@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$TranslateActivityRequest {
   String get language;
 
-  /// Create a copy of TranslateActivityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TranslateActivityRequestCopyWith<TranslateActivityRequest> get copyWith =>
-      _$TranslateActivityRequestCopyWithImpl<TranslateActivityRequest>(
-        this as TranslateActivityRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$TranslateActivityRequest {
   @override
   String toString() {
     return 'TranslateActivityRequest(language: $language)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $TranslateActivityRequestCopyWith<$Res> {
-  factory $TranslateActivityRequestCopyWith(
-    TranslateActivityRequest value,
-    $Res Function(TranslateActivityRequest) _then,
-  ) = _$TranslateActivityRequestCopyWithImpl;
-  @useResult
-  $Res call({String language});
-}
-
-/// @nodoc
-class _$TranslateActivityRequestCopyWithImpl<$Res> implements $TranslateActivityRequestCopyWith<$Res> {
-  _$TranslateActivityRequestCopyWithImpl(this._self, this._then);
-
-  final TranslateActivityRequest _self;
-  final $Res Function(TranslateActivityRequest) _then;
-
-  /// Create a copy of TranslateActivityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? language = null}) {
-    return _then(
-      TranslateActivityRequest(
-        language: null == language
-            ? _self.language
-            : language // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

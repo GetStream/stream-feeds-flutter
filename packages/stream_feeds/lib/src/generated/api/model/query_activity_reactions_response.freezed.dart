@@ -18,16 +18,6 @@ mixin _$QueryActivityReactionsResponse {
   String? get prev;
   List<FeedsReactionResponse> get reactions;
 
-  /// Create a copy of QueryActivityReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryActivityReactionsResponseCopyWith<QueryActivityReactionsResponse> get copyWith =>
-      _$QueryActivityReactionsResponseCopyWithImpl<QueryActivityReactionsResponse>(
-        this as QueryActivityReactionsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,60 +41,5 @@ mixin _$QueryActivityReactionsResponse {
   @override
   String toString() {
     return 'QueryActivityReactionsResponse(duration: $duration, next: $next, prev: $prev, reactions: $reactions)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryActivityReactionsResponseCopyWith<$Res> {
-  factory $QueryActivityReactionsResponseCopyWith(
-    QueryActivityReactionsResponse value,
-    $Res Function(QueryActivityReactionsResponse) _then,
-  ) = _$QueryActivityReactionsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    String? next,
-    String? prev,
-    List<FeedsReactionResponse> reactions,
-  });
-}
-
-/// @nodoc
-class _$QueryActivityReactionsResponseCopyWithImpl<$Res> implements $QueryActivityReactionsResponseCopyWith<$Res> {
-  _$QueryActivityReactionsResponseCopyWithImpl(this._self, this._then);
-
-  final QueryActivityReactionsResponse _self;
-  final $Res Function(QueryActivityReactionsResponse) _then;
-
-  /// Create a copy of QueryActivityReactionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? reactions = null,
-  }) {
-    return _then(
-      QueryActivityReactionsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reactions: null == reactions
-            ? _self.reactions
-            : reactions // ignore: cast_nullable_to_non_nullable
-                  as List<FeedsReactionResponse>,
-      ),
-    );
   }
 }

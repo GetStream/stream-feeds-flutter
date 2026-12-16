@@ -16,16 +16,7 @@ mixin _$AddActivityResponse {
   ActivityResponse get activity;
   String get duration;
   int? get mentionNotificationsCreated;
-
-  /// Create a copy of AddActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddActivityResponseCopyWith<AddActivityResponse> get copyWith =>
-      _$AddActivityResponseCopyWithImpl<AddActivityResponse>(
-        this as AddActivityResponse,
-        _$identity,
-      );
+  List<String>? get skippedExisting;
 
   @override
   bool operator ==(Object other) {
@@ -38,63 +29,24 @@ mixin _$AddActivityResponse {
                   other.mentionNotificationsCreated,
                   mentionNotificationsCreated,
                 ) ||
-                other.mentionNotificationsCreated == mentionNotificationsCreated));
+                other.mentionNotificationsCreated == mentionNotificationsCreated) &&
+            const DeepCollectionEquality().equals(
+              other.skippedExisting,
+              skippedExisting,
+            ));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, activity, duration, mentionNotificationsCreated);
+  int get hashCode => Object.hash(
+    runtimeType,
+    activity,
+    duration,
+    mentionNotificationsCreated,
+    const DeepCollectionEquality().hash(skippedExisting),
+  );
 
   @override
   String toString() {
-    return 'AddActivityResponse(activity: $activity, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddActivityResponseCopyWith<$Res> {
-  factory $AddActivityResponseCopyWith(
-    AddActivityResponse value,
-    $Res Function(AddActivityResponse) _then,
-  ) = _$AddActivityResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    ActivityResponse activity,
-    String duration,
-    int? mentionNotificationsCreated,
-  });
-}
-
-/// @nodoc
-class _$AddActivityResponseCopyWithImpl<$Res> implements $AddActivityResponseCopyWith<$Res> {
-  _$AddActivityResponseCopyWithImpl(this._self, this._then);
-
-  final AddActivityResponse _self;
-  final $Res Function(AddActivityResponse) _then;
-
-  /// Create a copy of AddActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activity = null,
-    Object? duration = null,
-    Object? mentionNotificationsCreated = freezed,
-  }) {
-    return _then(
-      AddActivityResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        mentionNotificationsCreated: freezed == mentionNotificationsCreated
-            ? _self.mentionNotificationsCreated
-            : mentionNotificationsCreated // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
+    return 'AddActivityResponse(activity: $activity, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated, skippedExisting: $skippedExisting)';
   }
 }

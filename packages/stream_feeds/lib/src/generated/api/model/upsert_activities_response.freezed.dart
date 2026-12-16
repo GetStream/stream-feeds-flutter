@@ -16,16 +16,7 @@ mixin _$UpsertActivitiesResponse {
   List<ActivityResponse> get activities;
   String get duration;
   int? get mentionNotificationsCreated;
-
-  /// Create a copy of UpsertActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpsertActivitiesResponseCopyWith<UpsertActivitiesResponse> get copyWith =>
-      _$UpsertActivitiesResponseCopyWithImpl<UpsertActivitiesResponse>(
-        this as UpsertActivitiesResponse,
-        _$identity,
-      );
+  List<String>? get skippedExisting;
 
   @override
   bool operator ==(Object other) {
@@ -41,7 +32,11 @@ mixin _$UpsertActivitiesResponse {
                   other.mentionNotificationsCreated,
                   mentionNotificationsCreated,
                 ) ||
-                other.mentionNotificationsCreated == mentionNotificationsCreated));
+                other.mentionNotificationsCreated == mentionNotificationsCreated) &&
+            const DeepCollectionEquality().equals(
+              other.skippedExisting,
+              skippedExisting,
+            ));
   }
 
   @override
@@ -50,59 +45,11 @@ mixin _$UpsertActivitiesResponse {
     const DeepCollectionEquality().hash(activities),
     duration,
     mentionNotificationsCreated,
+    const DeepCollectionEquality().hash(skippedExisting),
   );
 
   @override
   String toString() {
-    return 'UpsertActivitiesResponse(activities: $activities, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpsertActivitiesResponseCopyWith<$Res> {
-  factory $UpsertActivitiesResponseCopyWith(
-    UpsertActivitiesResponse value,
-    $Res Function(UpsertActivitiesResponse) _then,
-  ) = _$UpsertActivitiesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    List<ActivityResponse> activities,
-    String duration,
-    int? mentionNotificationsCreated,
-  });
-}
-
-/// @nodoc
-class _$UpsertActivitiesResponseCopyWithImpl<$Res> implements $UpsertActivitiesResponseCopyWith<$Res> {
-  _$UpsertActivitiesResponseCopyWithImpl(this._self, this._then);
-
-  final UpsertActivitiesResponse _self;
-  final $Res Function(UpsertActivitiesResponse) _then;
-
-  /// Create a copy of UpsertActivitiesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activities = null,
-    Object? duration = null,
-    Object? mentionNotificationsCreated = freezed,
-  }) {
-    return _then(
-      UpsertActivitiesResponse(
-        activities: null == activities
-            ? _self.activities
-            : activities // ignore: cast_nullable_to_non_nullable
-                  as List<ActivityResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        mentionNotificationsCreated: freezed == mentionNotificationsCreated
-            ? _self.mentionNotificationsCreated
-            : mentionNotificationsCreated // ignore: cast_nullable_to_non_nullable
-                  as int?,
-      ),
-    );
+    return 'UpsertActivitiesResponse(activities: $activities, duration: $duration, mentionNotificationsCreated: $mentionNotificationsCreated, skippedExisting: $skippedExisting)';
   }
 }

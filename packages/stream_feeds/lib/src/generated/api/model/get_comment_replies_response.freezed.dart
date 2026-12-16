@@ -19,16 +19,6 @@ mixin _$GetCommentRepliesResponse {
   String? get prev;
   String get sort;
 
-  /// Create a copy of GetCommentRepliesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetCommentRepliesResponseCopyWith<GetCommentRepliesResponse> get copyWith =>
-      _$GetCommentRepliesResponseCopyWithImpl<GetCommentRepliesResponse>(
-        this as GetCommentRepliesResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,66 +44,5 @@ mixin _$GetCommentRepliesResponse {
   @override
   String toString() {
     return 'GetCommentRepliesResponse(comments: $comments, duration: $duration, next: $next, prev: $prev, sort: $sort)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetCommentRepliesResponseCopyWith<$Res> {
-  factory $GetCommentRepliesResponseCopyWith(
-    GetCommentRepliesResponse value,
-    $Res Function(GetCommentRepliesResponse) _then,
-  ) = _$GetCommentRepliesResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    List<ThreadedCommentResponse> comments,
-    String duration,
-    String? next,
-    String? prev,
-    String sort,
-  });
-}
-
-/// @nodoc
-class _$GetCommentRepliesResponseCopyWithImpl<$Res> implements $GetCommentRepliesResponseCopyWith<$Res> {
-  _$GetCommentRepliesResponseCopyWithImpl(this._self, this._then);
-
-  final GetCommentRepliesResponse _self;
-  final $Res Function(GetCommentRepliesResponse) _then;
-
-  /// Create a copy of GetCommentRepliesResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? comments = null,
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-    Object? sort = null,
-  }) {
-    return _then(
-      GetCommentRepliesResponse(
-        comments: null == comments
-            ? _self.comments
-            : comments // ignore: cast_nullable_to_non_nullable
-                  as List<ThreadedCommentResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        sort: null == sort
-            ? _self.sort
-            : sort // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

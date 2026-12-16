@@ -17,15 +17,6 @@ mixin _$UnfollowPair {
   String get source;
   String get target;
 
-  /// Create a copy of UnfollowPair
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UnfollowPairCopyWith<UnfollowPair> get copyWith => _$UnfollowPairCopyWithImpl<UnfollowPair>(
-    this as UnfollowPair,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -42,50 +33,5 @@ mixin _$UnfollowPair {
   @override
   String toString() {
     return 'UnfollowPair(keepHistory: $keepHistory, source: $source, target: $target)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UnfollowPairCopyWith<$Res> {
-  factory $UnfollowPairCopyWith(
-    UnfollowPair value,
-    $Res Function(UnfollowPair) _then,
-  ) = _$UnfollowPairCopyWithImpl;
-  @useResult
-  $Res call({bool? keepHistory, String source, String target});
-}
-
-/// @nodoc
-class _$UnfollowPairCopyWithImpl<$Res> implements $UnfollowPairCopyWith<$Res> {
-  _$UnfollowPairCopyWithImpl(this._self, this._then);
-
-  final UnfollowPair _self;
-  final $Res Function(UnfollowPair) _then;
-
-  /// Create a copy of UnfollowPair
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? keepHistory = freezed,
-    Object? source = null,
-    Object? target = null,
-  }) {
-    return _then(
-      UnfollowPair(
-        keepHistory: freezed == keepHistory
-            ? _self.keepHistory
-            : keepHistory // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        source: null == source
-            ? _self.source
-            : source // ignore: cast_nullable_to_non_nullable
-                  as String,
-        target: null == target
-            ? _self.target
-            : target // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

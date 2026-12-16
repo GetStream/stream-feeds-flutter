@@ -16,16 +16,6 @@ mixin _$TranslateActivityResponse {
   ActivityResponse get activity;
   String get duration;
 
-  /// Create a copy of TranslateActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TranslateActivityResponseCopyWith<TranslateActivityResponse> get copyWith =>
-      _$TranslateActivityResponseCopyWithImpl<TranslateActivityResponse>(
-        this as TranslateActivityResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$TranslateActivityResponse {
   @override
   String toString() {
     return 'TranslateActivityResponse(activity: $activity, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $TranslateActivityResponseCopyWith<$Res> {
-  factory $TranslateActivityResponseCopyWith(
-    TranslateActivityResponse value,
-    $Res Function(TranslateActivityResponse) _then,
-  ) = _$TranslateActivityResponseCopyWithImpl;
-  @useResult
-  $Res call({ActivityResponse activity, String duration});
-}
-
-/// @nodoc
-class _$TranslateActivityResponseCopyWithImpl<$Res> implements $TranslateActivityResponseCopyWith<$Res> {
-  _$TranslateActivityResponseCopyWithImpl(this._self, this._then);
-
-  final TranslateActivityResponse _self;
-  final $Res Function(TranslateActivityResponse) _then;
-
-  /// Create a copy of TranslateActivityResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? activity = null, Object? duration = null}) {
-    return _then(
-      TranslateActivityResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

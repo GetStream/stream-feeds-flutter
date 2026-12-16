@@ -16,16 +16,6 @@ mixin _$NotificationContext {
   NotificationTarget? get target;
   NotificationTrigger? get trigger;
 
-  /// Create a copy of NotificationContext
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $NotificationContextCopyWith<NotificationContext> get copyWith =>
-      _$NotificationContextCopyWithImpl<NotificationContext>(
-        this as NotificationContext,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -41,42 +31,5 @@ mixin _$NotificationContext {
   @override
   String toString() {
     return 'NotificationContext(target: $target, trigger: $trigger)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $NotificationContextCopyWith<$Res> {
-  factory $NotificationContextCopyWith(
-    NotificationContext value,
-    $Res Function(NotificationContext) _then,
-  ) = _$NotificationContextCopyWithImpl;
-  @useResult
-  $Res call({NotificationTarget? target, NotificationTrigger? trigger});
-}
-
-/// @nodoc
-class _$NotificationContextCopyWithImpl<$Res> implements $NotificationContextCopyWith<$Res> {
-  _$NotificationContextCopyWithImpl(this._self, this._then);
-
-  final NotificationContext _self;
-  final $Res Function(NotificationContext) _then;
-
-  /// Create a copy of NotificationContext
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? target = freezed, Object? trigger = freezed}) {
-    return _then(
-      NotificationContext(
-        target: freezed == target
-            ? _self.target
-            : target // ignore: cast_nullable_to_non_nullable
-                  as NotificationTarget?,
-        trigger: freezed == trigger
-            ? _self.trigger
-            : trigger // ignore: cast_nullable_to_non_nullable
-                  as NotificationTrigger?,
-      ),
-    );
   }
 }

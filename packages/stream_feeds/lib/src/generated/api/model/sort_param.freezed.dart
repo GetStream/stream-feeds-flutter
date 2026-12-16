@@ -17,12 +17,6 @@ mixin _$SortParam {
   String get field;
   String get type;
 
-  /// Create a copy of SortParam
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $SortParamCopyWith<SortParam> get copyWith => _$SortParamCopyWithImpl<SortParam>(this as SortParam, _$identity);
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,47 +33,5 @@ mixin _$SortParam {
   @override
   String toString() {
     return 'SortParam(direction: $direction, field: $field, type: $type)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $SortParamCopyWith<$Res> {
-  factory $SortParamCopyWith(SortParam value, $Res Function(SortParam) _then) = _$SortParamCopyWithImpl;
-  @useResult
-  $Res call({int direction, String field, String type});
-}
-
-/// @nodoc
-class _$SortParamCopyWithImpl<$Res> implements $SortParamCopyWith<$Res> {
-  _$SortParamCopyWithImpl(this._self, this._then);
-
-  final SortParam _self;
-  final $Res Function(SortParam) _then;
-
-  /// Create a copy of SortParam
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? direction = null,
-    Object? field = null,
-    Object? type = null,
-  }) {
-    return _then(
-      SortParam(
-        direction: null == direction
-            ? _self.direction
-            : direction // ignore: cast_nullable_to_non_nullable
-                  as int,
-        field: null == field
-            ? _self.field
-            : field // ignore: cast_nullable_to_non_nullable
-                  as String,
-        type: null == type
-            ? _self.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

@@ -18,16 +18,6 @@ mixin _$QueryBookmarkFoldersResponse {
   String? get next;
   String? get prev;
 
-  /// Create a copy of QueryBookmarkFoldersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryBookmarkFoldersResponseCopyWith<QueryBookmarkFoldersResponse> get copyWith =>
-      _$QueryBookmarkFoldersResponseCopyWithImpl<QueryBookmarkFoldersResponse>(
-        this as QueryBookmarkFoldersResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$QueryBookmarkFoldersResponse {
   @override
   String toString() {
     return 'QueryBookmarkFoldersResponse(bookmarkFolders: $bookmarkFolders, duration: $duration, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryBookmarkFoldersResponseCopyWith<$Res> {
-  factory $QueryBookmarkFoldersResponseCopyWith(
-    QueryBookmarkFoldersResponse value,
-    $Res Function(QueryBookmarkFoldersResponse) _then,
-  ) = _$QueryBookmarkFoldersResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    List<BookmarkFolderResponse> bookmarkFolders,
-    String duration,
-    String? next,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryBookmarkFoldersResponseCopyWithImpl<$Res> implements $QueryBookmarkFoldersResponseCopyWith<$Res> {
-  _$QueryBookmarkFoldersResponseCopyWithImpl(this._self, this._then);
-
-  final QueryBookmarkFoldersResponse _self;
-  final $Res Function(QueryBookmarkFoldersResponse) _then;
-
-  /// Create a copy of QueryBookmarkFoldersResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? bookmarkFolders = null,
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryBookmarkFoldersResponse(
-        bookmarkFolders: null == bookmarkFolders
-            ? _self.bookmarkFolders
-            : bookmarkFolders // ignore: cast_nullable_to_non_nullable
-                  as List<BookmarkFolderResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

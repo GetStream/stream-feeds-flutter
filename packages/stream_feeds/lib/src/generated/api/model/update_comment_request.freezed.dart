@@ -22,16 +22,6 @@ mixin _$UpdateCommentRequest {
   bool? get skipEnrichUrl;
   bool? get skipPush;
 
-  /// Create a copy of UpdateCommentRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateCommentRequestCopyWith<UpdateCommentRequest> get copyWith =>
-      _$UpdateCommentRequestCopyWithImpl<UpdateCommentRequest>(
-        this as UpdateCommentRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -77,84 +67,5 @@ mixin _$UpdateCommentRequest {
   @override
   String toString() {
     return 'UpdateCommentRequest(attachments: $attachments, comment: $comment, copyCustomToNotification: $copyCustomToNotification, custom: $custom, handleMentionNotifications: $handleMentionNotifications, mentionedUserIds: $mentionedUserIds, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateCommentRequestCopyWith<$Res> {
-  factory $UpdateCommentRequestCopyWith(
-    UpdateCommentRequest value,
-    $Res Function(UpdateCommentRequest) _then,
-  ) = _$UpdateCommentRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    List<Attachment>? attachments,
-    String? comment,
-    bool? copyCustomToNotification,
-    Map<String, Object?>? custom,
-    bool? handleMentionNotifications,
-    List<String>? mentionedUserIds,
-    bool? skipEnrichUrl,
-    bool? skipPush,
-  });
-}
-
-/// @nodoc
-class _$UpdateCommentRequestCopyWithImpl<$Res> implements $UpdateCommentRequestCopyWith<$Res> {
-  _$UpdateCommentRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateCommentRequest _self;
-  final $Res Function(UpdateCommentRequest) _then;
-
-  /// Create a copy of UpdateCommentRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? attachments = freezed,
-    Object? comment = freezed,
-    Object? copyCustomToNotification = freezed,
-    Object? custom = freezed,
-    Object? handleMentionNotifications = freezed,
-    Object? mentionedUserIds = freezed,
-    Object? skipEnrichUrl = freezed,
-    Object? skipPush = freezed,
-  }) {
-    return _then(
-      UpdateCommentRequest(
-        attachments: freezed == attachments
-            ? _self.attachments
-            : attachments // ignore: cast_nullable_to_non_nullable
-                  as List<Attachment>?,
-        comment: freezed == comment
-            ? _self.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        copyCustomToNotification: freezed == copyCustomToNotification
-            ? _self.copyCustomToNotification
-            : copyCustomToNotification // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
-        handleMentionNotifications: freezed == handleMentionNotifications
-            ? _self.handleMentionNotifications
-            : handleMentionNotifications // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        mentionedUserIds: freezed == mentionedUserIds
-            ? _self.mentionedUserIds
-            : mentionedUserIds // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        skipEnrichUrl: freezed == skipEnrichUrl
-            ? _self.skipEnrichUrl
-            : skipEnrichUrl // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        skipPush: freezed == skipPush
-            ? _self.skipPush
-            : skipPush // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
   }
 }

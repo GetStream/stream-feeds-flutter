@@ -15,16 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$TranslateCommentRequest {
   String get language;
 
-  /// Create a copy of TranslateCommentRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TranslateCommentRequestCopyWith<TranslateCommentRequest> get copyWith =>
-      _$TranslateCommentRequestCopyWithImpl<TranslateCommentRequest>(
-        this as TranslateCommentRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -39,38 +29,5 @@ mixin _$TranslateCommentRequest {
   @override
   String toString() {
     return 'TranslateCommentRequest(language: $language)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $TranslateCommentRequestCopyWith<$Res> {
-  factory $TranslateCommentRequestCopyWith(
-    TranslateCommentRequest value,
-    $Res Function(TranslateCommentRequest) _then,
-  ) = _$TranslateCommentRequestCopyWithImpl;
-  @useResult
-  $Res call({String language});
-}
-
-/// @nodoc
-class _$TranslateCommentRequestCopyWithImpl<$Res> implements $TranslateCommentRequestCopyWith<$Res> {
-  _$TranslateCommentRequestCopyWithImpl(this._self, this._then);
-
-  final TranslateCommentRequest _self;
-  final $Res Function(TranslateCommentRequest) _then;
-
-  /// Create a copy of TranslateCommentRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? language = null}) {
-    return _then(
-      TranslateCommentRequest(
-        language: null == language
-            ? _self.language
-            : language // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

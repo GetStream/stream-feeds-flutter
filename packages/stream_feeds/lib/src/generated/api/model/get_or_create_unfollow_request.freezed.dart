@@ -19,16 +19,6 @@ mixin _$GetOrCreateUnfollowRequest {
   String get source;
   String get target;
 
-  /// Create a copy of GetOrCreateUnfollowRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $GetOrCreateUnfollowRequestCopyWith<GetOrCreateUnfollowRequest> get copyWith =>
-      _$GetOrCreateUnfollowRequestCopyWithImpl<GetOrCreateUnfollowRequest>(
-        this as GetOrCreateUnfollowRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -58,66 +48,5 @@ mixin _$GetOrCreateUnfollowRequest {
   @override
   String toString() {
     return 'GetOrCreateUnfollowRequest(deleteNotificationActivity: $deleteNotificationActivity, enrichOwnFields: $enrichOwnFields, keepHistory: $keepHistory, source: $source, target: $target)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $GetOrCreateUnfollowRequestCopyWith<$Res> {
-  factory $GetOrCreateUnfollowRequestCopyWith(
-    GetOrCreateUnfollowRequest value,
-    $Res Function(GetOrCreateUnfollowRequest) _then,
-  ) = _$GetOrCreateUnfollowRequestCopyWithImpl;
-  @useResult
-  $Res call({
-    bool? deleteNotificationActivity,
-    bool? enrichOwnFields,
-    bool? keepHistory,
-    String source,
-    String target,
-  });
-}
-
-/// @nodoc
-class _$GetOrCreateUnfollowRequestCopyWithImpl<$Res> implements $GetOrCreateUnfollowRequestCopyWith<$Res> {
-  _$GetOrCreateUnfollowRequestCopyWithImpl(this._self, this._then);
-
-  final GetOrCreateUnfollowRequest _self;
-  final $Res Function(GetOrCreateUnfollowRequest) _then;
-
-  /// Create a copy of GetOrCreateUnfollowRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? deleteNotificationActivity = freezed,
-    Object? enrichOwnFields = freezed,
-    Object? keepHistory = freezed,
-    Object? source = null,
-    Object? target = null,
-  }) {
-    return _then(
-      GetOrCreateUnfollowRequest(
-        deleteNotificationActivity: freezed == deleteNotificationActivity
-            ? _self.deleteNotificationActivity
-            : deleteNotificationActivity // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        enrichOwnFields: freezed == enrichOwnFields
-            ? _self.enrichOwnFields
-            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        keepHistory: freezed == keepHistory
-            ? _self.keepHistory
-            : keepHistory // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        source: null == source
-            ? _self.source
-            : source // ignore: cast_nullable_to_non_nullable
-                  as String,
-        target: null == target
-            ? _self.target
-            : target // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

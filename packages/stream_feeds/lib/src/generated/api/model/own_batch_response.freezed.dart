@@ -16,15 +16,6 @@ mixin _$OwnBatchResponse {
   Map<String, FeedOwnData> get data;
   String get duration;
 
-  /// Create a copy of OwnBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $OwnBatchResponseCopyWith<OwnBatchResponse> get copyWith => _$OwnBatchResponseCopyWithImpl<OwnBatchResponse>(
-    this as OwnBatchResponse,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -44,42 +35,5 @@ mixin _$OwnBatchResponse {
   @override
   String toString() {
     return 'OwnBatchResponse(data: $data, duration: $duration)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $OwnBatchResponseCopyWith<$Res> {
-  factory $OwnBatchResponseCopyWith(
-    OwnBatchResponse value,
-    $Res Function(OwnBatchResponse) _then,
-  ) = _$OwnBatchResponseCopyWithImpl;
-  @useResult
-  $Res call({Map<String, FeedOwnData> data, String duration});
-}
-
-/// @nodoc
-class _$OwnBatchResponseCopyWithImpl<$Res> implements $OwnBatchResponseCopyWith<$Res> {
-  _$OwnBatchResponseCopyWithImpl(this._self, this._then);
-
-  final OwnBatchResponse _self;
-  final $Res Function(OwnBatchResponse) _then;
-
-  /// Create a copy of OwnBatchResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? data = null, Object? duration = null}) {
-    return _then(
-      OwnBatchResponse(
-        data: null == data
-            ? _self.data
-            : data // ignore: cast_nullable_to_non_nullable
-                  as Map<String, FeedOwnData>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

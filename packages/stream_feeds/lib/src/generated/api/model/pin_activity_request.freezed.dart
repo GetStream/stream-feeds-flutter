@@ -15,15 +15,6 @@ T _$identity<T>(T value) => value;
 mixin _$PinActivityRequest {
   bool? get enrichOwnFields;
 
-  /// Create a copy of PinActivityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $PinActivityRequestCopyWith<PinActivityRequest> get copyWith => _$PinActivityRequestCopyWithImpl<PinActivityRequest>(
-    this as PinActivityRequest,
-    _$identity,
-  );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -38,38 +29,5 @@ mixin _$PinActivityRequest {
   @override
   String toString() {
     return 'PinActivityRequest(enrichOwnFields: $enrichOwnFields)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $PinActivityRequestCopyWith<$Res> {
-  factory $PinActivityRequestCopyWith(
-    PinActivityRequest value,
-    $Res Function(PinActivityRequest) _then,
-  ) = _$PinActivityRequestCopyWithImpl;
-  @useResult
-  $Res call({bool? enrichOwnFields});
-}
-
-/// @nodoc
-class _$PinActivityRequestCopyWithImpl<$Res> implements $PinActivityRequestCopyWith<$Res> {
-  _$PinActivityRequestCopyWithImpl(this._self, this._then);
-
-  final PinActivityRequest _self;
-  final $Res Function(PinActivityRequest) _then;
-
-  /// Create a copy of PinActivityRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? enrichOwnFields = freezed}) {
-    return _then(
-      PinActivityRequest(
-        enrichOwnFields: freezed == enrichOwnFields
-            ? _self.enrichOwnFields
-            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
   }
 }

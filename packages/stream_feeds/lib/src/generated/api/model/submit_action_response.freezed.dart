@@ -17,16 +17,7 @@ mixin _$SubmitActionResponse {
   String? get autoRestoreWarning;
   String get duration;
   ReviewQueueItemResponse? get item;
-
-  /// Create a copy of SubmitActionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $SubmitActionResponseCopyWith<SubmitActionResponse> get copyWith =>
-      _$SubmitActionResponseCopyWithImpl<SubmitActionResponse>(
-        this as SubmitActionResponse,
-        _$identity,
-      );
+  String? get itemId;
 
   @override
   bool operator ==(Object other) {
@@ -37,69 +28,22 @@ mixin _$SubmitActionResponse {
             (identical(other.autoRestoreWarning, autoRestoreWarning) ||
                 other.autoRestoreWarning == autoRestoreWarning) &&
             (identical(other.duration, duration) || other.duration == duration) &&
-            (identical(other.item, item) || other.item == item));
+            (identical(other.item, item) || other.item == item) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, appealItem, autoRestoreWarning, duration, item);
+  int get hashCode => Object.hash(
+    runtimeType,
+    appealItem,
+    autoRestoreWarning,
+    duration,
+    item,
+    itemId,
+  );
 
   @override
   String toString() {
-    return 'SubmitActionResponse(appealItem: $appealItem, autoRestoreWarning: $autoRestoreWarning, duration: $duration, item: $item)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $SubmitActionResponseCopyWith<$Res> {
-  factory $SubmitActionResponseCopyWith(
-    SubmitActionResponse value,
-    $Res Function(SubmitActionResponse) _then,
-  ) = _$SubmitActionResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    AppealItemResponse? appealItem,
-    String? autoRestoreWarning,
-    String duration,
-    ReviewQueueItemResponse? item,
-  });
-}
-
-/// @nodoc
-class _$SubmitActionResponseCopyWithImpl<$Res> implements $SubmitActionResponseCopyWith<$Res> {
-  _$SubmitActionResponseCopyWithImpl(this._self, this._then);
-
-  final SubmitActionResponse _self;
-  final $Res Function(SubmitActionResponse) _then;
-
-  /// Create a copy of SubmitActionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? appealItem = freezed,
-    Object? autoRestoreWarning = freezed,
-    Object? duration = null,
-    Object? item = freezed,
-  }) {
-    return _then(
-      SubmitActionResponse(
-        appealItem: freezed == appealItem
-            ? _self.appealItem
-            : appealItem // ignore: cast_nullable_to_non_nullable
-                  as AppealItemResponse?,
-        autoRestoreWarning: freezed == autoRestoreWarning
-            ? _self.autoRestoreWarning
-            : autoRestoreWarning // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        item: freezed == item
-            ? _self.item
-            : item // ignore: cast_nullable_to_non_nullable
-                  as ReviewQueueItemResponse?,
-      ),
-    );
+    return 'SubmitActionResponse(appealItem: $appealItem, autoRestoreWarning: $autoRestoreWarning, duration: $duration, item: $item, itemId: $itemId)';
   }
 }

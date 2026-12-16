@@ -24,16 +24,6 @@ mixin _$AddReactionResponse {
   FeedsReactionResponse get reaction;
   ActivityResponse? get referenceActivity;
 
-  /// Create a copy of AddReactionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AddReactionResponseCopyWith<AddReactionResponse> get copyWith =>
-      _$AddReactionResponseCopyWithImpl<AddReactionResponse>(
-        this as AddReactionResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -73,96 +63,5 @@ mixin _$AddReactionResponse {
   @override
   String toString() {
     return 'AddReactionResponse(activity: $activity, counterDelta: $counterDelta, duration: $duration, notificationAccepted: $notificationAccepted, notificationCreated: $notificationCreated, notificationTaskId: $notificationTaskId, outcome: $outcome, previousReactionType: $previousReactionType, reaction: $reaction, referenceActivity: $referenceActivity)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AddReactionResponseCopyWith<$Res> {
-  factory $AddReactionResponseCopyWith(
-    AddReactionResponse value,
-    $Res Function(AddReactionResponse) _then,
-  ) = _$AddReactionResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    ActivityResponse activity,
-    int counterDelta,
-    String duration,
-    bool? notificationAccepted,
-    bool? notificationCreated,
-    String? notificationTaskId,
-    String outcome,
-    String? previousReactionType,
-    FeedsReactionResponse reaction,
-    ActivityResponse? referenceActivity,
-  });
-}
-
-/// @nodoc
-class _$AddReactionResponseCopyWithImpl<$Res> implements $AddReactionResponseCopyWith<$Res> {
-  _$AddReactionResponseCopyWithImpl(this._self, this._then);
-
-  final AddReactionResponse _self;
-  final $Res Function(AddReactionResponse) _then;
-
-  /// Create a copy of AddReactionResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? activity = null,
-    Object? counterDelta = null,
-    Object? duration = null,
-    Object? notificationAccepted = freezed,
-    Object? notificationCreated = freezed,
-    Object? notificationTaskId = freezed,
-    Object? outcome = null,
-    Object? previousReactionType = freezed,
-    Object? reaction = null,
-    Object? referenceActivity = freezed,
-  }) {
-    return _then(
-      AddReactionResponse(
-        activity: null == activity
-            ? _self.activity
-            : activity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse,
-        counterDelta: null == counterDelta
-            ? _self.counterDelta
-            : counterDelta // ignore: cast_nullable_to_non_nullable
-                  as int,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        notificationAccepted: freezed == notificationAccepted
-            ? _self.notificationAccepted
-            : notificationAccepted // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        notificationCreated: freezed == notificationCreated
-            ? _self.notificationCreated
-            : notificationCreated // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        notificationTaskId: freezed == notificationTaskId
-            ? _self.notificationTaskId
-            : notificationTaskId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        outcome: null == outcome
-            ? _self.outcome
-            : outcome // ignore: cast_nullable_to_non_nullable
-                  as String,
-        previousReactionType: freezed == previousReactionType
-            ? _self.previousReactionType
-            : previousReactionType // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        reaction: null == reaction
-            ? _self.reaction
-            : reaction // ignore: cast_nullable_to_non_nullable
-                  as FeedsReactionResponse,
-        referenceActivity: freezed == referenceActivity
-            ? _self.referenceActivity
-            : referenceActivity // ignore: cast_nullable_to_non_nullable
-                  as ActivityResponse?,
-      ),
-    );
   }
 }

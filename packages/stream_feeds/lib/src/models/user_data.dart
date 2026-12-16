@@ -24,7 +24,7 @@ class UserData with _$UserData {
     this.lastActive,
     this.name,
     required this.online,
-    this.revokeTokensIssuedBefore,
+    @Deprecated('No longer supported. Always null.') this.revokeTokensIssuedBefore,
     required this.role,
     this.teams = const [],
     required this.updatedAt,
@@ -76,6 +76,7 @@ class UserData with _$UserData {
   final bool online;
 
   /// The date and time before which tokens should be revoked, if applicable.
+  @Deprecated('No longer supported. Always null.')
   @override
   final DateTime? revokeTokensIssuedBefore;
 
@@ -116,7 +117,6 @@ extension UserResponseMapper on UserResponse {
       lastActive: lastActive,
       name: name,
       online: online,
-      revokeTokensIssuedBefore: revokeTokensIssuedBefore,
       role: role,
       teams: teams,
       updatedAt: updatedAt,
@@ -141,7 +141,6 @@ extension FullUserResponseMapper on FullUserResponse {
       lastActive: lastActive,
       name: name,
       online: online,
-      revokeTokensIssuedBefore: revokeTokensIssuedBefore,
       role: role,
       teams: teams,
       updatedAt: updatedAt,

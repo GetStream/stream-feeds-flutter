@@ -18,16 +18,6 @@ mixin _$QueryCollectionsResponse {
   String? get next;
   String? get prev;
 
-  /// Create a copy of QueryCollectionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryCollectionsResponseCopyWith<QueryCollectionsResponse> get copyWith =>
-      _$QueryCollectionsResponseCopyWithImpl<QueryCollectionsResponse>(
-        this as QueryCollectionsResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -54,60 +44,5 @@ mixin _$QueryCollectionsResponse {
   @override
   String toString() {
     return 'QueryCollectionsResponse(collections: $collections, duration: $duration, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryCollectionsResponseCopyWith<$Res> {
-  factory $QueryCollectionsResponseCopyWith(
-    QueryCollectionsResponse value,
-    $Res Function(QueryCollectionsResponse) _then,
-  ) = _$QueryCollectionsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    List<CollectionResponse> collections,
-    String duration,
-    String? next,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryCollectionsResponseCopyWithImpl<$Res> implements $QueryCollectionsResponseCopyWith<$Res> {
-  _$QueryCollectionsResponseCopyWithImpl(this._self, this._then);
-
-  final QueryCollectionsResponse _self;
-  final $Res Function(QueryCollectionsResponse) _then;
-
-  /// Create a copy of QueryCollectionsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? collections = null,
-    Object? duration = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryCollectionsResponse(
-        collections: null == collections
-            ? _self.collections
-            : collections // ignore: cast_nullable_to_non_nullable
-                  as List<CollectionResponse>,
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
   }
 }

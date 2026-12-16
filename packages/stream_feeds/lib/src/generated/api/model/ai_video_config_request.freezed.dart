@@ -14,18 +14,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AIVideoConfigRequest {
   bool? get async;
+  AIAudioConfigRequest? get audioConfig;
   bool? get enabled;
+  KeyframeConfigRequest? get keyframeConfig;
+  List<OCRRule>? get ocrRules;
+  List<BodyguardRule>? get ocrSeverityRules;
   List<AWSRekognitionRule>? get rules;
-
-  /// Create a copy of AIVideoConfigRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $AIVideoConfigRequestCopyWith<AIVideoConfigRequest> get copyWith =>
-      _$AIVideoConfigRequestCopyWithImpl<AIVideoConfigRequest>(
-        this as AIVideoConfigRequest,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -33,7 +27,14 @@ mixin _$AIVideoConfigRequest {
         (other.runtimeType == runtimeType &&
             other is AIVideoConfigRequest &&
             (identical(other.async, async) || other.async == async) &&
+            (identical(other.audioConfig, audioConfig) || other.audioConfig == audioConfig) &&
             (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.keyframeConfig, keyframeConfig) || other.keyframeConfig == keyframeConfig) &&
+            const DeepCollectionEquality().equals(other.ocrRules, ocrRules) &&
+            const DeepCollectionEquality().equals(
+              other.ocrSeverityRules,
+              ocrSeverityRules,
+            ) &&
             const DeepCollectionEquality().equals(other.rules, rules));
   }
 
@@ -41,57 +42,16 @@ mixin _$AIVideoConfigRequest {
   int get hashCode => Object.hash(
     runtimeType,
     async,
+    audioConfig,
     enabled,
+    keyframeConfig,
+    const DeepCollectionEquality().hash(ocrRules),
+    const DeepCollectionEquality().hash(ocrSeverityRules),
     const DeepCollectionEquality().hash(rules),
   );
 
   @override
   String toString() {
-    return 'AIVideoConfigRequest(async: $async, enabled: $enabled, rules: $rules)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $AIVideoConfigRequestCopyWith<$Res> {
-  factory $AIVideoConfigRequestCopyWith(
-    AIVideoConfigRequest value,
-    $Res Function(AIVideoConfigRequest) _then,
-  ) = _$AIVideoConfigRequestCopyWithImpl;
-  @useResult
-  $Res call({bool? async, bool? enabled, List<AWSRekognitionRule>? rules});
-}
-
-/// @nodoc
-class _$AIVideoConfigRequestCopyWithImpl<$Res> implements $AIVideoConfigRequestCopyWith<$Res> {
-  _$AIVideoConfigRequestCopyWithImpl(this._self, this._then);
-
-  final AIVideoConfigRequest _self;
-  final $Res Function(AIVideoConfigRequest) _then;
-
-  /// Create a copy of AIVideoConfigRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? async = freezed,
-    Object? enabled = freezed,
-    Object? rules = freezed,
-  }) {
-    return _then(
-      AIVideoConfigRequest(
-        async: freezed == async
-            ? _self.async
-            : async // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        enabled: freezed == enabled
-            ? _self.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-        rules: freezed == rules
-            ? _self.rules
-            : rules // ignore: cast_nullable_to_non_nullable
-                  as List<AWSRekognitionRule>?,
-      ),
-    );
+    return 'AIVideoConfigRequest(async: $async, audioConfig: $audioConfig, enabled: $enabled, keyframeConfig: $keyframeConfig, ocrRules: $ocrRules, ocrSeverityRules: $ocrSeverityRules, rules: $rules)';
   }
 }

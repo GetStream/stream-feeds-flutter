@@ -13,17 +13,8 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$BlockListOptions {
-  BlockListOptionsBehavior get behavior;
+  ChannelModerationBehavior get behavior;
   String get blocklist;
-
-  /// Create a copy of BlockListOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $BlockListOptionsCopyWith<BlockListOptions> get copyWith => _$BlockListOptionsCopyWithImpl<BlockListOptions>(
-    this as BlockListOptions,
-    _$identity,
-  );
 
   @override
   bool operator ==(Object other) {
@@ -40,42 +31,5 @@ mixin _$BlockListOptions {
   @override
   String toString() {
     return 'BlockListOptions(behavior: $behavior, blocklist: $blocklist)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $BlockListOptionsCopyWith<$Res> {
-  factory $BlockListOptionsCopyWith(
-    BlockListOptions value,
-    $Res Function(BlockListOptions) _then,
-  ) = _$BlockListOptionsCopyWithImpl;
-  @useResult
-  $Res call({BlockListOptionsBehavior behavior, String blocklist});
-}
-
-/// @nodoc
-class _$BlockListOptionsCopyWithImpl<$Res> implements $BlockListOptionsCopyWith<$Res> {
-  _$BlockListOptionsCopyWithImpl(this._self, this._then);
-
-  final BlockListOptions _self;
-  final $Res Function(BlockListOptions) _then;
-
-  /// Create a copy of BlockListOptions
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? behavior = null, Object? blocklist = null}) {
-    return _then(
-      BlockListOptions(
-        behavior: null == behavior
-            ? _self.behavior
-            : behavior // ignore: cast_nullable_to_non_nullable
-                  as BlockListOptionsBehavior,
-        blocklist: null == blocklist
-            ? _self.blocklist
-            : blocklist // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

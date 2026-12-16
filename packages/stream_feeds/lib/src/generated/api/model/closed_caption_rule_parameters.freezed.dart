@@ -15,19 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$ClosedCaptionRuleParameters {
   List<String>? get harmLabels;
   Map<String, String>? get llmHarmLabels;
+  List<String>? get severities;
   String? get severity;
   int? get threshold;
   String? get timeWindow;
-
-  /// Create a copy of ClosedCaptionRuleParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $ClosedCaptionRuleParametersCopyWith<ClosedCaptionRuleParameters> get copyWith =>
-      _$ClosedCaptionRuleParametersCopyWithImpl<ClosedCaptionRuleParameters>(
-        this as ClosedCaptionRuleParameters,
-        _$identity,
-      );
 
   @override
   bool operator ==(Object other) {
@@ -42,6 +33,10 @@ mixin _$ClosedCaptionRuleParameters {
               other.llmHarmLabels,
               llmHarmLabels,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.severities,
+              severities,
+            ) &&
             (identical(other.severity, severity) || other.severity == severity) &&
             (identical(other.threshold, threshold) || other.threshold == threshold) &&
             (identical(other.timeWindow, timeWindow) || other.timeWindow == timeWindow));
@@ -52,6 +47,7 @@ mixin _$ClosedCaptionRuleParameters {
     runtimeType,
     const DeepCollectionEquality().hash(harmLabels),
     const DeepCollectionEquality().hash(llmHarmLabels),
+    const DeepCollectionEquality().hash(severities),
     severity,
     threshold,
     timeWindow,
@@ -59,67 +55,6 @@ mixin _$ClosedCaptionRuleParameters {
 
   @override
   String toString() {
-    return 'ClosedCaptionRuleParameters(harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $ClosedCaptionRuleParametersCopyWith<$Res> {
-  factory $ClosedCaptionRuleParametersCopyWith(
-    ClosedCaptionRuleParameters value,
-    $Res Function(ClosedCaptionRuleParameters) _then,
-  ) = _$ClosedCaptionRuleParametersCopyWithImpl;
-  @useResult
-  $Res call({
-    List<String>? harmLabels,
-    Map<String, String>? llmHarmLabels,
-    String? severity,
-    int? threshold,
-    String? timeWindow,
-  });
-}
-
-/// @nodoc
-class _$ClosedCaptionRuleParametersCopyWithImpl<$Res> implements $ClosedCaptionRuleParametersCopyWith<$Res> {
-  _$ClosedCaptionRuleParametersCopyWithImpl(this._self, this._then);
-
-  final ClosedCaptionRuleParameters _self;
-  final $Res Function(ClosedCaptionRuleParameters) _then;
-
-  /// Create a copy of ClosedCaptionRuleParameters
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? harmLabels = freezed,
-    Object? llmHarmLabels = freezed,
-    Object? severity = freezed,
-    Object? threshold = freezed,
-    Object? timeWindow = freezed,
-  }) {
-    return _then(
-      ClosedCaptionRuleParameters(
-        harmLabels: freezed == harmLabels
-            ? _self.harmLabels
-            : harmLabels // ignore: cast_nullable_to_non_nullable
-                  as List<String>?,
-        llmHarmLabels: freezed == llmHarmLabels
-            ? _self.llmHarmLabels
-            : llmHarmLabels // ignore: cast_nullable_to_non_nullable
-                  as Map<String, String>?,
-        severity: freezed == severity
-            ? _self.severity
-            : severity // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        threshold: freezed == threshold
-            ? _self.threshold
-            : threshold // ignore: cast_nullable_to_non_nullable
-                  as int?,
-        timeWindow: freezed == timeWindow
-            ? _self.timeWindow
-            : timeWindow // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return 'ClosedCaptionRuleParameters(harmLabels: $harmLabels, llmHarmLabels: $llmHarmLabels, severities: $severities, severity: $severity, threshold: $threshold, timeWindow: $timeWindow)';
   }
 }

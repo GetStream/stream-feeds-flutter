@@ -13,98 +13,39 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$QueryAppealsResponse {
+  bool? get capped;
   String get duration;
   List<AppealItemResponse> get items;
   String? get next;
   String? get prev;
-
-  /// Create a copy of QueryAppealsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $QueryAppealsResponseCopyWith<QueryAppealsResponse> get copyWith =>
-      _$QueryAppealsResponseCopyWithImpl<QueryAppealsResponse>(
-        this as QueryAppealsResponse,
-        _$identity,
-      );
+  int? get total;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is QueryAppealsResponse &&
+            (identical(other.capped, capped) || other.capped == capped) &&
             (identical(other.duration, duration) || other.duration == duration) &&
             const DeepCollectionEquality().equals(other.items, items) &&
             (identical(other.next, next) || other.next == next) &&
-            (identical(other.prev, prev) || other.prev == prev));
+            (identical(other.prev, prev) || other.prev == prev) &&
+            (identical(other.total, total) || other.total == total));
   }
 
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    capped,
     duration,
     const DeepCollectionEquality().hash(items),
     next,
     prev,
+    total,
   );
 
   @override
   String toString() {
-    return 'QueryAppealsResponse(duration: $duration, items: $items, next: $next, prev: $prev)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $QueryAppealsResponseCopyWith<$Res> {
-  factory $QueryAppealsResponseCopyWith(
-    QueryAppealsResponse value,
-    $Res Function(QueryAppealsResponse) _then,
-  ) = _$QueryAppealsResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    List<AppealItemResponse> items,
-    String? next,
-    String? prev,
-  });
-}
-
-/// @nodoc
-class _$QueryAppealsResponseCopyWithImpl<$Res> implements $QueryAppealsResponseCopyWith<$Res> {
-  _$QueryAppealsResponseCopyWithImpl(this._self, this._then);
-
-  final QueryAppealsResponse _self;
-  final $Res Function(QueryAppealsResponse) _then;
-
-  /// Create a copy of QueryAppealsResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? items = null,
-    Object? next = freezed,
-    Object? prev = freezed,
-  }) {
-    return _then(
-      QueryAppealsResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        items: null == items
-            ? _self.items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<AppealItemResponse>,
-        next: freezed == next
-            ? _self.next
-            : next // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        prev: freezed == prev
-            ? _self.prev
-            : prev // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return 'QueryAppealsResponse(capped: $capped, duration: $duration, items: $items, next: $next, prev: $prev, total: $total)';
   }
 }

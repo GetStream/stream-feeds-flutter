@@ -17,16 +17,6 @@ mixin _$UpdateCollectionRequest {
   String get id;
   String get name;
 
-  /// Create a copy of UpdateCollectionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UpdateCollectionRequestCopyWith<UpdateCollectionRequest> get copyWith =>
-      _$UpdateCollectionRequestCopyWithImpl<UpdateCollectionRequest>(
-        this as UpdateCollectionRequest,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -48,46 +38,5 @@ mixin _$UpdateCollectionRequest {
   @override
   String toString() {
     return 'UpdateCollectionRequest(custom: $custom, id: $id, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UpdateCollectionRequestCopyWith<$Res> {
-  factory $UpdateCollectionRequestCopyWith(
-    UpdateCollectionRequest value,
-    $Res Function(UpdateCollectionRequest) _then,
-  ) = _$UpdateCollectionRequestCopyWithImpl;
-  @useResult
-  $Res call({Map<String, Object?> custom, String id, String name});
-}
-
-/// @nodoc
-class _$UpdateCollectionRequestCopyWithImpl<$Res> implements $UpdateCollectionRequestCopyWith<$Res> {
-  _$UpdateCollectionRequestCopyWithImpl(this._self, this._then);
-
-  final UpdateCollectionRequest _self;
-  final $Res Function(UpdateCollectionRequest) _then;
-
-  /// Create a copy of UpdateCollectionRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? custom = null, Object? id = null, Object? name = null}) {
-    return _then(
-      UpdateCollectionRequest(
-        custom: null == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>,
-        id: null == id
-            ? _self.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _self.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
   }
 }

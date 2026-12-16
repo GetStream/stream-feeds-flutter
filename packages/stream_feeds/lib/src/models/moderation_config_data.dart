@@ -17,9 +17,9 @@ class ModerationConfigData with _$ModerationConfigData {
     this.aiTextConfig,
     this.aiVideoConfig,
     required this.async,
-    this.automodPlatformCircumventionConfig,
-    this.automodSemanticFiltersConfig,
-    this.automodToxicityConfig,
+    @Deprecated('No longer supported. Always null.') this.automodPlatformCircumventionConfig,
+    @Deprecated('No longer supported. Always null.') this.automodSemanticFiltersConfig,
+    @Deprecated('No longer supported. Always null.') this.automodToxicityConfig,
     this.blockListConfig,
     required this.createdAt,
     required this.key,
@@ -45,14 +45,17 @@ class ModerationConfigData with _$ModerationConfigData {
   final bool async;
 
   /// Configuration for platform circumvention detection.
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodPlatformCircumventionConfig? automodPlatformCircumventionConfig;
 
   /// Configuration for semantic filters that detect harmful content patterns.
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodSemanticFiltersConfig? automodSemanticFiltersConfig;
 
   /// Configuration for toxicity detection in user-generated content.
+  @Deprecated('No longer supported. Always null.')
   @override
   final AutomodToxicityConfig? automodToxicityConfig;
 
@@ -96,9 +99,6 @@ extension ModerationConfigDataMapper on ConfigResponse {
       aiTextConfig: aiTextConfig,
       aiVideoConfig: aiVideoConfig,
       async: async,
-      automodPlatformCircumventionConfig: automodPlatformCircumventionConfig,
-      automodSemanticFiltersConfig: automodSemanticFiltersConfig,
-      automodToxicityConfig: automodToxicityConfig,
       blockListConfig: blockListConfig,
       createdAt: createdAt,
       key: key,

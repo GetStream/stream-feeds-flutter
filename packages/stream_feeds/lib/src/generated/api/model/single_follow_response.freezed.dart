@@ -17,16 +17,6 @@ mixin _$SingleFollowResponse {
   FollowResponse get follow;
   bool? get notificationCreated;
 
-  /// Create a copy of SingleFollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $SingleFollowResponseCopyWith<SingleFollowResponse> get copyWith =>
-      _$SingleFollowResponseCopyWithImpl<SingleFollowResponse>(
-        this as SingleFollowResponse,
-        _$identity,
-      );
-
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -44,54 +34,5 @@ mixin _$SingleFollowResponse {
   @override
   String toString() {
     return 'SingleFollowResponse(duration: $duration, follow: $follow, notificationCreated: $notificationCreated)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $SingleFollowResponseCopyWith<$Res> {
-  factory $SingleFollowResponseCopyWith(
-    SingleFollowResponse value,
-    $Res Function(SingleFollowResponse) _then,
-  ) = _$SingleFollowResponseCopyWithImpl;
-  @useResult
-  $Res call({
-    String duration,
-    FollowResponse follow,
-    bool? notificationCreated,
-  });
-}
-
-/// @nodoc
-class _$SingleFollowResponseCopyWithImpl<$Res> implements $SingleFollowResponseCopyWith<$Res> {
-  _$SingleFollowResponseCopyWithImpl(this._self, this._then);
-
-  final SingleFollowResponse _self;
-  final $Res Function(SingleFollowResponse) _then;
-
-  /// Create a copy of SingleFollowResponse
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? duration = null,
-    Object? follow = null,
-    Object? notificationCreated = freezed,
-  }) {
-    return _then(
-      SingleFollowResponse(
-        duration: null == duration
-            ? _self.duration
-            : duration // ignore: cast_nullable_to_non_nullable
-                  as String,
-        follow: null == follow
-            ? _self.follow
-            : follow // ignore: cast_nullable_to_non_nullable
-                  as FollowResponse,
-        notificationCreated: freezed == notificationCreated
-            ? _self.notificationCreated
-            : notificationCreated // ignore: cast_nullable_to_non_nullable
-                  as bool?,
-      ),
-    );
   }
 }
