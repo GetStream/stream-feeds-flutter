@@ -13,6 +13,10 @@
 - `PushPreferenceInput.callLevel`, `PushPreferenceInputCallLevel`, `UserResponse.revokeTokensIssuedBefore` and the `importBlockList` endpoint are removed
 - `UserData.revokeTokensIssuedBefore` and the three `automod*Config` fields on `ModerationConfigData` are deprecated and always `null`
 
+### ✨ Features
+
+- `FeedQuery` takes `skipFeedCreation`; pass `true` and `Feed.getOrCreate()` fails with a not-found error instead of creating a feed that doesn't exist
+
 ### 🔄 Changed
 
 - Updated the API spec to v242.0.0

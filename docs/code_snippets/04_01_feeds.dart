@@ -22,6 +22,20 @@ Future<void> creatingAFeed() async {
   await feed2.getOrCreate();
 }
 
+Future<void> readingAFeedWithoutCreatingIt() async {
+  // Fails with a not-found error instead of creating the feed if it doesn't exist.
+  final feed = client.feedFromQuery(
+    const FeedQuery(
+      fid: FeedId(group: 'user', id: 'jack'),
+      skipFeedCreation: true,
+    ),
+  );
+
+  final result = await feed.getOrCreate();
+  final error = result.exceptionOrNull();
+  final feedIsMissing = error is StreamApiException && error.code == StreamErrorCode.notFound;
+}
+
 Future<void> readingAFeed() async {
   final feed = client.feed(group: 'user', id: 'john');
   await feed.getOrCreate();

@@ -40,9 +40,13 @@ class FeedQuery with _$FeedQuery {
     this.followingLimit,
     this.interestWeights,
     this.memberLimit,
+    this.skipFeedCreation,
     this.view,
     this.watch = true,
-  });
+  }) : assert(
+         skipFeedCreation != true || data == null,
+         'data only applies when creating a feed; it cannot be combined with skipFeedCreation.',
+       );
 
   /// The unique identifier for the feed.
   @override
@@ -109,6 +113,25 @@ class FeedQuery with _$FeedQuery {
   @override
   final int? memberLimit;
 
+  /// Whether to read the feed only if it already exists, without creating it.
+  ///
+  /// If true and the feed doesn't exist, `Feed.getOrCreate()` fails with a
+  /// [StreamApiException] whose [StreamApiException.code] is
+  /// [StreamErrorCode.notFound]. Use this to open a feed the current user
+  /// can't create, such as another user's feed. Can't be combined with
+  /// [data], which only applies when creating the feed.
+  ///
+  /// ```dart
+  /// final profileFeed = client.feedFromQuery(
+  ///   FeedQuery(
+  ///     fid: FeedId(group: 'user', id: otherUserId),
+  ///     skipFeedCreation: true,
+  ///   ),
+  /// );
+  /// ```
+  @override
+  final bool? skipFeedCreation;
+
   /// Overwrite the default ranking or aggregation logic for this feed (for example: good for split testing).
   @override
   final String? view;
@@ -135,6 +158,7 @@ extension FeedQueryRequest on FeedQuery {
       followingPagination: followingLimit?.let((it) => PagerRequest(limit: it)),
       interestWeights: interestWeights,
       memberPagination: memberLimit?.let((it) => PagerRequest(limit: it)),
+      skipFeedCreation: skipFeedCreation,
     );
   }
 }

@@ -54,6 +54,71 @@ void main() {
     );
 
     feedTest(
+      'getOrCreate() sends skipFeedCreation from FeedQuery to the API',
+      build: (client) => client.feedFromQuery(
+        const FeedQuery(fid: feedId, skipFeedCreation: true),
+      ),
+      body: (tester) async {
+        final result = await tester.getOrCreate();
+        expect(result.isSuccess, isTrue);
+      },
+      verify: (tester) => tester.verifyApi(
+        (api) => api.getOrCreateFeed(
+          feedId: feedId.id,
+          feedGroupId: feedId.group,
+          getOrCreateFeedRequest: const GetOrCreateFeedRequest(
+            watch: true,
+            skipFeedCreation: true,
+          ),
+        ),
+      ),
+    );
+
+    feedTest(
+      'getOrCreate() with skipFeedCreation fails with 404 when the feed does not exist',
+      build: (client) => client.feedFromQuery(
+        const FeedQuery(fid: feedId, skipFeedCreation: true),
+      ),
+      body: (tester) async {
+        const notFound = StreamApiException(
+          message: 'feed not found',
+          statusCode: 404,
+          code: StreamErrorCode.notFound,
+        );
+        tester.mockApiFailure(
+          (api) => api.getOrCreateFeed(
+            feedId: feedId.id,
+            feedGroupId: feedId.group,
+            getOrCreateFeedRequest: const GetOrCreateFeedRequest(
+              watch: true,
+              skipFeedCreation: true,
+            ),
+          ),
+          error: notFound,
+        );
+
+        final result = await tester.feed.getOrCreate();
+
+        expect(result.isFailure, isTrue);
+        expect(result.exceptionOrNull(), notFound);
+        expect(tester.feedState.feed, isNull);
+      },
+    );
+
+    test('FeedQuery rejects skipFeedCreation combined with data', () {
+      expect(
+        () => FeedQuery(
+          fid: feedId,
+          skipFeedCreation: true,
+          // Not const: a const FeedQuery would fail at compile time instead of throwing.
+          // ignore: prefer_const_constructors
+          data: FeedInputData(name: 'feed'),
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+    });
+
+    feedTest(
       'stopWatching() - should stop watching feed',
       build: (client) => client.feed(group: 'user', id: 'john'),
       setUp: (tester) => tester.getOrCreate(),
