@@ -57,7 +57,7 @@ class CommentsRepository {
   /// Fetches threaded comments for an activity using the specified [query] parameters.
   ///
   /// Returns a [Result] containing a [PaginationResult] of [CommentData] or an error.
-  Future<Result<PaginationResult<CommentData>>> getComments(
+  Future<Result<({PaginationResult<CommentData> page, int? topLevelCommentCount})>> getComments(
     ActivityCommentsQuery query,
   ) async {
     final result = await _api.getComments(
@@ -80,7 +80,10 @@ class CommentsRepository {
         previous: response.prev,
       );
 
-      return PaginationResult(items: comments, pagination: pagination);
+      return (
+        page: PaginationResult(items: comments, pagination: pagination),
+        topLevelCommentCount: response.topLevelCommentCount,
+      );
     });
   }
 

@@ -6309,7 +6309,7 @@ void main() {
     );
 
     feedTest(
-      'unfollow() - sends keepHistory, deleteNotificationActivity and enrichOwnFields',
+      'unfollow() - sends keepHistory and deleteNotificationActivity',
       build: (client) => client.feedFromId(feedId),
       body: (tester) async {
         tester.mockApi(
@@ -6318,7 +6318,6 @@ void main() {
             target: targetFeedId.rawValue,
             keepHistory: true,
             deleteNotificationActivity: true,
-            enrichOwnFields: true,
           ),
           result: UnfollowResponse(
             duration: '0ms',
@@ -6330,7 +6329,6 @@ void main() {
           targetFid: targetFeedId,
           keepHistory: true,
           deleteNotificationActivity: true,
-          enrichOwnFields: true,
         );
 
         expect(result.isSuccess, isTrue);
@@ -6340,7 +6338,6 @@ void main() {
             target: targetFeedId.rawValue,
             keepHistory: true,
             deleteNotificationActivity: true,
-            enrichOwnFields: true,
           ),
         );
       },
@@ -6541,6 +6538,132 @@ void main() {
         final aggregated = tester.feedState.aggregatedActivities.single;
         expect(aggregated.isWatched, isTrue);
         expect(aggregated.userCountTruncated, isTrue);
+      },
+    );
+  });
+
+  group('Feed - comment bookmarks and top-level comment count', () {
+    const feedId = FeedId(group: 'user', id: 'john');
+    const userId = 'luke_skywalker';
+
+    feedTest(
+      'BookmarkAdded/DeletedEvent - a comment bookmark leaves the activity ownBookmarks alone',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          activities: [
+            createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+              ownBookmarks: [
+                createDefaultBookmarkResponse(userId: userId, activityId: 'activity-1'),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        final commentBookmark = createDefaultBookmarkResponse(
+          userId: userId,
+          activityId: 'activity-1',
+          commentId: 'comment-1',
+        );
+
+        await tester.emitEvent(
+          BookmarkAddedEvent(
+            type: EventTypes.bookmarkAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            bookmark: commentBookmark,
+          ),
+        );
+
+        var ownBookmarks = tester.feedState.activities.single.ownBookmarks;
+        expect(ownBookmarks.map((it) => it.objectType), ['activity']);
+
+        await tester.emitEvent(
+          BookmarkDeletedEvent(
+            type: EventTypes.bookmarkDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            bookmark: commentBookmark,
+          ),
+        );
+
+        ownBookmarks = tester.feedState.activities.single.ownBookmarks;
+        expect(ownBookmarks.map((it) => it.objectType), ['activity']);
+      },
+    );
+
+    feedTest(
+      'topLevelCommentCount - kept by ActivityUpdatedEvent and moved by top-level comments only',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          activities: [
+            createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ).copyWith(topLevelCommentCount: 2),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        int? count() => tester.feedState.activities.single.topLevelCommentCount;
+
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: feedId.rawValue,
+            activity: createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ).copyWith(text: 'edited'),
+          ),
+        );
+        expect(count(), 2);
+
+        CommentAddedEvent commentAdded(String id, {String? parentId}) {
+          return CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: feedId.rawValue,
+            activity: createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ),
+            comment: createDefaultCommentResponse(
+              id: id,
+              objectId: 'activity-1',
+              objectType: 'activity',
+              parentId: parentId,
+            ),
+          );
+        }
+
+        await tester.emitEvent(commentAdded('comment-1'));
+        expect(count(), 3);
+
+        await tester.emitEvent(commentAdded('reply-1', parentId: 'comment-1'));
+        expect(count(), 3);
+
+        await tester.emitEvent(
+          CommentDeletedEvent(
+            type: EventTypes.commentDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: feedId.rawValue,
+            comment: createDefaultCommentResponse(
+              id: 'comment-1',
+              objectId: 'activity-1',
+              objectType: 'activity',
+            ),
+          ),
+        );
+        expect(count(), 2);
       },
     );
   });

@@ -942,4 +942,52 @@ void main() {
       },
     );
   });
+
+  group('Activity Comment List - top-level comment count', () {
+    activityCommentListTest(
+      'topLevelCommentCount - set by the query and moved by top-level comments',
+      build: (client) => client.activityCommentList(
+        query.copyWith(includeTopLevelCommentCount: true),
+      ),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(topLevelCommentCount: 4),
+      ),
+      body: (tester) async {
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
+
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId),
+            comment: createDefaultCommentResponse(
+              id: commentId,
+              objectId: activityId,
+              objectType: 'activity',
+              userId: userId,
+            ),
+          ),
+        );
+        expect(tester.activityCommentListState.topLevelCommentCount, 5);
+
+        await tester.emitEvent(
+          CommentDeletedEvent(
+            type: EventTypes.commentDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            comment: createDefaultCommentResponse(
+              id: commentId,
+              objectId: activityId,
+              objectType: 'activity',
+              userId: userId,
+            ),
+          ),
+        );
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
+      },
+    );
+  });
 }

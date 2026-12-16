@@ -775,22 +775,17 @@ class Feed with Disposable {
   /// this feed. Defaults to `false` on the server, which removes them.
   /// [deleteNotificationActivity] Whether to also delete the notification
   /// activity that was created for the follow.
-  /// [enrichOwnFields] Whether the server includes the own fields (own
-  /// follows, followings, capabilities and membership) on the source and
-  /// target feeds of the removed follow.
   /// Returns a [Result] indicating success or failure of the unfollow operation.
   Future<Result<void>> unfollow({
     required FeedId targetFid,
     bool? keepHistory,
     bool? deleteNotificationActivity,
-    bool? enrichOwnFields,
   }) async {
     final result = await feedsRepository.unfollow(
       source: query.fid,
       target: targetFid,
       keepHistory: keepHistory,
       deleteNotificationActivity: deleteNotificationActivity,
-      enrichOwnFields: enrichOwnFields,
     );
 
     result.onSuccess(

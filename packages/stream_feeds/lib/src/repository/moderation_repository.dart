@@ -98,7 +98,8 @@ class ModerationRepository {
 
   /// Gets the list of blocked users.
   ///
-  /// Retrieves all users that have been blocked by the current user.
+  /// Retrieves one page of the users that have been blocked by the current
+  /// user, of at most [limit] users, starting after the [next] cursor.
   ///
   /// Returns a [Result] containing a [api.GetBlockedUsersResponse] or an error.
   Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers({

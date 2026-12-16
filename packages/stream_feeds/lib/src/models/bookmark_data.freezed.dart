@@ -20,6 +20,8 @@ mixin _$BookmarkData {
   DateTime get updatedAt;
   UserData get user;
   Map<String, Object?>? get custom;
+  String get objectId;
+  String get objectType;
 
   /// Create a copy of BookmarkData
   /// with the given fields replaced by the non-null parameter values.
@@ -41,7 +43,9 @@ mixin _$BookmarkData {
             (identical(other.folder, folder) || other.folder == folder) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.user, user) || other.user == user) &&
-            const DeepCollectionEquality().equals(other.custom, custom));
+            const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(other.objectId, objectId) || other.objectId == objectId) &&
+            (identical(other.objectType, objectType) || other.objectType == objectType));
   }
 
   @override
@@ -54,11 +58,13 @@ mixin _$BookmarkData {
     updatedAt,
     user,
     const DeepCollectionEquality().hash(custom),
+    objectId,
+    objectType,
   );
 
   @override
   String toString() {
-    return 'BookmarkData(activity: $activity, comment: $comment, createdAt: $createdAt, folder: $folder, updatedAt: $updatedAt, user: $user, custom: $custom)';
+    return 'BookmarkData(activity: $activity, comment: $comment, createdAt: $createdAt, folder: $folder, updatedAt: $updatedAt, user: $user, custom: $custom, objectId: $objectId, objectType: $objectType)';
   }
 }
 
@@ -73,6 +79,8 @@ abstract mixin class $BookmarkDataCopyWith<$Res> {
     ActivityData activity,
     CommentData? comment,
     DateTime createdAt,
+    String objectId,
+    String objectType,
     BookmarkFolderData? folder,
     DateTime updatedAt,
     UserData user,
@@ -95,6 +103,8 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
     Object? activity = null,
     Object? comment = freezed,
     Object? createdAt = null,
+    Object? objectId = null,
+    Object? objectType = null,
     Object? folder = freezed,
     Object? updatedAt = null,
     Object? user = null,
@@ -114,6 +124,14 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
             ? _self.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        objectId: null == objectId
+            ? _self.objectId
+            : objectId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        objectType: null == objectType
+            ? _self.objectType
+            : objectType // ignore: cast_nullable_to_non_nullable
+                  as String,
         folder: freezed == folder
             ? _self.folder
             : folder // ignore: cast_nullable_to_non_nullable

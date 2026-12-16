@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:state_notifier/state_notifier.dart';
 import 'package:stream_core/stream_core.dart';
@@ -28,6 +30,7 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
   void onQueryMoreComments(
     PaginationResult<CommentData> result, {
     CommentsSort? sort,
+    int? topLevelCommentCount,
   }) {
     _commentSort = sort;
 
@@ -41,6 +44,7 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
     state = state.copyWith(
       comments: updatedComments,
       pagination: result.pagination,
+      topLevelCommentCount: topLevelCommentCount ?? state.topLevelCommentCount,
     );
   }
 
@@ -65,7 +69,14 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
         update: (existing, updated) => existing.updateWith(updated),
       );
 
-      state = state.copyWith(comments: updatedComments);
+      final isNew = updatedComments.length > state.comments.length;
+      state = state.copyWith(
+        comments: updatedComments,
+        topLevelCommentCount: switch (state.topLevelCommentCount) {
+          final count? when isNew => count + 1,
+          final count => count,
+        },
+      );
       return;
     }
 
@@ -104,7 +115,10 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
         (it) => it.removeAt(removeIndex),
       );
 
-      state = state.copyWith(comments: updatedComments);
+      state = state.copyWith(
+        comments: updatedComments,
+        topLevelCommentCount: state.topLevelCommentCount?.let((it) => math.max(0, it - 1)),
+      );
       return;
     }
 
@@ -167,6 +181,7 @@ class ActivityCommentListState with _$ActivityCommentListState {
   const ActivityCommentListState({
     this.comments = const [],
     this.pagination,
+    this.topLevelCommentCount,
   });
 
   /// All the paginated activity comments currently loaded.
@@ -183,6 +198,14 @@ class ActivityCommentListState with _$ActivityCommentListState {
   /// to fetch additional pages of activity comments.
   @override
   final PaginationData? pagination;
+
+  /// The number of comments directly on the activity, without replies.
+  ///
+  /// Only set when the query has `includeTopLevelCommentCount`. Top-level
+  /// comments added to or removed from this list update it; a top-level
+  /// comment deleted before its page was loaded does not.
+  @override
+  final int? topLevelCommentCount;
 
   /// Indicates whether there are more comments available to load.
   bool get canLoadMore => pagination?.next != null;

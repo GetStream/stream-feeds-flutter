@@ -95,12 +95,13 @@ class ActivityCommentList extends Disposable {
 
     result.onSuccess(
       (commentsData) => _stateNotifier.onQueryMoreComments(
-        commentsData,
+        commentsData.page,
         sort: query.sort,
+        topLevelCommentCount: commentsData.topLevelCommentCount,
       ),
     );
 
-    return result.map((commentsData) => commentsData.items);
+    return result.map((commentsData) => commentsData.page.items);
   }
 
   @override

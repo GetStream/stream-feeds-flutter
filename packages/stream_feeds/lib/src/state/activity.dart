@@ -111,8 +111,8 @@ class Activity with Disposable {
   /// otherwise load them later with [queryComments].
   ///
   /// The other parameters shape the activity itself:
-  /// - [commentLimit] and [commentSort] set how many of the latest comments
-  ///   are embedded in [ActivityData.comments], and in which order.
+  /// - [commentLimit] and [commentSort] set how many comments are embedded
+  ///   in [ActivityData.comments], and which ones come first.
   /// - [includeTopLevelCommentCount] adds
   ///   [ActivityData.topLevelCommentCount] to the response.
   /// - [skipOwnFollowings] skips loading the own followings of the feeds the
@@ -378,7 +378,8 @@ class Activity with Disposable {
   ///
   /// When [enrichOwnFields] is true, the server includes the own fields
   /// (own follows, followings, capabilities and membership) on the
-  /// activity's current feed.
+  /// activity's current feed. They reach the app through the updated
+  /// activity in [state] and in the feeds and lists that hold it.
   ///
   /// Returns a [Result] containing void or an error.
   Future<Result<void>> pin({bool? enrichOwnFields}) async {
@@ -401,7 +402,8 @@ class Activity with Disposable {
   ///
   /// When [enrichOwnFields] is true, the server includes the own fields
   /// (own follows, followings, capabilities and membership) on the
-  /// activity's current feed.
+  /// activity's current feed. They reach the app through the updated
+  /// activity in [state] and in the feeds and lists that hold it.
   ///
   /// Returns a [Result] containing void or an error.
   Future<Result<void>> unpin({bool? enrichOwnFields}) async {

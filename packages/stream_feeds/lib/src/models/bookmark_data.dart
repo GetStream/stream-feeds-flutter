@@ -19,6 +19,8 @@ class BookmarkData with _$BookmarkData {
     required this.activity,
     this.comment,
     required this.createdAt,
+    required this.objectId,
+    required this.objectType,
     this.folder,
     required this.updatedAt,
     required this.user,
@@ -54,13 +56,14 @@ class BookmarkData with _$BookmarkData {
   @override
   final Map<String, Object?>? custom;
 
-  /// The ID of the bookmarked object: the [comment] ID for a comment
-  /// bookmark, otherwise the [activity] ID.
-  String get objectId => comment?.id ?? activity.id;
+  /// The ID of the bookmarked object: the comment ID for a comment bookmark,
+  /// otherwise the [activity] ID.
+  @override
+  final String objectId;
 
-  /// The type of the bookmarked object: `comment` for a comment bookmark,
-  /// otherwise `activity`.
-  String get objectType => comment != null ? 'comment' : 'activity';
+  /// The type of the bookmarked object, such as `activity` or `comment`.
+  @override
+  final String objectType;
 
   /// Unique identifier for the bookmark, generated from the [objectId] and the user ID.
   /// This identifier is used for simpler identification of bookmarks.
@@ -78,6 +81,8 @@ extension BookmarkResponseMapper on BookmarkResponse {
       activity: activity.toModel(),
       comment: comment?.toModel(),
       createdAt: createdAt,
+      objectId: objectId,
+      objectType: objectType,
       folder: folder?.toModel(),
       updatedAt: updatedAt,
       user: user.toModel(),

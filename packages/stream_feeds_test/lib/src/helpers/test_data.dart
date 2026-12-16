@@ -550,14 +550,18 @@ BookmarkResponse createDefaultBookmarkResponse({
   String activityId = 'activity-id',
   String activityType = 'post',
   String folderId = 'folder-id',
+  String? commentId,
 }) {
   return BookmarkResponse(
     activity: createDefaultActivityResponse(id: activityId, type: activityType),
+    comment: commentId?.let(
+      (it) => createDefaultCommentResponse(id: it, objectId: activityId, objectType: 'activity'),
+    ),
     createdAt: DateTime(2021, 1, 1),
     custom: const {},
     folder: createDefaultBookmarkFolderResponse(id: folderId),
-    objectId: activityId,
-    objectType: activityType,
+    objectId: commentId ?? activityId,
+    objectType: commentId != null ? 'comment' : 'activity',
     updatedAt: DateTime(2021, 2, 1),
     user: createDefaultUserResponse(id: userId),
   );

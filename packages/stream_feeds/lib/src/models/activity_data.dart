@@ -306,8 +306,11 @@ class ActivityData with _$ActivityData {
 
   /// The number of comments directly on the activity, without replies.
   ///
-  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. It is a
-  /// snapshot: new and deleted comments do not update it.
+  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. In a feed
+  /// or an activity list, top-level comments added or removed through events
+  /// update it; a removed comment that was not loaded into [comments] does
+  /// not. For a live count on a single activity, use
+  /// `ActivityCommentListState.topLevelCommentCount`.
   @override
   final int? topLevelCommentCount;
 
@@ -494,6 +497,7 @@ extension ActivityDataMutations on ActivityData {
     return copyWith(
       comments: updatedComments,
       commentCount: updatedCommentCount,
+      topLevelCommentCount: _topLevelCommentCountAfter(comment, difference),
     );
   }
 
@@ -515,7 +519,16 @@ extension ActivityDataMutations on ActivityData {
     return copyWith(
       comments: updatedComments,
       commentCount: updatedCommentCount,
+      topLevelCommentCount: _topLevelCommentCountAfter(comment, difference),
     );
+  }
+
+  // Applies a change of [difference] loaded comments to [topLevelCommentCount]
+  // when [comment] is a top-level comment and the count is known.
+  int? _topLevelCommentCountAfter(CommentData comment, int difference) {
+    final count = topLevelCommentCount;
+    if (count == null || comment.parentId != null) return count;
+    return math.max(0, count + difference);
   }
 
   /// Adds or updates a reaction in a comment within this activity with unique enforcement.
@@ -590,7 +603,8 @@ extension ActivityDataMutations on ActivityData {
   /// Adds or updates a bookmark in this activity.
   ///
   /// Updates the own bookmarks list by adding or updating [bookmark]. Only adds bookmarks
-  /// that belong to [currentUserId]. If the bookmark already exists, it will be updated.
+  /// that belong to [currentUserId] and are on this activity itself, not on one of its
+  /// comments. If the bookmark already exists, it will be updated.
   ///
   /// Returns a new [ActivityData] instance with the updated own bookmarks and bookmark count.
   ActivityData upsertBookmark(
@@ -599,6 +613,7 @@ extension ActivityDataMutations on ActivityData {
   ) {
     final updatedOwnBookmarks = ownBookmarks.let((it) {
       if (bookmark.user.id != currentUserId) return it;
+      if (bookmark.objectId != id) return it;
       return it.upsert(bookmark, key: (it) => it.id);
     });
 
@@ -608,7 +623,8 @@ extension ActivityDataMutations on ActivityData {
   /// Removes a bookmark from this activity.
   ///
   /// Updates the own bookmarks list by removing [bookmark]. Only removes bookmarks
-  /// that belong to [currentUserId].
+  /// that belong to [currentUserId] and are on this activity itself, not on one of its
+  /// comments.
   ///
   /// Returns a new [ActivityData] instance with the updated own bookmarks and bookmark count.
   ActivityData removeBookmark(
@@ -617,6 +633,7 @@ extension ActivityDataMutations on ActivityData {
   ) {
     final updatedOwnBookmarks = ownBookmarks.let((it) {
       if (bookmark.user.id != currentUserId) return it;
+      if (bookmark.objectId != id) return it;
       return it.where((it) => it.id != bookmark.id).toList();
     });
 

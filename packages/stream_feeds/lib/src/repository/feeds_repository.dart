@@ -223,14 +223,12 @@ class FeedsRepository {
     required FeedId target,
     bool? keepHistory,
     bool? deleteNotificationActivity,
-    bool? enrichOwnFields,
   }) async {
     final result = await _api.unfollow(
       source: source.rawValue,
       target: target.rawValue,
       keepHistory: keepHistory,
       deleteNotificationActivity: deleteNotificationActivity,
-      enrichOwnFields: enrichOwnFields,
     );
 
     return result.map((response) => response.follow.toModel());

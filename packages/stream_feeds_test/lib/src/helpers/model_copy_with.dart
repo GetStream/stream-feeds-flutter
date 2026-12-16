@@ -188,6 +188,7 @@ extension GetCommentsResponseCopyWith on GetCommentsResponse {
   GetCommentsResponse copyWith({
     List<ThreadedCommentResponse>? comments,
     String? next,
+    int? topLevelCommentCount,
   }) {
     return GetCommentsResponse(
       commentCount: commentCount,
@@ -196,7 +197,7 @@ extension GetCommentsResponseCopyWith on GetCommentsResponse {
       next: next ?? this.next,
       prev: prev,
       sort: sort,
-      topLevelCommentCount: topLevelCommentCount,
+      topLevelCommentCount: topLevelCommentCount ?? this.topLevelCommentCount,
     );
   }
 }
