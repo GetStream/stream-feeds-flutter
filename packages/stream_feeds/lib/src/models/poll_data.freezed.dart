@@ -20,6 +20,7 @@ mixin _$PollData {
   UserData? get createdBy;
   String get createdById;
   String get description;
+  Map<String, String>? get descriptionI18n;
   bool get enforceUniqueVote;
   String get id;
   bool get isClosed;
@@ -27,6 +28,7 @@ mixin _$PollData {
   Map<String, List<PollVoteData>> get latestVotesByOption;
   int? get maxVotesAllowed;
   String get name;
+  Map<String, String>? get nameI18n;
   List<PollOptionData> get options;
   List<PollVoteData> get ownVotesAndAnswers;
   DateTime get updatedAt;
@@ -57,6 +59,10 @@ mixin _$PollData {
             (identical(other.createdBy, createdBy) || other.createdBy == createdBy) &&
             (identical(other.createdById, createdById) || other.createdById == createdById) &&
             (identical(other.description, description) || other.description == description) &&
+            const DeepCollectionEquality().equals(
+              other.descriptionI18n,
+              descriptionI18n,
+            ) &&
             (identical(other.enforceUniqueVote, enforceUniqueVote) || other.enforceUniqueVote == enforceUniqueVote) &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.isClosed, isClosed) || other.isClosed == isClosed) &&
@@ -70,6 +76,7 @@ mixin _$PollData {
             ) &&
             (identical(other.maxVotesAllowed, maxVotesAllowed) || other.maxVotesAllowed == maxVotesAllowed) &&
             (identical(other.name, name) || other.name == name) &&
+            const DeepCollectionEquality().equals(other.nameI18n, nameI18n) &&
             const DeepCollectionEquality().equals(other.options, options) &&
             const DeepCollectionEquality().equals(
               other.ownVotesAndAnswers,
@@ -95,6 +102,7 @@ mixin _$PollData {
     createdBy,
     createdById,
     description,
+    const DeepCollectionEquality().hash(descriptionI18n),
     enforceUniqueVote,
     id,
     isClosed,
@@ -102,6 +110,7 @@ mixin _$PollData {
     const DeepCollectionEquality().hash(latestVotesByOption),
     maxVotesAllowed,
     name,
+    const DeepCollectionEquality().hash(nameI18n),
     const DeepCollectionEquality().hash(options),
     const DeepCollectionEquality().hash(ownVotesAndAnswers),
     updatedAt,
@@ -113,7 +122,7 @@ mixin _$PollData {
 
   @override
   String toString() {
-    return 'PollData(allowAnswers: $allowAnswers, allowUserSuggestedOptions: $allowUserSuggestedOptions, answersCount: $answersCount, createdAt: $createdAt, createdBy: $createdBy, createdById: $createdById, description: $description, enforceUniqueVote: $enforceUniqueVote, id: $id, isClosed: $isClosed, latestAnswers: $latestAnswers, latestVotesByOption: $latestVotesByOption, maxVotesAllowed: $maxVotesAllowed, name: $name, options: $options, ownVotesAndAnswers: $ownVotesAndAnswers, updatedAt: $updatedAt, voteCount: $voteCount, voteCountsByOption: $voteCountsByOption, votingVisibility: $votingVisibility, custom: $custom)';
+    return 'PollData(allowAnswers: $allowAnswers, allowUserSuggestedOptions: $allowUserSuggestedOptions, answersCount: $answersCount, createdAt: $createdAt, createdBy: $createdBy, createdById: $createdById, description: $description, descriptionI18n: $descriptionI18n, enforceUniqueVote: $enforceUniqueVote, id: $id, isClosed: $isClosed, latestAnswers: $latestAnswers, latestVotesByOption: $latestVotesByOption, maxVotesAllowed: $maxVotesAllowed, name: $name, nameI18n: $nameI18n, options: $options, ownVotesAndAnswers: $ownVotesAndAnswers, updatedAt: $updatedAt, voteCount: $voteCount, voteCountsByOption: $voteCountsByOption, votingVisibility: $votingVisibility, custom: $custom)';
   }
 }
 
@@ -141,7 +150,9 @@ abstract mixin class $PollDataCopyWith<$Res> {
     Map<String, int> voteCountsByOption,
     String votingVisibility,
     UserData? createdBy,
+    Map<String, String>? descriptionI18n,
     int? maxVotesAllowed,
+    Map<String, String>? nameI18n,
     Map<String, Object?>? custom,
   });
 }
@@ -177,7 +188,9 @@ class _$PollDataCopyWithImpl<$Res> implements $PollDataCopyWith<$Res> {
     Object? voteCountsByOption = null,
     Object? votingVisibility = null,
     Object? createdBy = freezed,
+    Object? descriptionI18n = freezed,
     Object? maxVotesAllowed = freezed,
+    Object? nameI18n = freezed,
     Object? custom = freezed,
   }) {
     return _then(
@@ -258,10 +271,18 @@ class _$PollDataCopyWithImpl<$Res> implements $PollDataCopyWith<$Res> {
             ? _self.createdBy
             : createdBy // ignore: cast_nullable_to_non_nullable
                   as UserData?,
+        descriptionI18n: freezed == descriptionI18n
+            ? _self.descriptionI18n
+            : descriptionI18n // ignore: cast_nullable_to_non_nullable
+                  as Map<String, String>?,
         maxVotesAllowed: freezed == maxVotesAllowed
             ? _self.maxVotesAllowed
             : maxVotesAllowed // ignore: cast_nullable_to_non_nullable
                   as int?,
+        nameI18n: freezed == nameI18n
+            ? _self.nameI18n
+            : nameI18n // ignore: cast_nullable_to_non_nullable
+                  as Map<String, String>?,
         custom: freezed == custom
             ? _self.custom
             : custom // ignore: cast_nullable_to_non_nullable

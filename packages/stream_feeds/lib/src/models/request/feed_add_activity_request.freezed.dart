@@ -16,6 +16,7 @@ mixin _$FeedAddActivityRequest {
   List<Attachment>? get attachments;
   List<StreamAttachment>? get attachmentUploads;
   List<String>? get collectionRefs;
+  List<CollectionRequest>? get collections;
   bool? get createNotificationActivity;
   Map<String, Object>? get custom;
   bool? get enrichOwnFields;
@@ -64,6 +65,10 @@ mixin _$FeedAddActivityRequest {
               other.collectionRefs,
               collectionRefs,
             ) &&
+            const DeepCollectionEquality().equals(
+              other.collections,
+              collections,
+            ) &&
             (identical(
                   other.createNotificationActivity,
                   createNotificationActivity,
@@ -108,6 +113,7 @@ mixin _$FeedAddActivityRequest {
     const DeepCollectionEquality().hash(attachments),
     const DeepCollectionEquality().hash(attachmentUploads),
     const DeepCollectionEquality().hash(collectionRefs),
+    const DeepCollectionEquality().hash(collections),
     createNotificationActivity,
     const DeepCollectionEquality().hash(custom),
     enrichOwnFields,
@@ -132,7 +138,7 @@ mixin _$FeedAddActivityRequest {
 
   @override
   String toString() {
-    return 'FeedAddActivityRequest(attachments: $attachments, attachmentUploads: $attachmentUploads, collectionRefs: $collectionRefs, createNotificationActivity: $createNotificationActivity, custom: $custom, enrichOwnFields: $enrichOwnFields, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, id: $id, interestTags: $interestTags, location: $location, mentionedUserIds: $mentionedUserIds, parentId: $parentId, pollId: $pollId, restrictReplies: $restrictReplies, searchData: $searchData, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush, text: $text, type: $type, visibility: $visibility, visibilityTag: $visibilityTag)';
+    return 'FeedAddActivityRequest(attachments: $attachments, attachmentUploads: $attachmentUploads, collectionRefs: $collectionRefs, collections: $collections, createNotificationActivity: $createNotificationActivity, custom: $custom, enrichOwnFields: $enrichOwnFields, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, id: $id, interestTags: $interestTags, location: $location, mentionedUserIds: $mentionedUserIds, parentId: $parentId, pollId: $pollId, restrictReplies: $restrictReplies, searchData: $searchData, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush, text: $text, type: $type, visibility: $visibility, visibilityTag: $visibilityTag)';
   }
 }
 
@@ -149,6 +155,7 @@ abstract mixin class $FeedAddActivityRequestCopyWith<$Res> {
     List<Attachment>? attachments,
     List<StreamAttachment>? attachmentUploads,
     List<String>? collectionRefs,
+    List<CollectionRequest>? collections,
     bool? createNotificationActivity,
     Map<String, Object>? custom,
     bool? enrichOwnFields,
@@ -187,6 +194,7 @@ class _$FeedAddActivityRequestCopyWithImpl<$Res> implements $FeedAddActivityRequ
     Object? attachments = freezed,
     Object? attachmentUploads = freezed,
     Object? collectionRefs = freezed,
+    Object? collections = freezed,
     Object? createNotificationActivity = freezed,
     Object? custom = freezed,
     Object? enrichOwnFields = freezed,
@@ -228,6 +236,10 @@ class _$FeedAddActivityRequestCopyWithImpl<$Res> implements $FeedAddActivityRequ
             ? _self.collectionRefs
             : collectionRefs // ignore: cast_nullable_to_non_nullable
                   as List<String>?,
+        collections: freezed == collections
+            ? _self.collections
+            : collections // ignore: cast_nullable_to_non_nullable
+                  as List<CollectionRequest>?,
         createNotificationActivity: freezed == createNotificationActivity
             ? _self.createNotificationActivity
             : createNotificationActivity // ignore: cast_nullable_to_non_nullable

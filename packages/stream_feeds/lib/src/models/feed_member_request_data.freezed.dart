@@ -16,6 +16,7 @@ mixin _$FeedMemberRequestData {
   String get userId;
   String? get role;
   bool? get invite;
+  String? get membershipLevel;
   Map<String, Object?>? get custom;
 
   /// Create a copy of FeedMemberRequestData
@@ -36,6 +37,7 @@ mixin _$FeedMemberRequestData {
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.role, role) || other.role == role) &&
             (identical(other.invite, invite) || other.invite == invite) &&
+            (identical(other.membershipLevel, membershipLevel) || other.membershipLevel == membershipLevel) &&
             const DeepCollectionEquality().equals(other.custom, custom));
   }
 
@@ -45,12 +47,13 @@ mixin _$FeedMemberRequestData {
     userId,
     role,
     invite,
+    membershipLevel,
     const DeepCollectionEquality().hash(custom),
   );
 
   @override
   String toString() {
-    return 'FeedMemberRequestData(userId: $userId, role: $role, invite: $invite, custom: $custom)';
+    return 'FeedMemberRequestData(userId: $userId, role: $role, invite: $invite, membershipLevel: $membershipLevel, custom: $custom)';
   }
 }
 
@@ -65,6 +68,7 @@ abstract mixin class $FeedMemberRequestDataCopyWith<$Res> {
     String userId,
     String? role,
     bool? invite,
+    String? membershipLevel,
     Map<String, Object?>? custom,
   });
 }
@@ -84,6 +88,7 @@ class _$FeedMemberRequestDataCopyWithImpl<$Res> implements $FeedMemberRequestDat
     Object? userId = null,
     Object? role = freezed,
     Object? invite = freezed,
+    Object? membershipLevel = freezed,
     Object? custom = freezed,
   }) {
     return _then(
@@ -100,6 +105,10 @@ class _$FeedMemberRequestDataCopyWithImpl<$Res> implements $FeedMemberRequestDat
             ? _self.invite
             : invite // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        membershipLevel: freezed == membershipLevel
+            ? _self.membershipLevel
+            : membershipLevel // ignore: cast_nullable_to_non_nullable
+                  as String?,
         custom: freezed == custom
             ? _self.custom
             : custom // ignore: cast_nullable_to_non_nullable

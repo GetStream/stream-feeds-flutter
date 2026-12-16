@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookmarkData {
   ActivityData get activity;
+  CommentData? get comment;
   DateTime get createdAt;
   BookmarkFolderData? get folder;
   DateTime get updatedAt;
@@ -35,6 +36,7 @@ mixin _$BookmarkData {
         (other.runtimeType == runtimeType &&
             other is BookmarkData &&
             (identical(other.activity, activity) || other.activity == activity) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.folder, folder) || other.folder == folder) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
@@ -46,6 +48,7 @@ mixin _$BookmarkData {
   int get hashCode => Object.hash(
     runtimeType,
     activity,
+    comment,
     createdAt,
     folder,
     updatedAt,
@@ -55,7 +58,7 @@ mixin _$BookmarkData {
 
   @override
   String toString() {
-    return 'BookmarkData(activity: $activity, createdAt: $createdAt, folder: $folder, updatedAt: $updatedAt, user: $user, custom: $custom)';
+    return 'BookmarkData(activity: $activity, comment: $comment, createdAt: $createdAt, folder: $folder, updatedAt: $updatedAt, user: $user, custom: $custom)';
   }
 }
 
@@ -68,6 +71,7 @@ abstract mixin class $BookmarkDataCopyWith<$Res> {
   @useResult
   $Res call({
     ActivityData activity,
+    CommentData? comment,
     DateTime createdAt,
     BookmarkFolderData? folder,
     DateTime updatedAt,
@@ -89,6 +93,7 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
   @override
   $Res call({
     Object? activity = null,
+    Object? comment = freezed,
     Object? createdAt = null,
     Object? folder = freezed,
     Object? updatedAt = null,
@@ -101,6 +106,10 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
             ? _self.activity
             : activity // ignore: cast_nullable_to_non_nullable
                   as ActivityData,
+        comment: freezed == comment
+            ? _self.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as CommentData?,
         createdAt: null == createdAt
             ? _self.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable

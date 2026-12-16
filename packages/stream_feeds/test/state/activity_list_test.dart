@@ -1550,4 +1550,27 @@ void main() {
       },
     );
   });
+
+  group('Activity List - request parameters', () {
+    activityListTest(
+      'get - should send enrichOwnFields',
+      build: (client) => client.activityList(
+        const ActivitiesQuery(enrichOwnFields: true),
+      ),
+      body: (tester) async {
+        const request = QueryActivitiesRequest(enrichOwnFields: true);
+        tester.mockApi(
+          (api) => api.queryActivities(queryActivitiesRequest: request),
+          result: createDefaultQueryActivitiesResponse(),
+        );
+
+        final result = await tester.activityList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.queryActivities(queryActivitiesRequest: request),
+        );
+      },
+    );
+  });
 }

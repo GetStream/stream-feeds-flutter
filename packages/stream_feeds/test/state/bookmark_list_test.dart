@@ -412,4 +412,64 @@ void main() {
       },
     );
   });
+
+  group('Bookmark List - request parameters and comment bookmarks', () {
+    bookmarkListTest(
+      'get - should send enrichOwnFields',
+      build: (client) => client.bookmarkList(
+        const BookmarksQuery(enrichOwnFields: true),
+      ),
+      body: (tester) async {
+        const request = QueryBookmarksRequest(enrichOwnFields: true);
+        tester.mockApi(
+          (api) => api.queryBookmarks(queryBookmarksRequest: request),
+          result: createDefaultQueryBookmarksResponse(),
+        );
+
+        final result = await tester.bookmarkList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.queryBookmarks(queryBookmarksRequest: request),
+        );
+      },
+    );
+
+    bookmarkListTest(
+      'get - keeps an activity bookmark and a comment bookmark on that activity apart',
+      build: (client) => client.bookmarkList(query),
+      setUp: (tester) async {
+        final activityBookmark = createDefaultBookmarkResponse(activityId: activityId);
+        final commentBookmark = BookmarkResponse(
+          activity: activityBookmark.activity,
+          activityId: activityId,
+          comment: createDefaultCommentResponse(id: 'comment-1', objectId: activityId),
+          createdAt: activityBookmark.createdAt,
+          objectId: 'comment-1',
+          objectType: 'comment',
+          updatedAt: activityBookmark.updatedAt,
+          user: activityBookmark.user,
+        );
+        await tester.get(
+          modifyResponse: (response) => response.copyWith(
+            bookmarks: [activityBookmark, commentBookmark],
+          ),
+        );
+      },
+      body: (tester) {
+        final bookmarks = tester.bookmarkListState.bookmarks;
+        expect(bookmarks, hasLength(2));
+
+        final activityBookmark = bookmarks.firstWhere((it) => it.comment == null);
+        expect(activityBookmark.objectType, 'activity');
+        expect(activityBookmark.objectId, activityId);
+
+        final commentBookmark = bookmarks.firstWhere((it) => it.comment != null);
+        expect(commentBookmark.objectType, 'comment');
+        expect(commentBookmark.objectId, 'comment-1');
+        expect(commentBookmark.comment?.id, 'comment-1');
+        expect(commentBookmark.id, isNot(activityBookmark.id));
+      },
+    );
+  });
 }

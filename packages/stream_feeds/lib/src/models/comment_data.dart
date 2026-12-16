@@ -45,6 +45,7 @@ class CommentData with _$CommentData implements CommentsSortDataFields {
     this.controversyScore,
     this.deletedAt,
     this.editedAt,
+    this.hidden = false,
     this.i18n,
     this.meta,
     this.moderation,
@@ -81,6 +82,13 @@ class CommentData with _$CommentData implements CommentsSortDataFields {
   /// The date and time when the comment was last edited, if applicable.
   @override
   final DateTime? editedAt;
+
+  /// Whether the comment is hidden.
+  ///
+  /// Only `true` in the results of a comments query that filters on hidden
+  /// comments.
+  @override
+  final bool hidden;
 
   /// Translations of the comment's text, keyed by language code.
   @override
@@ -331,6 +339,7 @@ extension CommentResponseMapper on CommentResponse {
       custom: custom,
       deletedAt: deletedAt,
       editedAt: editedAt,
+      hidden: hidden,
       downvoteCount: downvoteCount,
       id: id,
       latestReactions: [...?latestReactions?.map((e) => e.toModel())],
@@ -373,6 +382,7 @@ extension ThreadedCommentResponseMapper on ThreadedCommentResponse {
       custom: custom,
       deletedAt: deletedAt,
       editedAt: editedAt,
+      hidden: hidden,
       downvoteCount: downvoteCount,
       id: id,
       latestReactions: [...?latestReactions?.map((e) => e.toModel())],

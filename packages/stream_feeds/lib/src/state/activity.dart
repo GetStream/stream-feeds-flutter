@@ -24,6 +24,7 @@ import 'event/fid_scope.dart';
 import 'event/handler/activity_event_handler.dart';
 import 'event/state_update_event.dart';
 import 'query/activity_comments_query.dart';
+import 'query/comments_query.dart';
 import 'state_notifier_extension.dart';
 
 /// Represents a single activity with its data and state.
@@ -109,15 +110,33 @@ class Activity with Disposable {
   /// When [includeComments] is true, also loads the first page of comments;
   /// otherwise load them later with [queryComments].
   ///
+  /// The other parameters shape the activity itself:
+  /// - [commentLimit] and [commentSort] set how many of the latest comments
+  ///   are embedded in [ActivityData.comments], and in which order.
+  /// - [includeTopLevelCommentCount] adds
+  ///   [ActivityData.topLevelCommentCount] to the response.
+  /// - [skipOwnFollowings] skips loading the own followings of the feeds the
+  ///   activity is in.
+  ///
   /// Returns a [Result] containing [ActivityData] or an error. A failure to
   /// load the comments does not fail the returned result.
   Future<Result<ActivityData>> get({
     bool includeComments = true,
+    int? commentLimit,
+    CommentsSort? commentSort,
+    bool? includeTopLevelCommentCount,
+    bool? skipOwnFollowings,
   }) async {
     // Query the comments in parallel (state will be updated automatically)
     final commentsRequest = includeComments ? queryComments() : null;
 
-    final result = await activitiesRepository.getActivity(activityId);
+    final result = await activitiesRepository.getActivity(
+      activityId,
+      commentLimit: commentLimit,
+      commentSort: commentSort,
+      includeTopLevelCommentCount: includeTopLevelCommentCount,
+      skipOwnFollowings: skipOwnFollowings,
+    );
 
     result.onSuccess((activity) {
       _eventsEmitter.tryEmit(
@@ -357,9 +376,17 @@ class Activity with Disposable {
 
   /// Pins this activity.
   ///
+  /// When [enrichOwnFields] is true, the server includes the own fields
+  /// (own follows, followings, capabilities and membership) on the
+  /// activity's current feed.
+  ///
   /// Returns a [Result] containing void or an error.
-  Future<Result<void>> pin() async {
-    final result = await activitiesRepository.pin(activityId, fid);
+  Future<Result<void>> pin({bool? enrichOwnFields}) async {
+    final result = await activitiesRepository.pin(
+      activityId,
+      fid,
+      enrichOwnFields: enrichOwnFields,
+    );
 
     result.onSuccess(
       (activity) => _eventsEmitter.tryEmit(
@@ -372,9 +399,17 @@ class Activity with Disposable {
 
   /// Unpins this activity.
   ///
+  /// When [enrichOwnFields] is true, the server includes the own fields
+  /// (own follows, followings, capabilities and membership) on the
+  /// activity's current feed.
+  ///
   /// Returns a [Result] containing void or an error.
-  Future<Result<void>> unpin() async {
-    final result = await activitiesRepository.unpin(activityId, fid);
+  Future<Result<void>> unpin({bool? enrichOwnFields}) async {
+    final result = await activitiesRepository.unpin(
+      activityId,
+      fid,
+      enrichOwnFields: enrichOwnFields,
+    );
 
     result.onSuccess(
       (activity) => _eventsEmitter.tryEmit(

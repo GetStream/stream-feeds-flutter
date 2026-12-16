@@ -27,6 +27,7 @@ class CommentsQuery with _$CommentsQuery {
     this.filter,
     this.sort,
     this.limit,
+    this.idAround,
     this.next,
     this.previous,
   });
@@ -56,6 +57,13 @@ class CommentsQuery with _$CommentsQuery {
   /// If not specified, the API will use its default limit.
   @override
   final int? limit;
+
+  /// The id of a comment to load the page around.
+  ///
+  /// The response contains this comment together with the comments around
+  /// it, for example to open a thread at a comment from a notification.
+  @override
+  final String? idAround;
 
   /// The next page cursor for pagination.
   @override
@@ -308,6 +316,7 @@ extension CommentsQueryRequest on CommentsQuery {
     return api.QueryCommentsRequest(
       filter: filter?.toRequest() ?? {},
       sort: sort?.toRequest(),
+      idAround: idAround,
       limit: limit,
       next: next,
       prev: previous,

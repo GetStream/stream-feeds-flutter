@@ -2394,4 +2394,151 @@ void main() {
       });
     });
   });
+
+  // ============================================================
+  // FEATURE: Request parameters
+  // ============================================================
+
+  group('Activity - request parameters', () {
+    activityTest(
+      'get - sends the comment options and exposes topLevelCommentCount',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getActivity(
+            id: activityId,
+            commentLimit: 5,
+            commentSort: CommentsSort.top,
+            includeTopLevelCommentCount: true,
+            skipOwnFollowings: true,
+          ),
+          result: GetActivityResponse(
+            activity: createDefaultActivityResponse(
+              id: activityId,
+              feeds: [fid.rawValue],
+            ).copyWith(topLevelCommentCount: 7),
+            duration: '0ms',
+          ),
+        );
+
+        final result = await tester.activity.get(
+          includeComments: false,
+          commentLimit: 5,
+          commentSort: CommentsSort.top,
+          includeTopLevelCommentCount: true,
+          skipOwnFollowings: true,
+        );
+
+        expect(result.getOrThrow().topLevelCommentCount, 7);
+        expect(tester.activityState.activity?.topLevelCommentCount, 7);
+        tester.verifyApi(
+          (api) => api.getActivity(
+            id: activityId,
+            commentLimit: 5,
+            commentSort: CommentsSort.top,
+            includeTopLevelCommentCount: true,
+            skipOwnFollowings: true,
+          ),
+        );
+      },
+    );
+
+    activityTest(
+      'pin - sends enrichOwnFields',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.pinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            pinActivityRequest: const PinActivityRequest(enrichOwnFields: true),
+          ),
+          result: createDefaultPinActivityResponse(activityId: activityId),
+        );
+
+        final result = await tester.activity.pin(enrichOwnFields: true);
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.pinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            pinActivityRequest: const PinActivityRequest(enrichOwnFields: true),
+          ),
+        );
+      },
+    );
+
+    activityTest(
+      'unpin - sends enrichOwnFields',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.unpinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            enrichOwnFields: true,
+          ),
+          result: UnpinActivityResponse(
+            activity: createDefaultActivityResponse(id: activityId),
+            duration: '0ms',
+            feed: fid.rawValue,
+            userId: 'user-id',
+          ),
+        );
+
+        final result = await tester.activity.unpin(enrichOwnFields: true);
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.unpinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            enrichOwnFields: true,
+          ),
+        );
+      },
+    );
+
+    activityTest(
+      'updateComment - sends attachments, mentionedUserIds and handleMentionNotifications',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        const attachment = Attachment(
+          custom: {},
+          imageUrl: 'https://example.com/image.png',
+          type: 'image',
+        );
+        const request = UpdateCommentRequest(
+          comment: 'Hi @leia',
+          attachments: [attachment],
+          handleMentionNotifications: true,
+          mentionedUserIds: ['leia'],
+        );
+        tester.mockApi(
+          (api) => api.updateComment(id: 'comment-1', updateCommentRequest: request),
+          result: createDefaultUpdateCommentResponse(objectId: activityId),
+        );
+
+        final result = await tester.activity.updateComment(
+          'comment-1',
+          const ActivityUpdateCommentRequest(
+            comment: 'Hi @leia',
+            attachments: [attachment],
+            handleMentionNotifications: true,
+            mentionedUserIds: ['leia'],
+          ),
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.updateComment(id: 'comment-1', updateCommentRequest: request),
+        );
+      },
+    );
+  });
 }

@@ -491,4 +491,70 @@ void main() {
       },
     );
   });
+
+  group('Comment List - idAround and hidden comments', () {
+    commentListTest(
+      'get - should send idAround, and not for later pages',
+      build: (client) => client.commentList(
+        const CommentsQuery(idAround: 'comment-5'),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.queryComments(
+            queryCommentsRequest: const QueryCommentsRequest(
+              filter: {},
+              idAround: 'comment-5',
+            ),
+          ),
+          result: createDefaultQueryCommentsResponse(next: 'next-cursor'),
+        );
+        tester.mockApi(
+          (api) => api.queryComments(
+            queryCommentsRequest: const QueryCommentsRequest(
+              filter: {},
+              next: 'next-cursor',
+            ),
+          ),
+          result: createDefaultQueryCommentsResponse(),
+        );
+
+        await tester.commentList.get();
+        await tester.commentList.queryMoreComments();
+
+        tester.verifyApi(
+          (api) => api.queryComments(
+            queryCommentsRequest: const QueryCommentsRequest(
+              filter: {},
+              idAround: 'comment-5',
+            ),
+          ),
+        );
+        tester.verifyApi(
+          (api) => api.queryComments(
+            queryCommentsRequest: const QueryCommentsRequest(
+              filter: {},
+              next: 'next-cursor',
+            ),
+          ),
+        );
+      },
+    );
+
+    commentListTest(
+      'get - should expose hidden',
+      build: (client) => client.commentList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          comments: [
+            createDefaultCommentResponse(id: 'comment-1', objectId: 'activity-1').copyWith(
+              hidden: true,
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        expect(tester.commentListState.comments.single.hidden, isTrue);
+      },
+    );
+  });
 }

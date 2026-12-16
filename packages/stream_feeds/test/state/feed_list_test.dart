@@ -272,4 +272,27 @@ void main() {
       },
     );
   });
+
+  group('Feed List - request parameters', () {
+    feedListTest(
+      'get - should send enrichOwnFields',
+      build: (client) => client.feedList(
+        const FeedsQuery(enrichOwnFields: true),
+      ),
+      body: (tester) async {
+        const request = QueryFeedsRequest(watch: false, enrichOwnFields: true);
+        tester.mockApi(
+          (api) => api.queryFeeds(queryFeedsRequest: request),
+          result: createDefaultQueryFeedsResponse(),
+        );
+
+        final result = await tester.feedList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.queryFeeds(queryFeedsRequest: request),
+        );
+      },
+    );
+  });
 }

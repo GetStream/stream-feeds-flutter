@@ -20,6 +20,7 @@ class FeedAddActivityRequest with _$FeedAddActivityRequest implements HasAttachm
     this.attachments,
     this.attachmentUploads,
     this.collectionRefs,
+    this.collections,
     this.createNotificationActivity,
     this.custom,
     this.enrichOwnFields,
@@ -55,6 +56,16 @@ class FeedAddActivityRequest with _$FeedAddActivityRequest implements HasAttachm
   /// "collection_name:collection_id". An activity can reference up to 10 collections.
   @override
   final List<String>? collectionRefs;
+
+  /// Optional list of collections to create or update together with the
+  /// activity.
+  ///
+  /// Their references are added to [collectionRefs] by the server, and count
+  /// towards the same limit. A collection that already exists gets its custom
+  /// data updated. Use [collectionRefs] instead to reference a collection
+  /// that already exists, which needs no collection permissions.
+  @override
+  final List<CollectionRequest>? collections;
 
   /// Whether to create a notification activity for this activity.
   ///
@@ -176,6 +187,7 @@ extension FeedAddActivityRequestMapper on FeedAddActivityRequest {
       feeds: feeds,
       attachments: attachments,
       collectionRefs: collectionRefs,
+      collections: collections,
       createNotificationActivity: createNotificationActivity,
       custom: custom,
       enrichOwnFields: enrichOwnFields,

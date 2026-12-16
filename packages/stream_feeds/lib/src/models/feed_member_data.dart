@@ -16,6 +16,7 @@ class FeedMemberData with _$FeedMemberData {
     required this.createdAt,
     this.inviteAcceptedAt,
     this.inviteRejectedAt,
+    this.membershipLevel,
     required this.role,
     required this.status,
     required this.updatedAt,
@@ -34,6 +35,10 @@ class FeedMemberData with _$FeedMemberData {
   /// The date and time when the invite was rejected, if applicable.
   @override
   final DateTime? inviteRejectedAt;
+
+  /// The membership level assigned to the member, if any.
+  @override
+  final MembershipLevelResponse? membershipLevel;
 
   /// The role of the member in the feed.
   @override
@@ -70,6 +75,7 @@ extension FeedMemberResponseMapper on FeedMemberResponse {
       createdAt: createdAt,
       inviteAcceptedAt: inviteAcceptedAt,
       inviteRejectedAt: inviteRejectedAt,
+      membershipLevel: membershipLevel,
       role: role,
       status: status,
       updatedAt: updatedAt,

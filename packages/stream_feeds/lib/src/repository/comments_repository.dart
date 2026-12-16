@@ -65,9 +65,12 @@ class CommentsRepository {
       objectType: query.objectType,
       depth: query.depth,
       sort: query.sort,
+      repliesLimit: query.repliesLimit,
+      idAround: query.idAround,
       limit: query.limit,
       next: query.next,
       prev: query.previous,
+      includeTopLevelCommentCount: query.includeTopLevelCommentCount,
     );
 
     return result.map((response) {
@@ -268,6 +271,7 @@ class CommentsRepository {
       next: query.next,
       prev: query.previous,
       repliesLimit: query.repliesLimit,
+      idAround: query.idAround,
       sort: query.sort,
     );
 

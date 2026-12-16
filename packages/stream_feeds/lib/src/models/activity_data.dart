@@ -52,22 +52,28 @@ class ActivityData with _$ActivityData {
     this.mentionedUsers = const [],
     this.metrics = const {},
     this.moderation,
+    this.moderationAction,
     this.notificationContext,
     this.ownBookmarks = const [],
     this.ownReactions = const [],
     this.parent,
     this.poll,
     this.popularity = 0,
+    this.position,
     this.hidden = false,
     this.preview = false,
     this.reactionCount = 0,
     this.reactionGroups = const {},
+    this.reasons,
     this.restrictReplies = RestrictReplies.everyone,
     this.score = 0.0,
+    this.scoreVars,
     this.searchData = const {},
+    this.selectorSource,
     this.latestShares = const [],
     this.shareCount = 0,
     this.text,
+    this.topLevelCommentCount,
     required this.type,
     required this.updatedAt,
     required this.user,
@@ -188,6 +194,10 @@ class ActivityData with _$ActivityData {
   @override
   final Moderation? moderation;
 
+  /// The latest moderation action taken on the activity, if any.
+  @override
+  final String? moderationAction;
+
   /// Contextual data for notifications related to this activity.
   @override
   final NotificationContext? notificationContext;
@@ -212,6 +222,14 @@ class ActivityData with _$ActivityData {
   @override
   final int popularity;
 
+  /// The 1-based position of this activity in the feed.
+  ///
+  /// On ranked feeds this is the activity's place in the ranking, and it
+  /// continues across pages. Only set on feed reads for apps that use feed
+  /// impressions, such as For You feeds.
+  @override
+  final int? position;
+
   /// Whether the activity has been hidden by the current user.
   ///
   /// Hidden activities may be filtered from feed views depending on
@@ -234,6 +252,13 @@ class ActivityData with _$ActivityData {
   @override
   final Map<String, ReactionGroupData> reactionGroups;
 
+  /// Codes that explain why this activity was shown, for example
+  /// `following`, `popular` or `interest:nba`.
+  ///
+  /// Only set when [EnrichmentOptions.includeReasons] is enabled.
+  @override
+  final List<String>? reasons;
+
   /// Who is allowed to add comments/replies to this activity.
   ///
   /// Controls the comment restriction setting for this activity:
@@ -249,9 +274,23 @@ class ActivityData with _$ActivityData {
   @override
   final double score;
 
+  /// The values of the ranking variables used to compute [score].
+  ///
+  /// Only set when [EnrichmentOptions.includeScoreVars] is enabled.
+  @override
+  final Map<String, Object?>? scoreVars;
+
   /// Additional data used for search indexing and retrieval.
   @override
   final Map<String, Object?> searchData;
+
+  /// The activity selector that provided this activity, for example
+  /// `following`, `popular`, `interest`, or `exploration` for the For You
+  /// exploration slot.
+  ///
+  /// Only set on ranked feeds that use more than one activity selector.
+  @override
+  final String? selectorSource;
 
   /// The most recent shares of this activity.
   @override
@@ -264,6 +303,13 @@ class ActivityData with _$ActivityData {
   /// The text content of the activity.
   @override
   final String? text;
+
+  /// The number of comments directly on the activity, without replies.
+  ///
+  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. It is a
+  /// snapshot: new and deleted comments do not update it.
+  @override
+  final int? topLevelCommentCount;
 
   /// The type or category of the activity (e.g., "post", "share", "like").
   @override
@@ -341,24 +387,30 @@ extension ActivityResponseMapper on ActivityResponse {
       mentionedUsers: [...mentionedUsers.map((u) => u.toModel())],
       metrics: metrics ?? const {},
       moderation: moderation?.toModel(),
+      moderationAction: moderationAction,
       notificationContext: notificationContext,
       ownBookmarks: [...ownBookmarks.map((b) => b.toModel())],
       ownReactions: [...ownReactions.map((r) => r.toModel())],
       parent: parent?.toModel(),
       poll: poll?.toModel(),
       popularity: popularity,
+      position: position,
       hidden: hidden,
       preview: preview,
       reactionCount: reactionCount,
       reactionGroups: {
         for (final entry in reactionGroups.entries) entry.key: entry.value.toModel(),
       },
+      reasons: reasons,
       restrictReplies: restrictReplies,
       score: score,
+      scoreVars: scoreVars,
       searchData: searchData,
+      selectorSource: selectorSource,
       latestShares: [...?latestShares?.map((s) => s.toModel())],
       shareCount: shareCount,
       text: text,
+      topLevelCommentCount: topLevelCommentCount,
       type: type,
       updatedAt: updatedAt,
       user: user.toModel(),
@@ -394,6 +446,13 @@ extension ActivityDataMutations on ActivityData {
       ownBookmarks: ownBookmarks ?? (hasOwnFields ? updated.ownBookmarks : this.ownBookmarks),
       ownReactions: ownReactions ?? (hasOwnFields ? updated.ownReactions : this.ownReactions),
       poll: updated.poll?.let((it) => poll?.updateWith(it) ?? it),
+      // Set only by some reads (a ranked feed, or getActivity), never by
+      // events, so a missing value means "not part of this response".
+      position: updated.position ?? position,
+      reasons: updated.reasons ?? reasons,
+      scoreVars: updated.scoreVars ?? scoreVars,
+      selectorSource: updated.selectorSource ?? selectorSource,
+      topLevelCommentCount: updated.topLevelCommentCount ?? topLevelCommentCount,
       // Workaround until the backend fixes the issue with missing currentFeed
       // in some WS events
       currentFeed: switch (updated.currentFeed) {

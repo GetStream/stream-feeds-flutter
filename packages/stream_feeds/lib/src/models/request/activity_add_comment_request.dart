@@ -20,10 +20,12 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
     this.attachments,
     this.attachmentUploads,
     this.createNotificationActivity,
+    this.id,
     this.mentionedUserIds,
     this.parentId,
     this.custom,
     this.skipEnrichUrl,
+    this.skipPush,
   });
 
   /// The unique identifier of the activity to comment on.
@@ -51,6 +53,12 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
   @override
   final bool? createNotificationActivity;
 
+  /// Optional custom ID for the comment, of at most 255 characters.
+  ///
+  /// The server generates an ID when this is `null`.
+  @override
+  final String? id;
+
   /// Optional list of user IDs to mention in the comment.
   @override
   final List<String>? mentionedUserIds;
@@ -69,6 +77,10 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
   /// build an Open Graph preview attachment.
   @override
   final bool? skipEnrichUrl;
+
+  /// Whether to skip the push notification for this comment.
+  @override
+  final bool? skipPush;
 
   /// Creates a copy of this request with updated attachments and uploads.
   @override
@@ -95,11 +107,13 @@ extension ActivityAddCommentRequestMapper on ActivityAddCommentRequest {
       attachments: attachments,
       createNotificationActivity: createNotificationActivity,
       custom: custom,
+      id: id,
       mentionedUserIds: mentionedUserIds,
       objectId: activityId,
       objectType: activityType,
       parentId: parentId,
       skipEnrichUrl: skipEnrichUrl,
+      skipPush: skipPush,
     );
   }
 }

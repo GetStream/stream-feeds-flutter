@@ -16,6 +16,28 @@
 ### ✨ Features
 
 - `FeedQuery` takes `skipFeedCreation`; pass `true` and `Feed.getOrCreate()` fails with a not-found error instead of creating a feed that doesn't exist
+- More request options, matching the API:
+  - `FeedQuery`: `activityIdAround`, `discardActors`, `friendReactionsOptions`, `overwriteInterestWeights` and `viewerLocation`
+  - `ActivityCommentsQuery`, `CommentsQuery` and `CommentRepliesQuery`: `idAround`; `ActivityCommentsQuery` also `includeTopLevelCommentCount`
+  - `ActivitiesQuery`, `BookmarksQuery` and `FeedsQuery`: `enrichOwnFields`
+  - `UsersQuery`: `idGt`, `idGte`, `idLt` and `idLte`
+  - `Feed.follow()`: `skipPush`, `activityCopyLimit`, `activityCopyAfter` and `enrichOwnFields`
+  - `Feed.unfollow()`: `keepHistory`, `deleteNotificationActivity` and `enrichOwnFields`
+  - `Feed.deleteFeed()`: `purgeUserActivities`; `Feed.deleteComment()`: `hardDelete`
+  - `Activity.get()`: `commentLimit`, `commentSort`, `includeTopLevelCommentCount` and `skipOwnFollowings`; `Activity.pin()` and `unpin()`: `enrichOwnFields`
+  - `FeedsClient.upsertActivities()`: `enrichOwnFields`; `FeedsClient.deleteActivities()`: `deleteNotificationActivity`
+  - `ModerationClient.getBlockedUsers()`: `limit` and `next`
+  - `FeedAddActivityRequest.collections`, `ActivityAddCommentRequest.id` and `skipPush`, `ActivityUpdateCommentRequest.attachments`, `mentionedUserIds` and `handleMentionNotifications`, `FeedInputData.location` and `FeedMemberRequestData.membershipLevel`
+- More response fields:
+  - `ActivityData`: `position`, `reasons`, `scoreVars`, `selectorSource`, `moderationAction` and `topLevelCommentCount`
+  - `AggregatedActivityData`: `isWatched` and `userCountTruncated`
+  - `BookmarkData.comment`, with `objectId` and `objectType` to tell comment bookmarks from activity bookmarks
+  - `CommentData.hidden`, `FeedMemberData.membershipLevel` and `Moderation.blocklistsMatched`
+  - Translations on polls: `PollData.nameI18n` and `descriptionI18n`, `PollOptionData.textI18n` and `PollVoteData.answerTextI18n`
+
+### 🐞 Bug Fixes
+
+- `ActivityCommentsQuery.repliesLimit` is sent to the API; it was ignored before
 
 ### 🔄 Changed
 

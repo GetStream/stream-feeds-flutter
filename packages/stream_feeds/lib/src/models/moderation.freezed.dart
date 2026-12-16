@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$Moderation {
   String get action;
   String? get blocklistMatched;
+  List<String>? get blocklistsMatched;
   List<String> get imageHarms;
   String get originalText;
   bool? get platformCircumvented;
@@ -35,6 +36,10 @@ mixin _$Moderation {
             (identical(other.action, action) || other.action == action) &&
             (identical(other.blocklistMatched, blocklistMatched) || other.blocklistMatched == blocklistMatched) &&
             const DeepCollectionEquality().equals(
+              other.blocklistsMatched,
+              blocklistsMatched,
+            ) &&
+            const DeepCollectionEquality().equals(
               other.imageHarms,
               imageHarms,
             ) &&
@@ -51,6 +56,7 @@ mixin _$Moderation {
     runtimeType,
     action,
     blocklistMatched,
+    const DeepCollectionEquality().hash(blocklistsMatched),
     const DeepCollectionEquality().hash(imageHarms),
     originalText,
     platformCircumvented,
@@ -60,7 +66,7 @@ mixin _$Moderation {
 
   @override
   String toString() {
-    return 'Moderation(action: $action, blocklistMatched: $blocklistMatched, imageHarms: $imageHarms, originalText: $originalText, platformCircumvented: $platformCircumvented, semanticFilterMatched: $semanticFilterMatched, textHarms: $textHarms)';
+    return 'Moderation(action: $action, blocklistMatched: $blocklistMatched, blocklistsMatched: $blocklistsMatched, imageHarms: $imageHarms, originalText: $originalText, platformCircumvented: $platformCircumvented, semanticFilterMatched: $semanticFilterMatched, textHarms: $textHarms)';
   }
 }
 
@@ -77,6 +83,7 @@ abstract mixin class $ModerationCopyWith<$Res> {
     List<String> imageHarms,
     List<String> textHarms,
     String? blocklistMatched,
+    List<String>? blocklistsMatched,
     bool? platformCircumvented,
     String? semanticFilterMatched,
   });
@@ -99,6 +106,7 @@ class _$ModerationCopyWithImpl<$Res> implements $ModerationCopyWith<$Res> {
     Object? imageHarms = null,
     Object? textHarms = null,
     Object? blocklistMatched = freezed,
+    Object? blocklistsMatched = freezed,
     Object? platformCircumvented = freezed,
     Object? semanticFilterMatched = freezed,
   }) {
@@ -124,6 +132,10 @@ class _$ModerationCopyWithImpl<$Res> implements $ModerationCopyWith<$Res> {
             ? _self.blocklistMatched
             : blocklistMatched // ignore: cast_nullable_to_non_nullable
                   as String?,
+        blocklistsMatched: freezed == blocklistsMatched
+            ? _self.blocklistsMatched
+            : blocklistsMatched // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
         platformCircumvented: freezed == platformCircumvented
             ? _self.platformCircumvented
             : platformCircumvented // ignore: cast_nullable_to_non_nullable

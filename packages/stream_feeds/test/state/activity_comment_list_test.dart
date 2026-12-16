@@ -143,6 +143,73 @@ void main() {
         expect(tester.activityCommentListState.comments, hasLength(1));
       },
     );
+
+    activityCommentListTest(
+      'get - should send repliesLimit, idAround and includeTopLevelCommentCount',
+      build: (client) => client.activityCommentList(
+        query.copyWith(
+          repliesLimit: 2,
+          idAround: commentId,
+          includeTopLevelCommentCount: true,
+        ),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            repliesLimit: 2,
+            idAround: commentId,
+            includeTopLevelCommentCount: true,
+          ),
+          result: createDefaultCommentsResponse(),
+        );
+
+        final result = await tester.activityCommentList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            repliesLimit: 2,
+            idAround: commentId,
+            includeTopLevelCommentCount: true,
+          ),
+        );
+      },
+    );
+
+    activityCommentListTest(
+      'queryMoreComments - should not send idAround for later pages',
+      build: (client) => client.activityCommentList(
+        query.copyWith(idAround: commentId),
+      ),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(next: 'next-cursor'),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+          result: createDefaultCommentsResponse(),
+        );
+
+        final result = await tester.activityCommentList.queryMoreComments();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+        );
+      },
+    );
   });
 
   // ============================================================

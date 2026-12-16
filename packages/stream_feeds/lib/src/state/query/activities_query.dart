@@ -29,6 +29,7 @@ class ActivitiesQuery with _$ActivitiesQuery {
     this.limit,
     this.next,
     this.previous,
+    this.enrichOwnFields,
   });
 
   /// The filter criteria for this query.
@@ -52,6 +53,14 @@ class ActivitiesQuery with _$ActivitiesQuery {
   /// The previous page cursor for pagination.
   @override
   final String? previous;
+
+  /// Whether the server includes the own fields (own follows, followings,
+  /// capabilities and membership) on the feeds in the response.
+  ///
+  /// Defaults to false on the server, because the own fields are costly to
+  /// compute.
+  @override
+  final bool? enrichOwnFields;
 }
 
 // region Filter
@@ -246,6 +255,7 @@ extension ActivitiesQueryRequest on ActivitiesQuery {
       limit: limit,
       next: next,
       prev: previous,
+      enrichOwnFields: enrichOwnFields,
     );
   }
 }

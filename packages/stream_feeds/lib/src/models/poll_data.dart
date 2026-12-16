@@ -37,7 +37,9 @@ class PollData with _$PollData {
     required this.voteCountsByOption,
     required this.votingVisibility,
     this.createdBy,
+    this.descriptionI18n,
     this.maxVotesAllowed,
+    this.nameI18n,
     this.custom,
   });
 
@@ -68,6 +70,10 @@ class PollData with _$PollData {
   /// The description of the poll.
   @override
   final String description;
+
+  /// Translations of [description], keyed by language code.
+  @override
+  final Map<String, String>? descriptionI18n;
 
   /// Whether unique voting is enforced.
   @override
@@ -104,6 +110,10 @@ class PollData with _$PollData {
   /// The name of the poll.
   @override
   final String name;
+
+  /// Translations of [name], keyed by language code.
+  @override
+  final Map<String, String>? nameI18n;
 
   /// The options for the poll.
   @override
@@ -255,6 +265,7 @@ extension PollResponseMapper on PollResponseData {
       createdBy: createdBy?.toModel(),
       createdById: createdById,
       description: description,
+      descriptionI18n: descriptionI18n,
       enforceUniqueVote: enforceUniqueVote,
       id: id,
       isClosed: isClosed ?? false,
@@ -264,6 +275,7 @@ extension PollResponseMapper on PollResponseData {
       },
       maxVotesAllowed: maxVotesAllowed,
       name: name,
+      nameI18n: nameI18n,
       options: [...options.map((e) => e.toModel())],
       ownVotesAndAnswers: [...ownVotes.map((e) => e.toModel())],
       updatedAt: updatedAt,

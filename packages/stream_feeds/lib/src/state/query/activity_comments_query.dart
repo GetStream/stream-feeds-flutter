@@ -28,6 +28,8 @@ class ActivityCommentsQuery with _$ActivityCommentsQuery {
     this.depth,
     this.limit,
     this.repliesLimit,
+    this.idAround,
+    this.includeTopLevelCommentCount,
     this.next,
     this.previous,
   });
@@ -85,6 +87,17 @@ class ActivityCommentsQuery with _$ActivityCommentsQuery {
   /// - `>20`: May impact performance
   @override
   final int? repliesLimit;
+
+  /// The id of a comment to load the page around.
+  ///
+  /// The response contains this comment together with the comments around
+  /// it, for example to open a thread at a comment from a notification.
+  @override
+  final String? idAround;
+
+  /// Whether the response includes the number of top-level comments.
+  @override
+  final bool? includeTopLevelCommentCount;
 
   /// The pagination cursor for fetching the next page of comments.
   ///

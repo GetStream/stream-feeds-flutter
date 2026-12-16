@@ -18,6 +18,7 @@ mixin _$BookmarksQuery {
   int? get limit;
   String? get next;
   String? get previous;
+  bool? get enrichOwnFields;
 
   /// Create a copy of BookmarksQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -37,7 +38,8 @@ mixin _$BookmarksQuery {
             const DeepCollectionEquality().equals(other.sort, sort) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.next, next) || other.next == next) &&
-            (identical(other.previous, previous) || other.previous == previous));
+            (identical(other.previous, previous) || other.previous == previous) &&
+            (identical(other.enrichOwnFields, enrichOwnFields) || other.enrichOwnFields == enrichOwnFields));
   }
 
   @override
@@ -48,11 +50,12 @@ mixin _$BookmarksQuery {
     limit,
     next,
     previous,
+    enrichOwnFields,
   );
 
   @override
   String toString() {
-    return 'BookmarksQuery(filter: $filter, sort: $sort, limit: $limit, next: $next, previous: $previous)';
+    return 'BookmarksQuery(filter: $filter, sort: $sort, limit: $limit, next: $next, previous: $previous, enrichOwnFields: $enrichOwnFields)';
   }
 }
 
@@ -69,6 +72,7 @@ abstract mixin class $BookmarksQueryCopyWith<$Res> {
     int? limit,
     String? next,
     String? previous,
+    bool? enrichOwnFields,
   });
 }
 
@@ -89,6 +93,7 @@ class _$BookmarksQueryCopyWithImpl<$Res> implements $BookmarksQueryCopyWith<$Res
     Object? limit = freezed,
     Object? next = freezed,
     Object? previous = freezed,
+    Object? enrichOwnFields = freezed,
   }) {
     return _then(
       BookmarksQuery(
@@ -112,6 +117,10 @@ class _$BookmarksQueryCopyWithImpl<$Res> implements $BookmarksQueryCopyWith<$Res
             ? _self.previous
             : previous // ignore: cast_nullable_to_non_nullable
                   as String?,
+        enrichOwnFields: freezed == enrichOwnFields
+            ? _self.enrichOwnFields
+            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }

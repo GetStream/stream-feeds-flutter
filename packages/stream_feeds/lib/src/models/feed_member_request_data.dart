@@ -15,6 +15,7 @@ class FeedMemberRequestData with _$FeedMemberRequestData {
     required this.userId,
     this.role,
     this.invite,
+    this.membershipLevel,
     this.custom,
   });
 
@@ -32,6 +33,10 @@ class FeedMemberRequestData with _$FeedMemberRequestData {
   @override
   final bool? invite;
 
+  /// The ID of the membership level to assign to the member.
+  @override
+  final String? membershipLevel;
+
   /// Custom data associated with the member request. This property allows for
   /// storing additional metadata or custom fields specific to the member.
   @override
@@ -45,6 +50,7 @@ extension FeedMemberRequestMapper on FeedMemberRequest {
       userId: userId,
       role: role,
       invite: invite,
+      membershipLevel: membershipLevel,
       custom: custom,
     );
   }
@@ -57,6 +63,7 @@ extension FeedMemberRequestDataMapper on FeedMemberRequestData {
       userId: userId,
       role: role,
       invite: invite,
+      membershipLevel: membershipLevel,
       custom: custom,
     );
   }

@@ -14,7 +14,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ActivityUpdateCommentRequest {
   String? get comment;
+  List<Attachment>? get attachments;
   Map<String, Object?>? get custom;
+  bool? get handleMentionNotifications;
+  List<String>? get mentionedUserIds;
   bool? get skipEnrichUrl;
   bool? get skipPush;
 
@@ -34,7 +37,20 @@ mixin _$ActivityUpdateCommentRequest {
         (other.runtimeType == runtimeType &&
             other is ActivityUpdateCommentRequest &&
             (identical(other.comment, comment) || other.comment == comment) &&
+            const DeepCollectionEquality().equals(
+              other.attachments,
+              attachments,
+            ) &&
             const DeepCollectionEquality().equals(other.custom, custom) &&
+            (identical(
+                  other.handleMentionNotifications,
+                  handleMentionNotifications,
+                ) ||
+                other.handleMentionNotifications == handleMentionNotifications) &&
+            const DeepCollectionEquality().equals(
+              other.mentionedUserIds,
+              mentionedUserIds,
+            ) &&
             (identical(other.skipEnrichUrl, skipEnrichUrl) || other.skipEnrichUrl == skipEnrichUrl) &&
             (identical(other.skipPush, skipPush) || other.skipPush == skipPush));
   }
@@ -43,14 +59,17 @@ mixin _$ActivityUpdateCommentRequest {
   int get hashCode => Object.hash(
     runtimeType,
     comment,
+    const DeepCollectionEquality().hash(attachments),
     const DeepCollectionEquality().hash(custom),
+    handleMentionNotifications,
+    const DeepCollectionEquality().hash(mentionedUserIds),
     skipEnrichUrl,
     skipPush,
   );
 
   @override
   String toString() {
-    return 'ActivityUpdateCommentRequest(comment: $comment, custom: $custom, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
+    return 'ActivityUpdateCommentRequest(comment: $comment, attachments: $attachments, custom: $custom, handleMentionNotifications: $handleMentionNotifications, mentionedUserIds: $mentionedUserIds, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
   }
 }
 
@@ -63,7 +82,10 @@ abstract mixin class $ActivityUpdateCommentRequestCopyWith<$Res> {
   @useResult
   $Res call({
     String? comment,
+    List<Attachment>? attachments,
     Map<String, Object?>? custom,
+    bool? handleMentionNotifications,
+    List<String>? mentionedUserIds,
     bool? skipEnrichUrl,
     bool? skipPush,
   });
@@ -82,7 +104,10 @@ class _$ActivityUpdateCommentRequestCopyWithImpl<$Res> implements $ActivityUpdat
   @override
   $Res call({
     Object? comment = freezed,
+    Object? attachments = freezed,
     Object? custom = freezed,
+    Object? handleMentionNotifications = freezed,
+    Object? mentionedUserIds = freezed,
     Object? skipEnrichUrl = freezed,
     Object? skipPush = freezed,
   }) {
@@ -92,10 +117,22 @@ class _$ActivityUpdateCommentRequestCopyWithImpl<$Res> implements $ActivityUpdat
             ? _self.comment
             : comment // ignore: cast_nullable_to_non_nullable
                   as String?,
+        attachments: freezed == attachments
+            ? _self.attachments
+            : attachments // ignore: cast_nullable_to_non_nullable
+                  as List<Attachment>?,
         custom: freezed == custom
             ? _self.custom
             : custom // ignore: cast_nullable_to_non_nullable
                   as Map<String, Object?>?,
+        handleMentionNotifications: freezed == handleMentionNotifications
+            ? _self.handleMentionNotifications
+            : handleMentionNotifications // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        mentionedUserIds: freezed == mentionedUserIds
+            ? _self.mentionedUserIds
+            : mentionedUserIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
         skipEnrichUrl: freezed == skipEnrichUrl
             ? _self.skipEnrichUrl
             : skipEnrichUrl // ignore: cast_nullable_to_non_nullable

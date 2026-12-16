@@ -102,11 +102,13 @@ class FeedsRepository {
   Future<Result<void>> deleteFeed(
     FeedId feedId, {
     bool hardDelete = false,
+    bool? purgeUserActivities,
   }) {
     return _api.deleteFeed(
       feedGroupId: feedId.group,
       feedId: feedId.id,
       hardDelete: hardDelete,
+      purgeUserActivities: purgeUserActivities,
     );
   }
 
@@ -219,10 +221,16 @@ class FeedsRepository {
   Future<Result<FollowData>> unfollow({
     required FeedId source,
     required FeedId target,
+    bool? keepHistory,
+    bool? deleteNotificationActivity,
+    bool? enrichOwnFields,
   }) async {
     final result = await _api.unfollow(
       source: source.rawValue,
       target: target.rawValue,
+      keepHistory: keepHistory,
+      deleteNotificationActivity: deleteNotificationActivity,
+      enrichOwnFields: enrichOwnFields,
     );
 
     return result.map((response) => response.follow.toModel());

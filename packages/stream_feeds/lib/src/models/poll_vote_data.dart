@@ -19,6 +19,7 @@ class PollVoteData with _$PollVoteData {
     required this.pollId,
     required this.updatedAt,
     this.answerText,
+    this.answerTextI18n,
     this.user,
     this.userId,
   });
@@ -26,6 +27,10 @@ class PollVoteData with _$PollVoteData {
   /// The text of the answer, if any.
   @override
   final String? answerText;
+
+  /// Translations of [answerText], keyed by language code.
+  @override
+  final Map<String, String>? answerTextI18n;
 
   /// The date and time when the vote was created.
   @override
@@ -65,6 +70,7 @@ extension PollVoteResponseMapper on PollVoteResponseData {
   PollVoteData toModel() {
     return PollVoteData(
       answerText: answerText,
+      answerTextI18n: answerTextI18n,
       createdAt: createdAt,
       id: id,
       optionId: optionId,

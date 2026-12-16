@@ -6144,4 +6144,404 @@ void main() {
       ),
     );
   });
+
+  // ==========================================================================
+  // Feed - Request parameters and response fields
+  // ==========================================================================
+
+  group('Feed - request parameters', () {
+    const feedId = FeedId(group: 'user', id: 'john');
+    const targetFeedId = FeedId(group: 'group', id: 'target');
+
+    feedTest(
+      'getOrCreate() - sends activityIdAround, discardActors, friendReactionsOptions, '
+      'overwriteInterestWeights and viewerLocation',
+      build: (client) => client.feedFromQuery(
+        const FeedQuery(
+          fid: feedId,
+          activityIdAround: 'activity-5',
+          discardActors: ['spammer'],
+          friendReactionsOptions: FriendReactionsOptions(enabled: true, limit: 2),
+          interestWeights: {'sports': 2.0},
+          overwriteInterestWeights: true,
+          viewerLocation: Location(lat: 52.37, lng: 4.89),
+        ),
+      ),
+      body: (tester) async {
+        const request = GetOrCreateFeedRequest(
+          watch: true,
+          idAround: 'activity-5',
+          discardActors: ['spammer'],
+          friendReactionsOptions: FriendReactionsOptions(enabled: true, limit: 2),
+          interestWeights: {'sports': 2.0},
+          overwriteInterestWeights: true,
+          viewerLocation: Location(lat: 52.37, lng: 4.89),
+        );
+        tester.mockApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: request,
+          ),
+          result: createDefaultGetOrCreateFeedResponse(),
+        );
+
+        final result = await tester.feed.getOrCreate();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: request,
+          ),
+        );
+      },
+    );
+
+    feedTest(
+      'getOrCreate() - sends the feed location and member membershipLevel',
+      build: (client) => client.feedFromQuery(
+        const FeedQuery(
+          fid: feedId,
+          data: FeedInputData(
+            location: Location(lat: 52.37, lng: 4.89),
+            members: [
+              FeedMemberRequestData(userId: 'leia', membershipLevel: 'gold'),
+            ],
+          ),
+        ),
+      ),
+      body: (tester) async {
+        const request = GetOrCreateFeedRequest(
+          watch: true,
+          data: FeedInput(
+            location: Location(lat: 52.37, lng: 4.89),
+            members: [FeedMemberRequest(userId: 'leia', membershipLevel: 'gold')],
+          ),
+        );
+        tester.mockApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: request,
+          ),
+          result: createDefaultGetOrCreateFeedResponse(),
+        );
+
+        final result = await tester.feed.getOrCreate();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: request,
+          ),
+        );
+      },
+    );
+
+    feedTest(
+      'queryMoreActivities() - does not send activityIdAround for later pages',
+      build: (client) => client.feedFromQuery(
+        const FeedQuery(fid: feedId, activityIdAround: 'activity-5'),
+      ),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(next: 'next-cursor'),
+      ),
+      body: (tester) async {
+        const nextPageRequest = GetOrCreateFeedRequest(next: 'next-cursor', watch: true);
+        tester.mockApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: nextPageRequest,
+          ),
+          result: createDefaultGetOrCreateFeedResponse(),
+        );
+
+        final result = await tester.feed.queryMoreActivities();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getOrCreateFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            getOrCreateFeedRequest: nextPageRequest,
+          ),
+        );
+      },
+    );
+
+    feedTest(
+      'follow() - sends skipPush, activityCopyLimit, activityCopyAfter and enrichOwnFields',
+      build: (client) => client.feedFromId(feedId),
+      body: (tester) async {
+        final copyAfter = DateTime.utc(2026, 1, 1);
+        final request = FollowRequest(
+          source: feedId.rawValue,
+          target: targetFeedId.rawValue,
+          skipPush: true,
+          activityCopyLimit: 10,
+          activityCopyAfter: copyAfter,
+          enrichOwnFields: true,
+        );
+        tester.mockApi(
+          (api) => api.follow(followRequest: request),
+          result: SingleFollowResponse(
+            duration: '0ms',
+            follow: createDefaultFollowResponse(sourceId: feedId.id, targetId: targetFeedId.id),
+          ),
+        );
+
+        final result = await tester.feed.follow(
+          targetFid: targetFeedId,
+          skipPush: true,
+          activityCopyLimit: 10,
+          activityCopyAfter: copyAfter,
+          enrichOwnFields: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi((api) => api.follow(followRequest: request));
+      },
+    );
+
+    feedTest(
+      'unfollow() - sends keepHistory, deleteNotificationActivity and enrichOwnFields',
+      build: (client) => client.feedFromId(feedId),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.unfollow(
+            source: feedId.rawValue,
+            target: targetFeedId.rawValue,
+            keepHistory: true,
+            deleteNotificationActivity: true,
+            enrichOwnFields: true,
+          ),
+          result: UnfollowResponse(
+            duration: '0ms',
+            follow: createDefaultFollowResponse(sourceId: feedId.id, targetId: targetFeedId.id),
+          ),
+        );
+
+        final result = await tester.feed.unfollow(
+          targetFid: targetFeedId,
+          keepHistory: true,
+          deleteNotificationActivity: true,
+          enrichOwnFields: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.unfollow(
+            source: feedId.rawValue,
+            target: targetFeedId.rawValue,
+            keepHistory: true,
+            deleteNotificationActivity: true,
+            enrichOwnFields: true,
+          ),
+        );
+      },
+    );
+
+    feedTest(
+      'deleteFeed() - sends purgeUserActivities',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.deleteFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            hardDelete: true,
+            purgeUserActivities: true,
+          ),
+          result: const DeleteFeedResponse(taskId: 'task-1', duration: '0ms'),
+        );
+
+        final result = await tester.feed.deleteFeed(
+          hardDelete: true,
+          purgeUserActivities: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.deleteFeed(
+            feedGroupId: feedId.group,
+            feedId: feedId.id,
+            hardDelete: true,
+            purgeUserActivities: true,
+          ),
+        );
+      },
+    );
+
+    feedTest(
+      'deleteComment() - sends hardDelete',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.deleteComment(id: 'comment-1', hardDelete: true),
+          result: createDefaultDeleteCommentResponse(
+            commentId: 'comment-1',
+            activityId: 'activity-1',
+            objectId: 'activity-1',
+          ),
+        );
+
+        final result = await tester.feed.deleteComment(
+          commentId: 'comment-1',
+          hardDelete: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.deleteComment(id: 'comment-1', hardDelete: true),
+        );
+      },
+    );
+
+    feedTest(
+      'addComment() - sends id and skipPush',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(),
+      body: (tester) async {
+        const request = AddCommentRequest(
+          comment: 'Hello',
+          id: 'my-comment-id',
+          objectId: 'activity-1',
+          objectType: 'activity',
+          skipPush: true,
+        );
+        tester.mockApi(
+          (api) => api.addComment(addCommentRequest: request),
+          result: createDefaultAddCommentResponse(
+            commentId: 'my-comment-id',
+            objectId: 'activity-1',
+          ),
+        );
+
+        final result = await tester.feed.addComment(
+          request: const ActivityAddCommentRequest(
+            activityId: 'activity-1',
+            comment: 'Hello',
+            id: 'my-comment-id',
+            skipPush: true,
+          ),
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi((api) => api.addComment(addCommentRequest: request));
+      },
+    );
+
+    feedTest(
+      'addActivity() - sends collections',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(),
+      body: (tester) async {
+        const collection = CollectionRequest(
+          name: 'movies',
+          id: 'movie-1',
+          custom: {'title': 'Star Wars'},
+        );
+        const request = AddActivityRequest(
+          type: 'post',
+          feeds: ['user:john'],
+          collections: [collection],
+        );
+        tester.mockApi(
+          (api) => api.addActivity(addActivityRequest: request),
+          result: AddActivityResponse(
+            duration: '0ms',
+            activity: createDefaultActivityResponse(id: 'activity-1'),
+          ),
+        );
+
+        final result = await tester.feed.addActivity(
+          request: const FeedAddActivityRequest(
+            type: 'post',
+            collections: [collection],
+          ),
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi((api) => api.addActivity(addActivityRequest: request));
+      },
+    );
+  });
+
+  group('Feed - response fields', () {
+    const feedId = FeedId(group: 'user', id: 'john');
+
+    feedTest(
+      'getOrCreate() - exposes ranking fields that an ActivityUpdatedEvent keeps',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          activities: [
+            createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]).copyWith(
+              position: 3,
+              reasons: ['following'],
+              scoreVars: {'likes': 5},
+              selectorSource: 'following',
+              moderationAction: 'flag',
+            ),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        final activity = tester.feedState.activities.single;
+        expect(activity.position, 3);
+        expect(activity.reasons, ['following']);
+        expect(activity.scoreVars, {'likes': 5});
+        expect(activity.selectorSource, 'following');
+        expect(activity.moderationAction, 'flag');
+
+        // Events never carry the ranking fields.
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: feedId.rawValue,
+            activity: createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ).copyWith(text: 'edited'),
+          ),
+        );
+
+        final updated = tester.feedState.activities.single;
+        expect(updated.text, 'edited');
+        expect(updated.position, 3);
+        expect(updated.reasons, ['following']);
+        expect(updated.scoreVars, {'likes': 5});
+        expect(updated.selectorSource, 'following');
+      },
+    );
+
+    feedTest(
+      'getOrCreate() - exposes isWatched and userCountTruncated on aggregated activities',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          aggregatedActivities: [
+            createDefaultAggregatedActivityResponse(
+              isWatched: true,
+              userCountTruncated: true,
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final aggregated = tester.feedState.aggregatedActivities.single;
+        expect(aggregated.isWatched, isTrue);
+        expect(aggregated.userCountTruncated, isTrue);
+      },
+    );
+  });
 }

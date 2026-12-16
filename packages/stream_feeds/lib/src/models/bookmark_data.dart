@@ -3,18 +3,21 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../generated/api/models.dart';
 import 'activity_data.dart';
 import 'bookmark_folder_data.dart';
+import 'comment_data.dart';
 import 'user_data.dart';
 
 part 'bookmark_data.freezed.dart';
 
 /// A bookmark in the Stream Feeds system.
 ///
-/// Allows users to save activities for later reference. Can be organized into
-/// folders and provides efficient retrieval of saved content across devices.
+/// Allows users to save activities and comments for later reference. Can be
+/// organized into folders and provides efficient retrieval of saved content
+/// across devices.
 @freezed
 class BookmarkData with _$BookmarkData {
   const BookmarkData({
     required this.activity,
+    this.comment,
     required this.createdAt,
     this.folder,
     required this.updatedAt,
@@ -22,9 +25,14 @@ class BookmarkData with _$BookmarkData {
     this.custom,
   });
 
-  /// The activity that has been bookmarked.
+  /// The activity that has been bookmarked, or the activity of the
+  /// bookmarked [comment].
   @override
   final ActivityData activity;
+
+  /// The comment that has been bookmarked, if this is a comment bookmark.
+  @override
+  final CommentData? comment;
 
   /// The date and time when the bookmark was created.
   @override
@@ -46,9 +54,17 @@ class BookmarkData with _$BookmarkData {
   @override
   final Map<String, Object?>? custom;
 
-  /// Unique identifier for the bookmark, generated from the activity ID and the user ID.
+  /// The ID of the bookmarked object: the [comment] ID for a comment
+  /// bookmark, otherwise the [activity] ID.
+  String get objectId => comment?.id ?? activity.id;
+
+  /// The type of the bookmarked object: `comment` for a comment bookmark,
+  /// otherwise `activity`.
+  String get objectType => comment != null ? 'comment' : 'activity';
+
+  /// Unique identifier for the bookmark, generated from the [objectId] and the user ID.
   /// This identifier is used for simpler identification of bookmarks.
-  String get id => '${activity.id}${user.id}';
+  String get id => '$objectId${user.id}';
 }
 
 /// Extension function to convert a [BookmarkResponse] to a [BookmarkData] model.
@@ -60,6 +76,7 @@ extension BookmarkResponseMapper on BookmarkResponse {
   BookmarkData toModel() {
     return BookmarkData(
       activity: activity.toModel(),
+      comment: comment?.toModel(),
       createdAt: createdAt,
       folder: folder?.toModel(),
       updatedAt: updatedAt,

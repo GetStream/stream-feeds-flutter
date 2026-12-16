@@ -739,4 +739,21 @@ void main() {
       },
     );
   });
+
+  group('User List - id range', () {
+    userListTest(
+      'should send idGt, idGte, idLt and idLte',
+      build: (client) => client.userList(
+        const UsersQuery(idGt: 'a', idGte: 'b', idLt: 'y', idLte: 'z'),
+      ),
+      setUp: (tester) => tester.get(),
+      body: (tester) {
+        final payload = tester.capturedQueryUsersPayload;
+        expect(payload.idGt, 'a');
+        expect(payload.idGte, 'b');
+        expect(payload.idLt, 'y');
+        expect(payload.idLte, 'z');
+      },
+    );
+  });
 }

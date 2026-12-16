@@ -556,4 +556,24 @@ void main() {
       },
     );
   });
+
+  group('Poll List - translations', () {
+    pollListTest(
+      'get - should expose the translated poll name',
+      build: (client) => client.pollList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => QueryPollsResponse(
+          duration: response.duration,
+          polls: [
+            createDefaultPollResponse(id: 'poll-1').copyWith(
+              nameI18n: const {'nl': 'Peiling'},
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        expect(tester.pollListState.polls.single.nameI18n, {'nl': 'Peiling'});
+      },
+    );
+  });
 }

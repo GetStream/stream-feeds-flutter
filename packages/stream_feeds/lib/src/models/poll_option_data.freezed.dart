@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$PollOptionData {
   String get id;
   String get text;
+  Map<String, String>? get textI18n;
   Map<String, Object?>? get custom;
 
   /// Create a copy of PollOptionData
@@ -33,6 +34,7 @@ mixin _$PollOptionData {
             other is PollOptionData &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.text, text) || other.text == text) &&
+            const DeepCollectionEquality().equals(other.textI18n, textI18n) &&
             const DeepCollectionEquality().equals(other.custom, custom));
   }
 
@@ -41,12 +43,13 @@ mixin _$PollOptionData {
     runtimeType,
     id,
     text,
+    const DeepCollectionEquality().hash(textI18n),
     const DeepCollectionEquality().hash(custom),
   );
 
   @override
   String toString() {
-    return 'PollOptionData(id: $id, text: $text, custom: $custom)';
+    return 'PollOptionData(id: $id, text: $text, textI18n: $textI18n, custom: $custom)';
   }
 }
 
@@ -57,7 +60,12 @@ abstract mixin class $PollOptionDataCopyWith<$Res> {
     $Res Function(PollOptionData) _then,
   ) = _$PollOptionDataCopyWithImpl;
   @useResult
-  $Res call({String id, String text, Map<String, Object?>? custom});
+  $Res call({
+    String id,
+    String text,
+    Map<String, String>? textI18n,
+    Map<String, Object?>? custom,
+  });
 }
 
 /// @nodoc
@@ -74,6 +82,7 @@ class _$PollOptionDataCopyWithImpl<$Res> implements $PollOptionDataCopyWith<$Res
   $Res call({
     Object? id = null,
     Object? text = null,
+    Object? textI18n = freezed,
     Object? custom = freezed,
   }) {
     return _then(
@@ -86,6 +95,10 @@ class _$PollOptionDataCopyWithImpl<$Res> implements $PollOptionDataCopyWith<$Res
             ? _self.text
             : text // ignore: cast_nullable_to_non_nullable
                   as String,
+        textI18n: freezed == textI18n
+            ? _self.textI18n
+            : textI18n // ignore: cast_nullable_to_non_nullable
+                  as Map<String, String>?,
         custom: freezed == custom
             ? _self.custom
             : custom // ignore: cast_nullable_to_non_nullable

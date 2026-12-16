@@ -19,10 +19,12 @@ mixin _$ActivityAddCommentRequest {
   List<StreamAttachment>? get attachmentUploads;
   String get comment;
   bool? get createNotificationActivity;
+  String? get id;
   List<String>? get mentionedUserIds;
   String? get parentId;
   Map<String, Object?>? get custom;
   bool? get skipEnrichUrl;
+  bool? get skipPush;
 
   /// Create a copy of ActivityAddCommentRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -55,13 +57,15 @@ mixin _$ActivityAddCommentRequest {
                   createNotificationActivity,
                 ) ||
                 other.createNotificationActivity == createNotificationActivity) &&
+            (identical(other.id, id) || other.id == id) &&
             const DeepCollectionEquality().equals(
               other.mentionedUserIds,
               mentionedUserIds,
             ) &&
             (identical(other.parentId, parentId) || other.parentId == parentId) &&
             const DeepCollectionEquality().equals(other.custom, custom) &&
-            (identical(other.skipEnrichUrl, skipEnrichUrl) || other.skipEnrichUrl == skipEnrichUrl));
+            (identical(other.skipEnrichUrl, skipEnrichUrl) || other.skipEnrichUrl == skipEnrichUrl) &&
+            (identical(other.skipPush, skipPush) || other.skipPush == skipPush));
   }
 
   @override
@@ -73,15 +77,17 @@ mixin _$ActivityAddCommentRequest {
     const DeepCollectionEquality().hash(attachmentUploads),
     comment,
     createNotificationActivity,
+    id,
     const DeepCollectionEquality().hash(mentionedUserIds),
     parentId,
     const DeepCollectionEquality().hash(custom),
     skipEnrichUrl,
+    skipPush,
   );
 
   @override
   String toString() {
-    return 'ActivityAddCommentRequest(activityId: $activityId, activityType: $activityType, attachments: $attachments, attachmentUploads: $attachmentUploads, comment: $comment, createNotificationActivity: $createNotificationActivity, mentionedUserIds: $mentionedUserIds, parentId: $parentId, custom: $custom, skipEnrichUrl: $skipEnrichUrl)';
+    return 'ActivityAddCommentRequest(activityId: $activityId, activityType: $activityType, attachments: $attachments, attachmentUploads: $attachmentUploads, comment: $comment, createNotificationActivity: $createNotificationActivity, id: $id, mentionedUserIds: $mentionedUserIds, parentId: $parentId, custom: $custom, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
   }
 }
 
@@ -99,10 +105,12 @@ abstract mixin class $ActivityAddCommentRequestCopyWith<$Res> {
     List<Attachment>? attachments,
     List<StreamAttachment>? attachmentUploads,
     bool? createNotificationActivity,
+    String? id,
     List<String>? mentionedUserIds,
     String? parentId,
     Map<String, Object?>? custom,
     bool? skipEnrichUrl,
+    bool? skipPush,
   });
 }
 
@@ -124,10 +132,12 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
     Object? attachments = freezed,
     Object? attachmentUploads = freezed,
     Object? createNotificationActivity = freezed,
+    Object? id = freezed,
     Object? mentionedUserIds = freezed,
     Object? parentId = freezed,
     Object? custom = freezed,
     Object? skipEnrichUrl = freezed,
+    Object? skipPush = freezed,
   }) {
     return _then(
       ActivityAddCommentRequest(
@@ -155,6 +165,10 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
             ? _self.createNotificationActivity
             : createNotificationActivity // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        id: freezed == id
+            ? _self.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
         mentionedUserIds: freezed == mentionedUserIds
             ? _self.mentionedUserIds
             : mentionedUserIds // ignore: cast_nullable_to_non_nullable
@@ -170,6 +184,10 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
         skipEnrichUrl: freezed == skipEnrichUrl
             ? _self.skipEnrichUrl
             : skipEnrichUrl // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        skipPush: freezed == skipPush
+            ? _self.skipPush
+            : skipPush // ignore: cast_nullable_to_non_nullable
                   as bool?,
       ),
     );

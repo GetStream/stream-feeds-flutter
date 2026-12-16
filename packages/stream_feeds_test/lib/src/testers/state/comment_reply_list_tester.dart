@@ -148,6 +148,7 @@ final class CommentReplyListTester extends BaseTester<CommentReplyList> {
         next: query.next,
         prev: query.previous,
         repliesLimit: query.repliesLimit,
+        idAround: query.idAround,
         sort: query.sort,
       ),
       result: switch (modifyResponse) {

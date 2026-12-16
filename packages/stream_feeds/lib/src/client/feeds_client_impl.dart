@@ -483,19 +483,25 @@ class StreamFeedsClientImpl with Disposable implements StreamFeedsClient {
   @override
   Future<Result<List<ActivityData>>> upsertActivities({
     required List<api.ActivityRequest> activities,
+    bool? enrichOwnFields,
   }) {
-    return _activitiesRepository.upsertActivities(activities);
+    return _activitiesRepository.upsertActivities(
+      activities,
+      enrichOwnFields: enrichOwnFields,
+    );
   }
 
   @override
   Future<Result<api.DeleteActivitiesResponse>> deleteActivities({
     required List<String> ids,
     bool? hardDelete,
+    bool? deleteNotificationActivity,
   }) {
     return _activitiesRepository.deleteActivities(
       deleteActivitiesRequest: api.DeleteActivitiesRequest(
         ids: ids,
         hardDelete: hardDelete,
+        deleteNotificationActivity: deleteNotificationActivity,
       ),
     );
   }

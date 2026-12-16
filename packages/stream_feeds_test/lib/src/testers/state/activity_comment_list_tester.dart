@@ -142,9 +142,12 @@ final class ActivityCommentListTester extends BaseTester<ActivityCommentList> {
         objectType: query.objectType,
         depth: query.depth,
         sort: query.sort,
+        repliesLimit: query.repliesLimit,
+        idAround: query.idAround,
         limit: query.limit,
         next: query.next,
         prev: query.previous,
+        includeTopLevelCommentCount: query.includeTopLevelCommentCount,
       ),
       result: switch (modifyResponse) {
         final modifier? => modifier(defaultCommentsResponse),

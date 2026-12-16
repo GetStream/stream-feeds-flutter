@@ -718,10 +718,12 @@ FeedMemberResponse createDefaultFeedMemberResponse({
   String id = 'member-id',
   String role = 'member',
   FeedMemberStatus status = FeedMemberStatus.member,
+  MembershipLevelResponse? membershipLevel,
 }) {
   return FeedMemberResponse(
     createdAt: DateTime(2021, 1, 1),
     custom: const {},
+    membershipLevel: membershipLevel,
     role: role,
     status: status,
     updatedAt: DateTime(2021, 2, 1),
@@ -864,6 +866,8 @@ PollVoteResponseData createDefaultPollAnswerResponse({
 AggregatedActivityResponse createDefaultAggregatedActivityResponse({
   List<ActivityResponse>? activities,
   String group = 'group',
+  bool? isWatched,
+  bool userCountTruncated = false,
 }) {
   activities ??= [createDefaultActivityResponse()];
   return AggregatedActivityResponse(
@@ -871,10 +875,11 @@ AggregatedActivityResponse createDefaultAggregatedActivityResponse({
     activityCount: activities.length,
     createdAt: DateTime(2021, 2, 1),
     group: group,
+    isWatched: isWatched,
     score: 0,
     updatedAt: DateTime(2021, 2, 1),
     userCount: 1,
-    userCountTruncated: false,
+    userCountTruncated: userCountTruncated,
   );
 }
 

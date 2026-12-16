@@ -486,9 +486,14 @@ abstract interface class StreamFeedsClient {
   /// );
   /// ```
   ///
+  /// When [enrichOwnFields] is true, the server includes the own fields
+  /// (own follows, followings, capabilities and membership) on the current
+  /// feed of each returned activity.
+  ///
   /// Returns a [Result] containing the list of upserted [ActivityData] or an error.
   Future<Result<List<ActivityData>>> upsertActivities({
     required List<api.ActivityRequest> activities,
+    bool? enrichOwnFields,
   });
 
   /// Deletes multiple activities.
@@ -503,10 +508,14 @@ abstract interface class StreamFeedsClient {
   /// );
   /// ```
   ///
+  /// When [deleteNotificationActivity] is true, the notification activities
+  /// that were created for these activities are deleted too.
+  ///
   /// Returns a [Result] containing the list of deleted activity ids or an error.
   Future<Result<api.DeleteActivitiesResponse>> deleteActivities({
     required List<String> ids,
     bool? hardDelete,
+    bool? deleteNotificationActivity,
   });
 
   /// Creates an activity reaction list instance based on the provided [query].

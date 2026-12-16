@@ -101,8 +101,11 @@ class ModerationRepository {
   /// Retrieves all users that have been blocked by the current user.
   ///
   /// Returns a [Result] containing a [api.GetBlockedUsersResponse] or an error.
-  Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers() async {
-    final result = await _api.getBlockedUsers();
+  Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers({
+    int? limit,
+    String? next,
+  }) async {
+    final result = await _api.getBlockedUsers(limit: limit, next: next);
 
     return result;
   }

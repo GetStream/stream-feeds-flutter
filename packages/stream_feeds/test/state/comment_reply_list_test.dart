@@ -1462,4 +1462,62 @@ void main() {
       },
     );
   });
+
+  group('Comment Reply List - idAround', () {
+    commentReplyListTest(
+      'get - should send idAround, and not for later pages',
+      build: (client) => client.commentReplyList(
+        query.copyWith(idAround: replyId),
+      ),
+      body: (tester) async {
+        final firstPage = query.copyWith(idAround: replyId);
+        tester.mockApi(
+          (api) => api.getCommentReplies(
+            id: firstPage.commentId,
+            depth: firstPage.depth,
+            limit: firstPage.limit,
+            repliesLimit: firstPage.repliesLimit,
+            idAround: replyId,
+            sort: firstPage.sort,
+          ),
+          result: createDefaultCommentRepliesResponse(next: 'next-cursor'),
+        );
+        tester.mockApi(
+          (api) => api.getCommentReplies(
+            id: firstPage.commentId,
+            depth: firstPage.depth,
+            limit: firstPage.limit,
+            repliesLimit: firstPage.repliesLimit,
+            next: 'next-cursor',
+            sort: firstPage.sort,
+          ),
+          result: createDefaultCommentRepliesResponse(),
+        );
+
+        await tester.commentReplyList.get();
+        await tester.commentReplyList.queryMoreReplies();
+
+        tester.verifyApi(
+          (api) => api.getCommentReplies(
+            id: firstPage.commentId,
+            depth: firstPage.depth,
+            limit: firstPage.limit,
+            repliesLimit: firstPage.repliesLimit,
+            idAround: replyId,
+            sort: firstPage.sort,
+          ),
+        );
+        tester.verifyApi(
+          (api) => api.getCommentReplies(
+            id: firstPage.commentId,
+            depth: firstPage.depth,
+            limit: firstPage.limit,
+            repliesLimit: firstPage.repliesLimit,
+            next: 'next-cursor',
+            sort: firstPage.sort,
+          ),
+        );
+      },
+    );
+  });
 }

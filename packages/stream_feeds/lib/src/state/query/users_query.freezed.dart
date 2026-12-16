@@ -18,6 +18,10 @@ mixin _$UsersQuery {
   int? get limit;
   int? get offset;
   bool? get includeDeactivatedUsers;
+  String? get idGt;
+  String? get idGte;
+  String? get idLt;
+  String? get idLte;
 
   /// Create a copy of UsersQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -38,7 +42,11 @@ mixin _$UsersQuery {
                   other.includeDeactivatedUsers,
                   includeDeactivatedUsers,
                 ) ||
-                other.includeDeactivatedUsers == includeDeactivatedUsers));
+                other.includeDeactivatedUsers == includeDeactivatedUsers) &&
+            (identical(other.idGt, idGt) || other.idGt == idGt) &&
+            (identical(other.idGte, idGte) || other.idGte == idGte) &&
+            (identical(other.idLt, idLt) || other.idLt == idLt) &&
+            (identical(other.idLte, idLte) || other.idLte == idLte));
   }
 
   @override
@@ -49,11 +57,15 @@ mixin _$UsersQuery {
     limit,
     offset,
     includeDeactivatedUsers,
+    idGt,
+    idGte,
+    idLt,
+    idLte,
   );
 
   @override
   String toString() {
-    return 'UsersQuery(filter: $filter, sort: $sort, limit: $limit, offset: $offset, includeDeactivatedUsers: $includeDeactivatedUsers)';
+    return 'UsersQuery(filter: $filter, sort: $sort, limit: $limit, offset: $offset, includeDeactivatedUsers: $includeDeactivatedUsers, idGt: $idGt, idGte: $idGte, idLt: $idLt, idLte: $idLte)';
   }
 }
 
@@ -70,6 +82,10 @@ abstract mixin class $UsersQueryCopyWith<$Res> {
     int? limit,
     int? offset,
     bool? includeDeactivatedUsers,
+    String? idGt,
+    String? idGte,
+    String? idLt,
+    String? idLte,
   });
 }
 
@@ -90,6 +106,10 @@ class _$UsersQueryCopyWithImpl<$Res> implements $UsersQueryCopyWith<$Res> {
     Object? limit = freezed,
     Object? offset = freezed,
     Object? includeDeactivatedUsers = freezed,
+    Object? idGt = freezed,
+    Object? idGte = freezed,
+    Object? idLt = freezed,
+    Object? idLte = freezed,
   }) {
     return _then(
       UsersQuery(
@@ -113,6 +133,22 @@ class _$UsersQueryCopyWithImpl<$Res> implements $UsersQueryCopyWith<$Res> {
             ? _self.includeDeactivatedUsers
             : includeDeactivatedUsers // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        idGt: freezed == idGt
+            ? _self.idGt
+            : idGt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        idGte: freezed == idGte
+            ? _self.idGte
+            : idGte // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        idLt: freezed == idLt
+            ? _self.idLt
+            : idLt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        idLte: freezed == idLte
+            ? _self.idLte
+            : idLte // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
