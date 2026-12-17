@@ -2840,6 +2840,36 @@ void main() {
     );
 
     activityTest(
+      'CommentAddedEvent - after a get without comments adds one to the count',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+      },
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: fid.rawValue,
+            activity: createDefaultActivityResponse(id: activityId, feeds: [fid.rawValue]),
+            comment: createDefaultCommentResponse(
+              id: 'comment-new',
+              objectId: activityId,
+              objectType: 'activity',
+            ),
+          ),
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 8);
+      },
+    );
+
+    activityTest(
       'ActivityDeletedEvent - clears the count',
       build: (client) => client.activity(activityId: activityId, fid: fid),
       setUp: (tester) async {
