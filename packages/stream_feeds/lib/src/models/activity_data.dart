@@ -454,6 +454,9 @@ extension ActivityDataMutations on ActivityData {
       poll: updated.poll?.let((it) => poll?.updateWith(it) ?? it),
       // Set only by some reads (a ranked feed, or getActivity), never by
       // events, so a missing value means "not part of this response".
+      // The server omits a zero friendReactionCount, so an enriched read of an
+      // activity without friend reactions also keeps the old ones. That is
+      // rare enough not to need a nullable friendReactions.
       friendReactionCount: updated.friendReactionCount ?? friendReactionCount,
       friendReactions: switch (updated.friendReactionCount) {
         null => friendReactions,

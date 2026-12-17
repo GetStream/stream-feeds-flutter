@@ -127,11 +127,10 @@ class Activity with Disposable {
     bool? skipOwnFollowings,
   }) async {
     // Query the comments in parallel (state will be updated automatically)
-    final commentsRequest = switch (includeComments) {
-      true => _commentsList.get(
-        includeTopLevelCommentCount: includeTopLevelCommentCount,
-      ),
-      false => null,
+    final commentsRequest = switch ((includeComments, includeTopLevelCommentCount)) {
+      (false, _) => null,
+      (true, true) => _commentsList.getWithTopLevelCommentCount(),
+      (true, _) => queryComments(),
     };
 
     final result = await activitiesRepository.getActivity(

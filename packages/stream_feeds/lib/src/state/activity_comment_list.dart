@@ -58,16 +58,14 @@ class ActivityCommentList extends Disposable {
 
   /// Queries the initial list of activity comments based on the provided [ActivityCommentsQuery].
   ///
-  /// When [includeTopLevelCommentCount] is set, it replaces
-  /// [ActivityCommentsQuery.includeTopLevelCommentCount] for this request.
-  ///
   /// Returns a [Result] containing a list of [CommentData] or an error.
-  Future<Result<List<CommentData>>> get({bool? includeTopLevelCommentCount}) {
-    if (includeTopLevelCommentCount == null) return _queryComments(query);
+  Future<Result<List<CommentData>>> get() => _queryComments(query);
 
-    return _queryComments(
-      query.copyWith(includeTopLevelCommentCount: includeTopLevelCommentCount),
-    );
+  // Queries the initial list like [get], also asking for the top-level
+  // comment count.
+  @internal
+  Future<Result<List<CommentData>>> getWithTopLevelCommentCount() {
+    return _queryComments(query.copyWith(includeTopLevelCommentCount: true));
   }
 
   /// Loads more activity comments based on the current pagination state.
@@ -92,8 +90,7 @@ class ActivityCommentList extends Disposable {
       previous: null,
       // The server rejects idAround together with a page cursor.
       idAround: null,
-      // The count is the same on every page, so only the first page asks
-      // for it.
+      // The count is the same on every page.
       includeTopLevelCommentCount: null,
     );
 

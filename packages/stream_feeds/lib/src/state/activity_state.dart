@@ -38,9 +38,15 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
       state = state.copyWith(
         comments: commentListState.comments,
         commentsPagination: commentListState.pagination,
-        topLevelCommentCount: commentListState.topLevelCommentCount ?? state.activity?.topLevelCommentCount,
+        topLevelCommentCount: _topLevelCommentCountFor(state.activity),
       );
     });
+  }
+
+  // The comment list keeps its count up to date, so it wins over the count
+  // the activity was loaded with.
+  int? _topLevelCommentCountFor(ActivityData? activity) {
+    return commentList.value.topLevelCommentCount ?? activity?.topLevelCommentCount;
   }
 
   /// Handles the deletion of the activity.
@@ -59,9 +65,7 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
 
     state = state.copyWith(
       activity: updatedActivity,
-      // The comment list keeps its count up to date, so it wins over the
-      // count the activity was loaded with.
-      topLevelCommentCount: commentList.value.topLevelCommentCount ?? updatedActivity.topLevelCommentCount,
+      topLevelCommentCount: _topLevelCommentCountFor(updatedActivity),
     );
   }
 

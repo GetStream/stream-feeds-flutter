@@ -44,7 +44,7 @@
 - A comment bookmark no longer shows up in its activity's `ownBookmarks`
 - Activity events no longer clear `ActivityData.friendReactions` and `friendReactionCount`
 - In an `ActivityList`, an activity event no longer drops the fields events do not carry, such as the own reactions and bookmarks
-- Editing a comment no longer adds it to `ActivityData.comments` or changes the comment counts
+- Editing or fetching a comment no longer adds it to `ActivityData.comments` or changes the comment counts
 - `Activity.state` now takes the own fields of the current feed from an update made with `enrichOwnFields`, as feeds already did
 
 ### 🔄 Changed

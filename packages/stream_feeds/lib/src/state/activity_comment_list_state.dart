@@ -72,7 +72,10 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
       final isNew = updatedComments.length > state.comments.length;
       state = state.copyWith(
         comments: updatedComments,
-        topLevelCommentCount: isNew ? state.topLevelCommentCount?.let((it) => it + 1) : state.topLevelCommentCount,
+        topLevelCommentCount: switch (state.topLevelCommentCount) {
+          final count? when isNew => count + 1,
+          final count => count,
+        },
       );
       return;
     }
