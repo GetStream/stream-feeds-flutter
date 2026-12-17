@@ -33,7 +33,7 @@
 - `ModerationClient.getBlockedUsers()` takes `limit` and `next`
 - `FeedAddActivityRequest` takes `collections`; `ActivityAddCommentRequest` takes `id` and `skipPush`; `ActivityUpdateCommentRequest` takes `attachments`, `mentionedUserIds` and `handleMentionNotifications`; `FeedInputData` takes `location`; `FeedMemberRequestData` takes `membershipLevel`
 - `ActivityData` has `position`, `reasons`, `scoreVars`, `selectorSource`, `moderationAction` and `topLevelCommentCount`; activity events keep all of these except `moderationAction`, which events carry
-- `AggregatedActivityData` has `isWatched` and `userCountTruncated`
+- `AggregatedActivityData` has `isWatched` and `userCountTruncated`; marking every activity of a group watched sets the group's `isWatched` too
 - `BookmarkData` has `comment`, `objectId` and `objectType`, to tell comment bookmarks from activity bookmarks
 - `CommentData.hidden`, `FeedMemberData.membershipLevel` and `Moderation.blocklistsMatched`
 - Polls have translations: `PollData.nameI18n` and `descriptionI18n`, `PollOptionData.textI18n` and `PollVoteData.answerTextI18n`

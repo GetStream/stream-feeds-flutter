@@ -836,15 +836,25 @@ extension on FeedState {
   /// Marks specific activities as watched in this feed state.
   ///
   /// Updates activities with IDs in [watchedIds] to set their watched status to true.
-  /// Updates both the main activities list and aggregated activities.
+  /// Updates both the main activities list and aggregated activities. A group
+  /// whose activities are now all watched is marked watched too.
   ///
   /// Returns a new [FeedState] instance with the updated activities.
   FeedState markWatched(Set<String> watchedIds) {
-    return updateActivitiesWhere(
+    final updated = updateActivitiesWhere(
       (it) => watchedIds.contains(it.id),
       update: (it) => it.copyWith(isWatched: true),
       updateAggregatedActivities: true,
     );
+
+    final updatedAggregated = updated.aggregatedActivities.map((group) {
+      if (group.isWatched ?? false) return group;
+      if (!group.activities.any((it) => watchedIds.contains(it.id))) return group;
+      if (!group.activities.every((it) => it.isWatched ?? false)) return group;
+      return group.copyWith(isWatched: true);
+    }).toList();
+
+    return updated.copyWith(aggregatedActivities: updatedAggregated);
   }
 
   /// Updates activities in this feed state that match the provided filter.

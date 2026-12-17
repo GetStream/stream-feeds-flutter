@@ -1464,14 +1464,31 @@ void main() {
   });
 
   group('Comment Reply List - idAround', () {
+    final firstPage = query.copyWith(idAround: replyId);
+
+    void mockFirstPage(CommentReplyListTester tester) {
+      tester.mockApi(
+        (api) => api.getCommentReplies(
+          id: firstPage.commentId,
+          depth: firstPage.depth,
+          limit: firstPage.limit,
+          repliesLimit: firstPage.repliesLimit,
+          idAround: replyId,
+          sort: firstPage.sort,
+        ),
+        result: createDefaultCommentRepliesResponse(next: 'next-cursor'),
+      );
+    }
+
     commentReplyListTest(
-      'get - should send idAround, and not for later pages',
-      build: (client) => client.commentReplyList(
-        query.copyWith(idAround: replyId),
-      ),
+      'get - should send idAround',
+      build: (client) => client.commentReplyList(firstPage),
       body: (tester) async {
-        final firstPage = query.copyWith(idAround: replyId);
-        tester.mockApi(
+        mockFirstPage(tester);
+
+        await tester.commentReplyList.get();
+
+        tester.verifyApi(
           (api) => api.getCommentReplies(
             id: firstPage.commentId,
             depth: firstPage.depth,
@@ -1480,8 +1497,18 @@ void main() {
             idAround: replyId,
             sort: firstPage.sort,
           ),
-          result: createDefaultCommentRepliesResponse(next: 'next-cursor'),
         );
+      },
+    );
+
+    commentReplyListTest(
+      'queryMoreReplies - should not send idAround for later pages',
+      build: (client) => client.commentReplyList(firstPage),
+      setUp: (tester) async {
+        mockFirstPage(tester);
+        await tester.commentReplyList.get();
+      },
+      body: (tester) async {
         tester.mockApi(
           (api) => api.getCommentReplies(
             id: firstPage.commentId,
@@ -1494,19 +1521,8 @@ void main() {
           result: createDefaultCommentRepliesResponse(),
         );
 
-        await tester.commentReplyList.get();
         await tester.commentReplyList.queryMoreReplies();
 
-        tester.verifyApi(
-          (api) => api.getCommentReplies(
-            id: firstPage.commentId,
-            depth: firstPage.depth,
-            limit: firstPage.limit,
-            repliesLimit: firstPage.repliesLimit,
-            idAround: replyId,
-            sort: firstPage.sort,
-          ),
-        );
         tester.verifyApi(
           (api) => api.getCommentReplies(
             id: firstPage.commentId,

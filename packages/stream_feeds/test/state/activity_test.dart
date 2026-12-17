@@ -2400,37 +2400,44 @@ void main() {
   // ============================================================
 
   group('Activity - request parameters', () {
-    activityTest(
-      'get - sends the comment options and exposes topLevelCommentCount',
-      build: (client) => client.activity(activityId: activityId, fid: fid),
-      body: (tester) async {
-        tester.mockApi(
-          (api) => api.getActivity(
-            id: activityId,
-            commentLimit: 5,
-            commentSort: CommentsSort.top,
-            includeTopLevelCommentCount: true,
-            skipOwnFollowings: true,
-          ),
-          result: GetActivityResponse(
-            activity: createDefaultActivityResponse(
-              id: activityId,
-              feeds: [fid.rawValue],
-            ).copyWith(topLevelCommentCount: 7),
-            duration: '0ms',
-          ),
-        );
-
-        final result = await tester.activity.get(
-          includeComments: false,
+    void mockGetWithCommentOptions(ActivityTester tester) {
+      tester.mockApi(
+        (api) => api.getActivity(
+          id: activityId,
           commentLimit: 5,
           commentSort: CommentsSort.top,
           includeTopLevelCommentCount: true,
           skipOwnFollowings: true,
-        );
+        ),
+        result: GetActivityResponse(
+          activity: createDefaultActivityResponse(
+            id: activityId,
+            feeds: [fid.rawValue],
+          ).copyWith(topLevelCommentCount: 7),
+          duration: '0ms',
+        ),
+      );
+    }
 
-        expect(result.getOrThrow().topLevelCommentCount, 7);
-        expect(tester.activityState.activity?.topLevelCommentCount, 7);
+    Future<Result<ActivityData>> getWithCommentOptions(ActivityTester tester) {
+      return tester.activity.get(
+        includeComments: false,
+        commentLimit: 5,
+        commentSort: CommentsSort.top,
+        includeTopLevelCommentCount: true,
+        skipOwnFollowings: true,
+      );
+    }
+
+    activityTest(
+      'get - sends the comment options',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        mockGetWithCommentOptions(tester);
+
+        final result = await getWithCommentOptions(tester);
+
+        expect(result.isSuccess, isTrue);
         tester.verifyApi(
           (api) => api.getActivity(
             id: activityId,
@@ -2440,6 +2447,19 @@ void main() {
             skipOwnFollowings: true,
           ),
         );
+      },
+    );
+
+    activityTest(
+      'get - exposes topLevelCommentCount on the activity',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        mockGetWithCommentOptions(tester);
+
+        final result = await getWithCommentOptions(tester);
+
+        expect(result.getOrThrow().topLevelCommentCount, 7);
+        expect(tester.activityState.activity?.topLevelCommentCount, 7);
       },
     );
 
@@ -2643,7 +2663,7 @@ void main() {
           depth: 3,
           includeTopLevelCommentCount: true,
         ),
-        result: createDefaultCommentsResponse().copyWith(topLevelCommentCount: 7),
+        result: createDefaultCommentsResponse().copyWith(topLevelCommentCount: 8),
       );
     }
 
@@ -2655,7 +2675,8 @@ void main() {
 
         await tester.activity.get(includeTopLevelCommentCount: true);
 
-        expect(tester.activityState.topLevelCommentCount, 7);
+        // The comment list's count wins over the activity's.
+        expect(tester.activityState.topLevelCommentCount, 8);
         tester.verifyApi(
           (api) => api.getComments(
             objectId: activityId,
@@ -2705,7 +2726,7 @@ void main() {
           ),
         );
 
-        expect(tester.activityState.topLevelCommentCount, 8);
+        expect(tester.activityState.topLevelCommentCount, 9);
       },
     );
   });

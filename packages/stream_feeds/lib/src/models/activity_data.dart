@@ -294,7 +294,7 @@ class ActivityData with _$ActivityData {
   ///
   /// Only set on ranked feeds that use more than one activity selector.
   @override
-  final String? selectorSource;
+  final ActivitySelectorType? selectorSource;
 
   /// The most recent shares of this activity.
   @override
@@ -412,7 +412,7 @@ extension ActivityResponseMapper on ActivityResponse {
       score: score,
       scoreVars: scoreVars,
       searchData: searchData,
-      selectorSource: selectorSource,
+      selectorSource: selectorSource?.let(ActivitySelectorType.new),
       latestShares: [...?latestShares?.map((s) => s.toModel())],
       shareCount: shareCount,
       text: text,
@@ -440,6 +440,10 @@ extension ActivityDataMutations on ActivityData {
   /// an omitted field there means "not fetched", not "empty", so blindly taking it would wipe out
   /// state we already know to be correct. [hasOwnFields] is forwarded to [currentFeed]'s own
   /// merge for the same reason.
+  ///
+  /// The fields only some reads return ([friendReactions], [position], [reasons], [scoreVars],
+  /// [selectorSource] and [topLevelCommentCount]) keep their current value when [updated]
+  /// lacks them.
   ///
   /// Returns a new [ActivityData] instance with the merged data.
   ActivityData updateWith(

@@ -493,49 +493,51 @@ void main() {
   });
 
   group('Comment List - idAround and hidden comments', () {
+    const firstPageRequest = QueryCommentsRequest(filter: {}, idAround: 'comment-5');
+    const nextPageRequest = QueryCommentsRequest(filter: {}, next: 'next-cursor');
+
+    void mockFirstPage(CommentListTester tester) {
+      tester.mockApi(
+        (api) => api.queryComments(queryCommentsRequest: firstPageRequest),
+        result: createDefaultQueryCommentsResponse(next: 'next-cursor'),
+      );
+    }
+
     commentListTest(
-      'get - should send idAround, and not for later pages',
+      'get - should send idAround',
       build: (client) => client.commentList(
         const CommentsQuery(idAround: 'comment-5'),
       ),
       body: (tester) async {
-        tester.mockApi(
-          (api) => api.queryComments(
-            queryCommentsRequest: const QueryCommentsRequest(
-              filter: {},
-              idAround: 'comment-5',
-            ),
-          ),
-          result: createDefaultQueryCommentsResponse(next: 'next-cursor'),
+        mockFirstPage(tester);
+
+        await tester.commentList.get();
+
+        tester.verifyApi(
+          (api) => api.queryComments(queryCommentsRequest: firstPageRequest),
         );
+      },
+    );
+
+    commentListTest(
+      'queryMoreComments - should not send idAround for later pages',
+      build: (client) => client.commentList(
+        const CommentsQuery(idAround: 'comment-5'),
+      ),
+      setUp: (tester) async {
+        mockFirstPage(tester);
+        await tester.commentList.get();
+      },
+      body: (tester) async {
         tester.mockApi(
-          (api) => api.queryComments(
-            queryCommentsRequest: const QueryCommentsRequest(
-              filter: {},
-              next: 'next-cursor',
-            ),
-          ),
+          (api) => api.queryComments(queryCommentsRequest: nextPageRequest),
           result: createDefaultQueryCommentsResponse(),
         );
 
-        await tester.commentList.get();
         await tester.commentList.queryMoreComments();
 
         tester.verifyApi(
-          (api) => api.queryComments(
-            queryCommentsRequest: const QueryCommentsRequest(
-              filter: {},
-              idAround: 'comment-5',
-            ),
-          ),
-        );
-        tester.verifyApi(
-          (api) => api.queryComments(
-            queryCommentsRequest: const QueryCommentsRequest(
-              filter: {},
-              next: 'next-cursor',
-            ),
-          ),
+          (api) => api.queryComments(queryCommentsRequest: nextPageRequest),
         );
       },
     );

@@ -1014,29 +1014,35 @@ void main() {
       },
     );
 
-    activityCommentListTest(
-      'queryMoreComments - asks for the count on the first page only and keeps it',
-      build: (client) => client.activityCommentList(countQuery),
-      setUp: (tester) => tester.get(
+    Future<Result<List<CommentData>>> getFirstPageWithCount(ActivityCommentListTester tester) {
+      return tester.get(
         modifyResponse: (response) => response.copyWith(
           next: 'next-cursor',
           topLevelCommentCount: 4,
         ),
-      ),
+      );
+    }
+
+    void mockNextPage(ActivityCommentListTester tester) {
+      tester.mockApi(
+        (api) => api.getComments(
+          objectId: activityId,
+          objectType: 'activity',
+          next: 'next-cursor',
+        ),
+        result: createDefaultCommentsResponse(),
+      );
+    }
+
+    activityCommentListTest(
+      'queryMoreComments - does not ask for the count on later pages',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getFirstPageWithCount,
       body: (tester) async {
-        tester.mockApi(
-          (api) => api.getComments(
-            objectId: activityId,
-            objectType: 'activity',
-            next: 'next-cursor',
-          ),
-          result: createDefaultCommentsResponse(),
-        );
+        mockNextPage(tester);
 
-        final result = await tester.activityCommentList.queryMoreComments();
+        await tester.activityCommentList.queryMoreComments();
 
-        expect(result.isSuccess, isTrue);
-        expect(tester.activityCommentListState.topLevelCommentCount, 4);
         tester.verifyApi(
           (api) => api.getComments(
             objectId: activityId,
@@ -1044,6 +1050,19 @@ void main() {
             next: 'next-cursor',
           ),
         );
+      },
+    );
+
+    activityCommentListTest(
+      'queryMoreComments - keeps the count from the first page',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getFirstPageWithCount,
+      body: (tester) async {
+        mockNextPage(tester);
+
+        await tester.activityCommentList.queryMoreComments();
+
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
       },
     );
   });

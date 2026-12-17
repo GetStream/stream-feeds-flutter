@@ -1656,4 +1656,42 @@ void main() {
       },
     );
   });
+
+  group('Activity List - activity updates', () {
+    activityListTest(
+      'ActivityUpdatedEvent - keeps the own reactions and bookmarks, which events do not carry',
+      build: (client) => client.activityList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (it) => createDefaultQueryActivitiesResponse(
+          activities: [
+            createDefaultActivityResponse(
+              id: activityId,
+              ownReactions: [
+                createDefaultReactionResponse(activityId: activityId, userId: userId),
+              ],
+              ownBookmarks: [
+                createDefaultBookmarkResponse(userId: userId, activityId: activityId),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId).copyWith(text: 'edited'),
+          ),
+        );
+
+        final activity = tester.activityListState.activities.single;
+        expect(activity.text, 'edited');
+        expect(activity.ownReactions, hasLength(1));
+        expect(activity.ownBookmarks, hasLength(1));
+      },
+    );
+  });
 }

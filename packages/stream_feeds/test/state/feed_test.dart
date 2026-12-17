@@ -4675,6 +4675,52 @@ void main() {
       },
     );
 
+    ActivityMarkEvent markWatched(List<String> ids) {
+      return ActivityMarkEvent(
+        type: EventTypes.activityMarked,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: feedId.rawValue,
+        markWatched: ids,
+      );
+    }
+
+    Future<Result<FeedData>> getOrCreateWithStories(FeedTester tester) {
+      return tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          aggregatedActivities: [
+            createDefaultAggregatedActivityResponse(
+              group: 'group1',
+              activities: initialStories,
+              isWatched: false,
+            ),
+          ],
+        ),
+      );
+    }
+
+    feedTest(
+      'ActivityMarkEvent - watching every story marks the group watched',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithStories,
+      body: (tester) async {
+        await tester.emitEvent(markWatched(['storyActivityId1', 'storyActivityId2']));
+
+        expect(tester.feedState.aggregatedActivities.single.isWatched, isTrue);
+      },
+    );
+
+    feedTest(
+      'ActivityMarkEvent - watching some stories leaves the group unwatched',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithStories,
+      body: (tester) async {
+        await tester.emitEvent(markWatched(['storyActivityId1']));
+
+        expect(tester.feedState.aggregatedActivities.single.isWatched, isFalse);
+      },
+    );
+
     feedTest(
       'queryMoreActivities() - pagination should load more aggregated activities',
       build: (client) => client.feedFromId(feedId),

@@ -55,7 +55,7 @@ mixin _$ActivityData {
   double get score;
   Map<String, Object?>? get scoreVars;
   Map<String, Object?> get searchData;
-  String? get selectorSource;
+  ActivitySelectorType? get selectorSource;
   List<ShareData> get latestShares;
   int get shareCount;
   String? get text;
@@ -289,7 +289,7 @@ abstract mixin class $ActivityDataCopyWith<$Res> {
     double score,
     Map<String, Object?>? scoreVars,
     Map<String, Object?> searchData,
-    String? selectorSource,
+    ActivitySelectorType? selectorSource,
     List<ShareData> latestShares,
     int shareCount,
     String? text,
@@ -542,7 +542,7 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
         selectorSource: freezed == selectorSource
             ? _self.selectorSource
             : selectorSource // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as ActivitySelectorType?,
         latestShares: null == latestShares
             ? _self.latestShares
             : latestShares // ignore: cast_nullable_to_non_nullable

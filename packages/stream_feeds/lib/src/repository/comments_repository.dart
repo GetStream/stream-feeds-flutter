@@ -56,7 +56,8 @@ class CommentsRepository {
   ///
   /// Fetches threaded comments for an activity using the specified [query] parameters.
   ///
-  /// Returns a [Result] containing a [PaginationResult] of [CommentData] or an error.
+  /// Returns a [Result] containing the [PaginationResult] of [CommentData] and the top-level
+  /// comment count, when the query asked for it, or an error.
   Future<Result<({PaginationResult<CommentData> page, int? topLevelCommentCount})>> getComments(
     ActivityCommentsQuery query,
   ) async {
