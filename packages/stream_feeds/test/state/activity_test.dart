@@ -2790,6 +2790,56 @@ void main() {
     );
 
     activityTest(
+      'get - a count missing from the response counts as zero',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(includeTopLevelCommentCount: true);
+      },
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getActivity(id: activityId, includeTopLevelCommentCount: true),
+          result: GetActivityResponse(
+            activity: createDefaultActivityResponse(id: activityId, feeds: [fid.rawValue]),
+            duration: '0ms',
+          ),
+        );
+
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 0);
+      },
+    );
+
+    activityTest(
+      'ActivityUpdatedEvent - a count on the event leaves the live count alone',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(includeTopLevelCommentCount: true);
+      },
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: fid.rawValue,
+            activity: createDefaultActivityResponse(
+              id: activityId,
+              feeds: [fid.rawValue],
+            ).copyWith(topLevelCommentCount: 3),
+          ),
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 7);
+      },
+    );
+
+    activityTest(
       'ActivityDeletedEvent - clears the count',
       build: (client) => client.activity(activityId: activityId, fid: fid),
       setUp: (tester) async {

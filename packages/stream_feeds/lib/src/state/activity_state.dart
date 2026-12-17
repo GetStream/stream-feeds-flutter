@@ -64,12 +64,6 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
     final currentActivity = state.activity;
     final updatedActivity = currentActivity?.updateWith(activity, hasOwnFields: hasOwnFields) ?? activity;
 
-    // Only reads carry the count, so a count here is fresh: hand it to the
-    // comment list, which keeps it up to date from then on.
-    if (activity.topLevelCommentCount case final count?) {
-      commentList.onTopLevelCommentCountLoaded(count);
-    }
-
     state = state.copyWith(
       activity: updatedActivity,
       topLevelCommentCount: _topLevelCommentCountFor(updatedActivity),

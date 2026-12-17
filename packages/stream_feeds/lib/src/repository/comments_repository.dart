@@ -83,7 +83,12 @@ class CommentsRepository {
 
       return (
         page: PaginationResult(items: comments, pagination: pagination),
-        topLevelCommentCount: response.topLevelCommentCount,
+        // The count is optional in the response, so a missing one means zero
+        // when it was asked for.
+        topLevelCommentCount: switch (query.includeTopLevelCommentCount) {
+          true => response.topLevelCommentCount ?? 0,
+          _ => response.topLevelCommentCount,
+        },
       );
     });
   }

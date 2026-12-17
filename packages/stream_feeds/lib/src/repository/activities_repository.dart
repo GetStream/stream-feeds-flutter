@@ -90,7 +90,15 @@ class ActivitiesRepository {
       skipOwnFollowings: skipOwnFollowings,
     );
 
-    return result.map((response) => response.activity.toModel());
+    return result.map((response) {
+      final activity = response.activity.toModel();
+      if (includeTopLevelCommentCount != true) return activity;
+
+      // The count is optional in the response, so a missing one means zero.
+      return activity.copyWith(
+        topLevelCommentCount: activity.topLevelCommentCount ?? 0,
+      );
+    });
   }
 
   /// Updates an existing activity.

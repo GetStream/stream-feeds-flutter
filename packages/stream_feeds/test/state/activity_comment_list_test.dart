@@ -982,6 +982,15 @@ void main() {
     );
 
     activityCommentListTest(
+      'get - a count missing from the response counts as zero',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: (tester) => tester.get(),
+      body: (tester) {
+        expect(tester.activityCommentListState.topLevelCommentCount, 0);
+      },
+    );
+
+    activityCommentListTest(
       'CommentAddedEvent - a top-level comment adds one',
       build: (client) => client.activityCommentList(countQuery),
       setUp: getWithCount,

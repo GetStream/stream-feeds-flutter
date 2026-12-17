@@ -142,6 +142,12 @@ class Activity with Disposable {
     );
 
     result.onSuccess((activity) {
+      // The count was just loaded, so it replaces the one the comment list
+      // keeps up to date. Other activity updates never replace it.
+      if (activity.topLevelCommentCount case final count? when includeTopLevelCommentCount ?? false) {
+        _commentsList.notifier.onTopLevelCommentCountLoaded(count);
+      }
+
       _eventsEmitter.tryEmit(
         ActivityUpdated(scope: FidScope.unknown, activity: activity),
       );
