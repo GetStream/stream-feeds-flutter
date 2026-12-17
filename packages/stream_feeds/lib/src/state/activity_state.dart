@@ -55,6 +55,7 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
       activity: null,
       comments: [], // Clear all comments when the activity is deleted
       commentsPagination: null,
+      topLevelCommentCount: null,
     );
   }
 

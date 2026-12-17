@@ -2729,5 +2729,59 @@ void main() {
         expect(tester.activityState.topLevelCommentCount, 9);
       },
     );
+
+    activityTest(
+      'queryComments - after a get without comments asks for the count and follows events',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+      },
+      body: (tester) async {
+        await tester.activity.queryComments();
+
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: fid.rawValue,
+            activity: createDefaultActivityResponse(id: activityId, feeds: [fid.rawValue]),
+            comment: createDefaultCommentResponse(
+              id: 'comment-new',
+              objectId: activityId,
+              objectType: 'activity',
+            ),
+          ),
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 9);
+      },
+    );
+
+    activityTest(
+      'ActivityDeletedEvent - clears the count',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(includeTopLevelCommentCount: true);
+      },
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityDeletedEvent(
+            type: EventTypes.activityDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: fid.rawValue,
+            activity: createDefaultActivityResponse(id: activityId),
+          ),
+        );
+
+        expect(tester.activityState.topLevelCommentCount, isNull);
+      },
+    );
   });
 }

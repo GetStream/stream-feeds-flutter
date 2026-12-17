@@ -186,8 +186,16 @@ class Activity with Disposable {
 
   /// Queries the comments for this activity.
   ///
+  /// When the activity was loaded with `includeTopLevelCommentCount`, the
+  /// count is loaded again with the comments, so
+  /// [ActivityState.topLevelCommentCount] stays up to date.
+  ///
   /// Returns a [Result] containing a list of [CommentData] or an error.
   Future<Result<List<CommentData>>> queryComments() {
+    if (state.activity?.topLevelCommentCount != null) {
+      return _commentsList.getWithTopLevelCommentCount();
+    }
+
     return _commentsList.get();
   }
 

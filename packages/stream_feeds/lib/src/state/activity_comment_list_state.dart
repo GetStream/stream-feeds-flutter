@@ -53,6 +53,7 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
     state = state.copyWith(
       comments: [], // Clear all comments when the activity is deleted
       pagination: null,
+      topLevelCommentCount: null,
     );
   }
 
