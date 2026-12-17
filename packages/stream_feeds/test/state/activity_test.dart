@@ -2869,6 +2869,55 @@ void main() {
       },
     );
 
+    CommentDeletedEvent commentDeleted(String id) {
+      return CommentDeletedEvent(
+        type: EventTypes.commentDeleted,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: fid.rawValue,
+        comment: createDefaultCommentResponse(
+          id: id,
+          objectId: activityId,
+          objectType: 'activity',
+        ),
+      );
+    }
+
+    activityTest(
+      'CommentDeletedEvent - a top-level comment that was not loaded takes one off',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+      },
+      body: (tester) async {
+        await tester.emitEvent(commentDeleted('comment-not-loaded'));
+
+        expect(tester.activityState.topLevelCommentCount, 6);
+      },
+    );
+
+    activityTest(
+      'CommentDeletedEvent - a repeated delete takes one off only once',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+      },
+      body: (tester) async {
+        await tester.emitEvent(commentDeleted('comment-not-loaded'));
+        await tester.emitEvent(commentDeleted('comment-not-loaded'));
+
+        expect(tester.activityState.topLevelCommentCount, 6);
+      },
+    );
+
     activityTest(
       'ActivityDeletedEvent - clears the count',
       build: (client) => client.activity(activityId: activityId, fid: fid),

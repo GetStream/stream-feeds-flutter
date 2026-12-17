@@ -24,6 +24,10 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
   final String currentUserId;
 
   CommentsSort? _commentSort;
+
+  // Top-level comments already removed, so a repeated delete event (the
+  // local one and the WebSocket one) lowers the count only once.
+  final _removedTopLevelCommentIds = <String>{};
   CommentsSort get commentSort => _commentSort ?? CommentsSort.last;
 
   /// Handles the result of a query for more comments.
@@ -122,8 +126,19 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
         (it) => it.removeAt(removeIndex),
       );
 
+      _removedTopLevelCommentIds.add(comment.id);
       state = state.copyWith(
         comments: updatedComments,
+        topLevelCommentCount: state.topLevelCommentCount?.let((it) => math.max(0, it - 1)),
+      );
+      return;
+    }
+
+    // A top-level comment that was not loaded still lowers the count.
+    if (comment.parentId == null) {
+      if (!_removedTopLevelCommentIds.add(comment.id)) return;
+
+      state = state.copyWith(
         topLevelCommentCount: state.topLevelCommentCount?.let((it) => math.max(0, it - 1)),
       );
       return;
