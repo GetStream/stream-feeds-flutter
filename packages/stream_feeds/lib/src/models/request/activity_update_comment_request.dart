@@ -12,11 +12,11 @@ class ActivityUpdateCommentRequest with _$ActivityUpdateCommentRequest {
   const ActivityUpdateCommentRequest({
     this.comment,
     this.attachments,
-    this.custom,
     this.handleMentionNotifications,
     this.mentionedUserIds,
     this.skipEnrichUrl,
     this.skipPush,
+    this.custom,
   });
 
   @override
@@ -28,9 +28,6 @@ class ActivityUpdateCommentRequest with _$ActivityUpdateCommentRequest {
   /// `null`.
   @override
   final List<Attachment>? attachments;
-
-  @override
-  final Map<String, Object?>? custom;
 
   /// Whether to create notification activities for newly mentioned users,
   /// and delete them for users that are no longer mentioned.
@@ -50,6 +47,9 @@ class ActivityUpdateCommentRequest with _$ActivityUpdateCommentRequest {
 
   @override
   final bool? skipPush;
+
+  @override
+  final Map<String, Object?>? custom;
 }
 
 extension ActivityUpdateCommentRequestMapper on ActivityUpdateCommentRequest {

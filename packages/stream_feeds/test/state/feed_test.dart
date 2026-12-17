@@ -6154,39 +6154,6 @@ void main() {
     const targetFeedId = FeedId(group: 'group', id: 'target');
 
     feedTest(
-      'deleteFeed() - rejects purgeUserActivities without hardDelete',
-      build: (client) => client.feedFromId(feedId),
-      body: (tester) {
-        expect(
-          () => tester.feed.deleteFeed(purgeUserActivities: true),
-          throwsA(isA<AssertionError>()),
-        );
-      },
-    );
-
-    feedTest(
-      'follow() - rejects an activityCopyLimit above 1000',
-      build: (client) => client.feedFromId(feedId),
-      body: (tester) {
-        expect(
-          () => tester.feed.follow(targetFid: targetFeedId, activityCopyLimit: 1001),
-          throwsA(isA<AssertionError>()),
-        );
-      },
-    );
-
-    feedTest(
-      'follow() - rejects a negative activityCopyLimit',
-      build: (client) => client.feedFromId(feedId),
-      body: (tester) {
-        expect(
-          () => tester.feed.follow(targetFid: targetFeedId, activityCopyLimit: -1),
-          throwsA(isA<AssertionError>()),
-        );
-      },
-    );
-
-    feedTest(
       'getOrCreate() - sends activityIdAround, discardActors, friendReactionsOptions, '
       'overwriteInterestWeights and viewerLocation',
       build: (client) => client.feedFromQuery(

@@ -38,7 +38,7 @@ mixin _$ActivityData {
   List<UserData> get mentionedUsers;
   Map<String, int> get metrics;
   Moderation? get moderation;
-  String? get moderationAction;
+  ModerationAction? get moderationAction;
   NotificationContext? get notificationContext;
   List<BookmarkData> get ownBookmarks;
   List<FeedsReactionData> get ownReactions;
@@ -272,7 +272,7 @@ abstract mixin class $ActivityDataCopyWith<$Res> {
     List<UserData> mentionedUsers,
     Map<String, int> metrics,
     Moderation? moderation,
-    String? moderationAction,
+    ModerationAction? moderationAction,
     NotificationContext? notificationContext,
     List<BookmarkData> ownBookmarks,
     List<FeedsReactionData> ownReactions,
@@ -474,7 +474,7 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
         moderationAction: freezed == moderationAction
             ? _self.moderationAction
             : moderationAction // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as ModerationAction?,
         notificationContext: freezed == notificationContext
             ? _self.notificationContext
             : notificationContext // ignore: cast_nullable_to_non_nullable

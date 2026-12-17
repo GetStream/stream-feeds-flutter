@@ -15,11 +15,11 @@ T _$identity<T>(T value) => value;
 mixin _$ActivityUpdateCommentRequest {
   String? get comment;
   List<Attachment>? get attachments;
-  Map<String, Object?>? get custom;
   bool? get handleMentionNotifications;
   List<String>? get mentionedUserIds;
   bool? get skipEnrichUrl;
   bool? get skipPush;
+  Map<String, Object?>? get custom;
 
   /// Create a copy of ActivityUpdateCommentRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -41,7 +41,6 @@ mixin _$ActivityUpdateCommentRequest {
               other.attachments,
               attachments,
             ) &&
-            const DeepCollectionEquality().equals(other.custom, custom) &&
             (identical(
                   other.handleMentionNotifications,
                   handleMentionNotifications,
@@ -52,7 +51,8 @@ mixin _$ActivityUpdateCommentRequest {
               mentionedUserIds,
             ) &&
             (identical(other.skipEnrichUrl, skipEnrichUrl) || other.skipEnrichUrl == skipEnrichUrl) &&
-            (identical(other.skipPush, skipPush) || other.skipPush == skipPush));
+            (identical(other.skipPush, skipPush) || other.skipPush == skipPush) &&
+            const DeepCollectionEquality().equals(other.custom, custom));
   }
 
   @override
@@ -60,16 +60,16 @@ mixin _$ActivityUpdateCommentRequest {
     runtimeType,
     comment,
     const DeepCollectionEquality().hash(attachments),
-    const DeepCollectionEquality().hash(custom),
     handleMentionNotifications,
     const DeepCollectionEquality().hash(mentionedUserIds),
     skipEnrichUrl,
     skipPush,
+    const DeepCollectionEquality().hash(custom),
   );
 
   @override
   String toString() {
-    return 'ActivityUpdateCommentRequest(comment: $comment, attachments: $attachments, custom: $custom, handleMentionNotifications: $handleMentionNotifications, mentionedUserIds: $mentionedUserIds, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
+    return 'ActivityUpdateCommentRequest(comment: $comment, attachments: $attachments, handleMentionNotifications: $handleMentionNotifications, mentionedUserIds: $mentionedUserIds, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush, custom: $custom)';
   }
 }
 
@@ -83,11 +83,11 @@ abstract mixin class $ActivityUpdateCommentRequestCopyWith<$Res> {
   $Res call({
     String? comment,
     List<Attachment>? attachments,
-    Map<String, Object?>? custom,
     bool? handleMentionNotifications,
     List<String>? mentionedUserIds,
     bool? skipEnrichUrl,
     bool? skipPush,
+    Map<String, Object?>? custom,
   });
 }
 
@@ -105,11 +105,11 @@ class _$ActivityUpdateCommentRequestCopyWithImpl<$Res> implements $ActivityUpdat
   $Res call({
     Object? comment = freezed,
     Object? attachments = freezed,
-    Object? custom = freezed,
     Object? handleMentionNotifications = freezed,
     Object? mentionedUserIds = freezed,
     Object? skipEnrichUrl = freezed,
     Object? skipPush = freezed,
+    Object? custom = freezed,
   }) {
     return _then(
       ActivityUpdateCommentRequest(
@@ -121,10 +121,6 @@ class _$ActivityUpdateCommentRequestCopyWithImpl<$Res> implements $ActivityUpdat
             ? _self.attachments
             : attachments // ignore: cast_nullable_to_non_nullable
                   as List<Attachment>?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
         handleMentionNotifications: freezed == handleMentionNotifications
             ? _self.handleMentionNotifications
             : handleMentionNotifications // ignore: cast_nullable_to_non_nullable
@@ -141,6 +137,10 @@ class _$ActivityUpdateCommentRequestCopyWithImpl<$Res> implements $ActivityUpdat
             ? _self.skipPush
             : skipPush // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        custom: freezed == custom
+            ? _self.custom
+            : custom // ignore: cast_nullable_to_non_nullable
+                  as Map<String, Object?>?,
       ),
     );
   }

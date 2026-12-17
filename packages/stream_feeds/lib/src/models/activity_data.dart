@@ -200,7 +200,7 @@ class ActivityData with _$ActivityData {
 
   /// The latest moderation action taken on the activity, if any.
   @override
-  final String? moderationAction;
+  final ModerationAction? moderationAction;
 
   /// Contextual data for notifications related to this activity.
   @override
@@ -393,7 +393,7 @@ extension ActivityResponseMapper on ActivityResponse {
       mentionedUsers: [...mentionedUsers.map((u) => u.toModel())],
       metrics: metrics ?? const {},
       moderation: moderation?.toModel(),
-      moderationAction: moderationAction,
+      moderationAction: moderationAction?.let(ModerationAction.new),
       notificationContext: notificationContext,
       ownBookmarks: [...ownBookmarks.map((b) => b.toModel())],
       ownReactions: [...ownReactions.map((r) => r.toModel())],

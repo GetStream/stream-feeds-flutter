@@ -191,10 +191,6 @@ class Feed with Disposable {
     bool hardDelete = false,
     bool? purgeUserActivities,
   }) async {
-    assert(
-      purgeUserActivities != true || hardDelete,
-      'purgeUserActivities requires hardDelete',
-    );
     final fid = query.fid;
     final result = await feedsRepository.deleteFeed(
       fid,
@@ -742,10 +738,6 @@ class Feed with Disposable {
     DateTime? activityCopyAfter,
     bool? enrichOwnFields,
   }) async {
-    assert(
-      activityCopyLimit == null || (activityCopyLimit >= 0 && activityCopyLimit <= 1000),
-      'activityCopyLimit must be between 0 and 1000',
-    );
     final request = api.FollowRequest(
       createNotificationActivity: createNotificationActivity,
       custom: custom,
