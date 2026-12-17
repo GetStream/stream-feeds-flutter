@@ -48,6 +48,13 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
     );
   }
 
+  /// Replaces the top-level comment count with a freshly loaded one, if the
+  /// list already keeps a count.
+  void onTopLevelCommentCountLoaded(int count) {
+    if (state.topLevelCommentCount == null) return;
+    state = state.copyWith(topLevelCommentCount: count);
+  }
+
   /// Handles the deletion of the activity.
   void onActivityDeleted() {
     state = state.copyWith(

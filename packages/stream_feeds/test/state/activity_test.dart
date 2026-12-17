@@ -2663,7 +2663,7 @@ void main() {
           depth: 3,
           includeTopLevelCommentCount: true,
         ),
-        result: createDefaultCommentsResponse().copyWith(topLevelCommentCount: 8),
+        result: createDefaultCommentsResponse().copyWith(topLevelCommentCount: 7),
       );
     }
 
@@ -2675,8 +2675,7 @@ void main() {
 
         await tester.activity.get(includeTopLevelCommentCount: true);
 
-        // The comment list's count wins over the activity's.
-        expect(tester.activityState.topLevelCommentCount, 8);
+        expect(tester.activityState.topLevelCommentCount, 7);
         tester.verifyApi(
           (api) => api.getComments(
             objectId: activityId,
@@ -2726,7 +2725,7 @@ void main() {
           ),
         );
 
-        expect(tester.activityState.topLevelCommentCount, 9);
+        expect(tester.activityState.topLevelCommentCount, 8);
       },
     );
 
@@ -2758,7 +2757,35 @@ void main() {
           ),
         );
 
-        expect(tester.activityState.topLevelCommentCount, 9);
+        expect(tester.activityState.topLevelCommentCount, 8);
+      },
+    );
+
+    activityTest(
+      'get - a later count from the activity replaces the comment list count',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(includeTopLevelCommentCount: true);
+      },
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getActivity(id: activityId, includeTopLevelCommentCount: true),
+          result: GetActivityResponse(
+            activity: createDefaultActivityResponse(
+              id: activityId,
+              feeds: [fid.rawValue],
+            ).copyWith(topLevelCommentCount: 12),
+            duration: '0ms',
+          ),
+        );
+
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 12);
       },
     );
 
