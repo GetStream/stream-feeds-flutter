@@ -178,26 +178,6 @@ void main() {
 
   group('getBlockedUsers', () {
     moderationClientTest(
-      'should send limit and next',
-      body: (tester) async {
-        tester.mockApi(
-          (api) => api.getBlockedUsers(limit: 10, next: 'next-cursor'),
-          result: createDefaultGetBlockedUsersResponse(),
-        );
-
-        final result = await tester.moderation.getBlockedUsers(
-          limit: 10,
-          next: 'next-cursor',
-        );
-
-        expect(result.isSuccess, isTrue);
-        tester.verifyApi(
-          (api) => api.getBlockedUsers(limit: 10, next: 'next-cursor'),
-        );
-      },
-    );
-
-    moderationClientTest(
       'should get blocked users successfully',
       body: (tester) async {
         tester.mockApi(

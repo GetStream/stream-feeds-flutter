@@ -30,7 +30,6 @@
 - `Activity.get()` takes `commentLimit`, `commentSort`, `includeTopLevelCommentCount` and `skipOwnFollowings`; with `includeTopLevelCommentCount`, `ActivityState.topLevelCommentCount` holds the count and follows new and deleted comments
 - `Activity.pin()` and `unpin()` take `enrichOwnFields`
 - `StreamFeedsClient.upsertActivities()` takes `enrichOwnFields`, and `StreamFeedsClient.deleteActivities()` takes `deleteNotificationActivity`
-- `ModerationClient.getBlockedUsers()` takes `limit` and `next`
 - `FeedAddActivityRequest` takes `collections`; `ActivityAddCommentRequest` takes `id` and `skipPush`; `ActivityUpdateCommentRequest` takes `attachments`, `mentionedUserIds` and `handleMentionNotifications`; `FeedInputData` takes `location`; `FeedMemberRequestData` takes `membershipLevel`
 - `ActivityData` has `position`, `reasons`, `scoreVars`, `selectorSource`, `moderationAction` and `topLevelCommentCount`; activity events keep all of these except `moderationAction`, which events carry
 - `AggregatedActivityData` has `isWatched` and `userCountTruncated`; marking every activity of a group watched sets the group's `isWatched` too

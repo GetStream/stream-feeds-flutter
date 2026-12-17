@@ -82,17 +82,11 @@ class ModerationClient {
 
   /// Gets the list of blocked users.
   ///
-  /// Retrieves the users that have been blocked by the current user.
-  ///
-  /// Use [limit] to set the page size, and pass the `next` cursor of a
-  /// previous response as [next] to load the page after it.
+  /// Retrieves all users that have been blocked by the current user.
   ///
   /// Returns a [Result] containing a [api.GetBlockedUsersResponse] or an error.
-  Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers({
-    int? limit,
-    String? next,
-  }) {
-    return _moderationRepository.getBlockedUsers(limit: limit, next: next);
+  Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers() {
+    return _moderationRepository.getBlockedUsers();
   }
 
   /// Flags content for moderation review.
