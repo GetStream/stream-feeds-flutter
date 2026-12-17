@@ -16,6 +16,7 @@ mixin _$ActivityState {
   ActivityData? get activity;
   List<CommentData> get comments;
   PaginationData? get commentsPagination;
+  int? get topLevelCommentCount;
 
   /// Create a copy of ActivityState
   /// with the given fields replaced by the non-null parameter values.
@@ -34,7 +35,9 @@ mixin _$ActivityState {
             (identical(other.activity, activity) || other.activity == activity) &&
             const DeepCollectionEquality().equals(other.comments, comments) &&
             (identical(other.commentsPagination, commentsPagination) ||
-                other.commentsPagination == commentsPagination));
+                other.commentsPagination == commentsPagination) &&
+            (identical(other.topLevelCommentCount, topLevelCommentCount) ||
+                other.topLevelCommentCount == topLevelCommentCount));
   }
 
   @override
@@ -43,11 +46,12 @@ mixin _$ActivityState {
     activity,
     const DeepCollectionEquality().hash(comments),
     commentsPagination,
+    topLevelCommentCount,
   );
 
   @override
   String toString() {
-    return 'ActivityState(activity: $activity, comments: $comments, commentsPagination: $commentsPagination)';
+    return 'ActivityState(activity: $activity, comments: $comments, commentsPagination: $commentsPagination, topLevelCommentCount: $topLevelCommentCount)';
   }
 }
 
@@ -62,6 +66,7 @@ abstract mixin class $ActivityStateCopyWith<$Res> {
     ActivityData? activity,
     List<CommentData> comments,
     PaginationData? commentsPagination,
+    int? topLevelCommentCount,
   });
 }
 
@@ -80,6 +85,7 @@ class _$ActivityStateCopyWithImpl<$Res> implements $ActivityStateCopyWith<$Res> 
     Object? activity = freezed,
     Object? comments = null,
     Object? commentsPagination = freezed,
+    Object? topLevelCommentCount = freezed,
   }) {
     return _then(
       ActivityState(
@@ -95,6 +101,10 @@ class _$ActivityStateCopyWithImpl<$Res> implements $ActivityStateCopyWith<$Res> 
             ? _self.commentsPagination
             : commentsPagination // ignore: cast_nullable_to_non_nullable
                   as PaginationData?,
+        topLevelCommentCount: freezed == topLevelCommentCount
+            ? _self.topLevelCommentCount
+            : topLevelCommentCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }

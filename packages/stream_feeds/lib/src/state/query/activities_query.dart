@@ -57,8 +57,7 @@ class ActivitiesQuery with _$ActivitiesQuery {
   /// Whether the server includes the own fields (own follows, followings,
   /// capabilities and membership) on the feeds in the response.
   ///
-  /// Defaults to false on the server, because the own fields are costly to
-  /// compute.
+  /// Off by default, because it makes the request slower.
   @override
   final bool? enrichOwnFields;
 }

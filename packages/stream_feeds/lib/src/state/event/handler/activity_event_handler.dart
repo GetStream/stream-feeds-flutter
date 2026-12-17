@@ -25,7 +25,10 @@ class ActivityEventHandler implements StateEventHandler {
     if (event is ActivityUpdated) {
       // Only process events for this activity
       if (event.activity.id != activityId) return;
-      return state.onActivityUpdated(event.activity);
+      return state.onActivityUpdated(
+        event.activity,
+        hasOwnFields: event.hasOwnFields,
+      );
     }
 
     if (event is ActivityDeleted) {

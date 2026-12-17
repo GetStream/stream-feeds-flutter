@@ -23,9 +23,9 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
     this.id,
     this.mentionedUserIds,
     this.parentId,
-    this.custom,
     this.skipEnrichUrl,
     this.skipPush,
+    this.custom,
   });
 
   /// The unique identifier of the activity to comment on.
@@ -67,10 +67,6 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
   @override
   final String? parentId;
 
-  /// Optional custom data to include with the comment.
-  @override
-  final Map<String, Object?>? custom;
-
   /// Whether to skip URL enrichment for this comment.
   ///
   /// When `true`, the backend will not scrape links found in [comment] to
@@ -81,6 +77,10 @@ class ActivityAddCommentRequest with _$ActivityAddCommentRequest implements HasA
   /// Whether to skip the push notification for this comment.
   @override
   final bool? skipPush;
+
+  /// Optional custom data to include with the comment.
+  @override
+  final Map<String, Object?>? custom;
 
   /// Creates a copy of this request with updated attachments and uploads.
   @override

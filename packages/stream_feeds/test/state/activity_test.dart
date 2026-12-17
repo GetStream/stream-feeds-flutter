@@ -2504,6 +2504,88 @@ void main() {
       },
     );
 
+    ActivityResponse activityWithOwnFollow() {
+      return createDefaultActivityResponse(id: activityId, feeds: [fid.rawValue]).copyWith(
+        currentFeed: createDefaultFeedResponse(
+          id: fid.id,
+          groupId: fid.group,
+          ownFollows: [createDefaultFollowResponse(sourceId: fid.rawValue)],
+        ),
+      );
+    }
+
+    Future<Result<ActivityData>> getWithCurrentFeed(ActivityTester tester) {
+      return tester.get(
+        includeComments: false,
+        modifyResponse: (it) => it.copyWith(
+          currentFeed: createDefaultFeedResponse(id: fid.id, groupId: fid.group),
+        ),
+      );
+    }
+
+    activityTest(
+      'pin - with enrichOwnFields puts the own fields of the current feed in state',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: getWithCurrentFeed,
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.pinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            pinActivityRequest: const PinActivityRequest(enrichOwnFields: true),
+          ),
+          result: PinActivityResponse(
+            activity: activityWithOwnFollow(),
+            createdAt: DateTime(2021),
+            duration: '0ms',
+            feed: fid.rawValue,
+            userId: 'user-id',
+          ),
+        );
+
+        final ownFollowsInState = expectLater(
+          tester.activityStateStream.map((it) => it.activity?.currentFeed?.ownFollows),
+          emitsThrough(hasLength(1)),
+        );
+
+        await tester.activity.pin(enrichOwnFields: true);
+
+        await ownFollowsInState;
+      },
+    );
+
+    activityTest(
+      'unpin - with enrichOwnFields puts the own fields of the current feed in state',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: getWithCurrentFeed,
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.unpinActivity(
+            activityId: activityId,
+            feedGroupId: fid.group,
+            feedId: fid.id,
+            enrichOwnFields: true,
+          ),
+          result: UnpinActivityResponse(
+            activity: activityWithOwnFollow(),
+            duration: '0ms',
+            feed: fid.rawValue,
+            userId: 'user-id',
+          ),
+        );
+
+        final ownFollowsInState = expectLater(
+          tester.activityStateStream.map((it) => it.activity?.currentFeed?.ownFollows),
+          emitsThrough(hasLength(1)),
+        );
+
+        await tester.activity.unpin(enrichOwnFields: true);
+
+        await ownFollowsInState;
+      },
+    );
+
     activityTest(
       'updateComment - sends attachments, mentionedUserIds and handleMentionNotifications',
       build: (client) => client.activity(activityId: activityId, fid: fid),
@@ -2538,6 +2620,92 @@ void main() {
         tester.verifyApi(
           (api) => api.updateComment(id: 'comment-1', updateCommentRequest: request),
         );
+      },
+    );
+  });
+
+  group('Activity - top-level comment count', () {
+    void mockGetWithCount(ActivityTester tester) {
+      tester.mockApi(
+        (api) => api.getActivity(id: activityId, includeTopLevelCommentCount: true),
+        result: GetActivityResponse(
+          activity: createDefaultActivityResponse(
+            id: activityId,
+            feeds: [fid.rawValue],
+          ).copyWith(topLevelCommentCount: 7),
+          duration: '0ms',
+        ),
+      );
+      tester.mockApi(
+        (api) => api.getComments(
+          objectId: activityId,
+          objectType: 'activity',
+          depth: 3,
+          includeTopLevelCommentCount: true,
+        ),
+        result: createDefaultCommentsResponse().copyWith(topLevelCommentCount: 7),
+      );
+    }
+
+    activityTest(
+      'get - with includeTopLevelCommentCount asks the comments for the count too',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        mockGetWithCount(tester);
+
+        await tester.activity.get(includeTopLevelCommentCount: true);
+
+        expect(tester.activityState.topLevelCommentCount, 7);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            depth: 3,
+            includeTopLevelCommentCount: true,
+          ),
+        );
+      },
+    );
+
+    activityTest(
+      'get - without comments takes the count from the activity',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      body: (tester) async {
+        mockGetWithCount(tester);
+
+        await tester.activity.get(
+          includeComments: false,
+          includeTopLevelCommentCount: true,
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 7);
+      },
+    );
+
+    activityTest(
+      'CommentAddedEvent - a top-level comment adds one to the count',
+      build: (client) => client.activity(activityId: activityId, fid: fid),
+      setUp: (tester) async {
+        mockGetWithCount(tester);
+        await tester.activity.get(includeTopLevelCommentCount: true);
+      },
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: fid.rawValue,
+            activity: createDefaultActivityResponse(id: activityId, feeds: [fid.rawValue]),
+            comment: createDefaultCommentResponse(
+              id: 'comment-new',
+              objectId: activityId,
+              objectType: 'activity',
+            ),
+          ),
+        );
+
+        expect(tester.activityState.topLevelCommentCount, 8);
       },
     );
   });

@@ -22,9 +22,9 @@ mixin _$ActivityAddCommentRequest {
   String? get id;
   List<String>? get mentionedUserIds;
   String? get parentId;
-  Map<String, Object?>? get custom;
   bool? get skipEnrichUrl;
   bool? get skipPush;
+  Map<String, Object?>? get custom;
 
   /// Create a copy of ActivityAddCommentRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -63,9 +63,9 @@ mixin _$ActivityAddCommentRequest {
               mentionedUserIds,
             ) &&
             (identical(other.parentId, parentId) || other.parentId == parentId) &&
-            const DeepCollectionEquality().equals(other.custom, custom) &&
             (identical(other.skipEnrichUrl, skipEnrichUrl) || other.skipEnrichUrl == skipEnrichUrl) &&
-            (identical(other.skipPush, skipPush) || other.skipPush == skipPush));
+            (identical(other.skipPush, skipPush) || other.skipPush == skipPush) &&
+            const DeepCollectionEquality().equals(other.custom, custom));
   }
 
   @override
@@ -80,14 +80,14 @@ mixin _$ActivityAddCommentRequest {
     id,
     const DeepCollectionEquality().hash(mentionedUserIds),
     parentId,
-    const DeepCollectionEquality().hash(custom),
     skipEnrichUrl,
     skipPush,
+    const DeepCollectionEquality().hash(custom),
   );
 
   @override
   String toString() {
-    return 'ActivityAddCommentRequest(activityId: $activityId, activityType: $activityType, attachments: $attachments, attachmentUploads: $attachmentUploads, comment: $comment, createNotificationActivity: $createNotificationActivity, id: $id, mentionedUserIds: $mentionedUserIds, parentId: $parentId, custom: $custom, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush)';
+    return 'ActivityAddCommentRequest(activityId: $activityId, activityType: $activityType, attachments: $attachments, attachmentUploads: $attachmentUploads, comment: $comment, createNotificationActivity: $createNotificationActivity, id: $id, mentionedUserIds: $mentionedUserIds, parentId: $parentId, skipEnrichUrl: $skipEnrichUrl, skipPush: $skipPush, custom: $custom)';
   }
 }
 
@@ -108,9 +108,9 @@ abstract mixin class $ActivityAddCommentRequestCopyWith<$Res> {
     String? id,
     List<String>? mentionedUserIds,
     String? parentId,
-    Map<String, Object?>? custom,
     bool? skipEnrichUrl,
     bool? skipPush,
+    Map<String, Object?>? custom,
   });
 }
 
@@ -135,9 +135,9 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
     Object? id = freezed,
     Object? mentionedUserIds = freezed,
     Object? parentId = freezed,
-    Object? custom = freezed,
     Object? skipEnrichUrl = freezed,
     Object? skipPush = freezed,
+    Object? custom = freezed,
   }) {
     return _then(
       ActivityAddCommentRequest(
@@ -177,10 +177,6 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
             ? _self.parentId
             : parentId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        custom: freezed == custom
-            ? _self.custom
-            : custom // ignore: cast_nullable_to_non_nullable
-                  as Map<String, Object?>?,
         skipEnrichUrl: freezed == skipEnrichUrl
             ? _self.skipEnrichUrl
             : skipEnrichUrl // ignore: cast_nullable_to_non_nullable
@@ -189,6 +185,10 @@ class _$ActivityAddCommentRequestCopyWithImpl<$Res> implements $ActivityAddComme
             ? _self.skipPush
             : skipPush // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        custom: freezed == custom
+            ? _self.custom
+            : custom // ignore: cast_nullable_to_non_nullable
+                  as Map<String, Object?>?,
       ),
     );
   }

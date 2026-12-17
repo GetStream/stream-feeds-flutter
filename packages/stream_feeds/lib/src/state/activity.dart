@@ -110,13 +110,12 @@ class Activity with Disposable {
   /// When [includeComments] is true, also loads the first page of comments;
   /// otherwise load them later with [queryComments].
   ///
-  /// The other parameters shape the activity itself:
-  /// - [commentLimit] and [commentSort] set how many comments are embedded
-  ///   in [ActivityData.comments], and which ones come first.
-  /// - [includeTopLevelCommentCount] adds
-  ///   [ActivityData.topLevelCommentCount] to the response.
-  /// - [skipOwnFollowings] skips loading the own followings of the feeds the
-  ///   activity is in.
+  /// [commentLimit] and [commentSort] set how many comments are embedded in
+  /// [ActivityData.comments] and which ones come first. They do not change
+  /// [ActivityState.comments], which follow the comment list. When
+  /// [includeTopLevelCommentCount] is true, [ActivityState.topLevelCommentCount]
+  /// is loaded and kept up to date. When [skipOwnFollowings] is true, the own
+  /// followings of the feeds the activity is in are not loaded.
   ///
   /// Returns a [Result] containing [ActivityData] or an error. A failure to
   /// load the comments does not fail the returned result.
@@ -128,7 +127,12 @@ class Activity with Disposable {
     bool? skipOwnFollowings,
   }) async {
     // Query the comments in parallel (state will be updated automatically)
-    final commentsRequest = includeComments ? queryComments() : null;
+    final commentsRequest = switch (includeComments) {
+      true => _commentsList.get(
+        includeTopLevelCommentCount: includeTopLevelCommentCount,
+      ),
+      false => null,
+    };
 
     final result = await activitiesRepository.getActivity(
       activityId,
@@ -378,8 +382,7 @@ class Activity with Disposable {
   ///
   /// When [enrichOwnFields] is true, the server includes the own fields
   /// (own follows, followings, capabilities and membership) on the
-  /// activity's current feed. They reach the app through the updated
-  /// activity in [state] and in the feeds and lists that hold it.
+  /// activity's current feed.
   ///
   /// Returns a [Result] containing void or an error.
   Future<Result<void>> pin({bool? enrichOwnFields}) async {
@@ -391,7 +394,11 @@ class Activity with Disposable {
 
     result.onSuccess(
       (activity) => _eventsEmitter.tryEmit(
-        ActivityUpdated(scope: FidScope.unknown, activity: activity),
+        ActivityUpdated(
+          scope: FidScope.unknown,
+          activity: activity,
+          hasOwnFields: enrichOwnFields ?? false,
+        ),
       ),
     );
 
@@ -402,8 +409,7 @@ class Activity with Disposable {
   ///
   /// When [enrichOwnFields] is true, the server includes the own fields
   /// (own follows, followings, capabilities and membership) on the
-  /// activity's current feed. They reach the app through the updated
-  /// activity in [state] and in the feeds and lists that hold it.
+  /// activity's current feed.
   ///
   /// Returns a [Result] containing void or an error.
   Future<Result<void>> unpin({bool? enrichOwnFields}) async {
@@ -415,7 +421,11 @@ class Activity with Disposable {
 
     result.onSuccess(
       (activity) => _eventsEmitter.tryEmit(
-        ActivityUpdated(scope: FidScope.unknown, activity: activity),
+        ActivityUpdated(
+          scope: FidScope.unknown,
+          activity: activity,
+          hasOwnFields: enrichOwnFields ?? false,
+        ),
       ),
     );
 

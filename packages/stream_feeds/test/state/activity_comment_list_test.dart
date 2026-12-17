@@ -944,49 +944,106 @@ void main() {
   });
 
   group('Activity Comment List - top-level comment count', () {
-    activityCommentListTest(
-      'topLevelCommentCount - set by the query and moved by top-level comments',
-      build: (client) => client.activityCommentList(
-        query.copyWith(includeTopLevelCommentCount: true),
-      ),
-      setUp: (tester) => tester.get(
+    final countQuery = query.copyWith(includeTopLevelCommentCount: true);
+
+    Future<Result<List<CommentData>>> getWithCount(ActivityCommentListTester tester) {
+      return tester.get(
         modifyResponse: (response) => response.copyWith(topLevelCommentCount: 4),
-      ),
-      body: (tester) async {
+      );
+    }
+
+    CommentResponse topLevelComment() {
+      return createDefaultCommentResponse(
+        id: commentId,
+        objectId: activityId,
+        objectType: 'activity',
+        userId: userId,
+      );
+    }
+
+    CommentAddedEvent commentAdded(CommentResponse comment) {
+      return CommentAddedEvent(
+        type: EventTypes.commentAdded,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: 'user:john',
+        activity: createDefaultActivityResponse(id: activityId),
+        comment: comment,
+      );
+    }
+
+    activityCommentListTest(
+      'get - sets topLevelCommentCount from the response',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getWithCount,
+      body: (tester) {
         expect(tester.activityCommentListState.topLevelCommentCount, 4);
+      },
+    );
 
-        await tester.emitEvent(
-          CommentAddedEvent(
-            type: EventTypes.commentAdded,
-            createdAt: DateTime.timestamp(),
-            custom: const {},
-            fid: 'user:john',
-            activity: createDefaultActivityResponse(id: activityId),
-            comment: createDefaultCommentResponse(
-              id: commentId,
-              objectId: activityId,
-              objectType: 'activity',
-              userId: userId,
-            ),
-          ),
-        );
+    activityCommentListTest(
+      'CommentAddedEvent - a top-level comment adds one',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(commentAdded(topLevelComment()));
+
         expect(tester.activityCommentListState.topLevelCommentCount, 5);
+      },
+    );
 
+    activityCommentListTest(
+      'CommentDeletedEvent - a loaded top-level comment takes one off',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: (tester) async {
+        await getWithCount(tester);
+        await tester.emitEvent(commentAdded(topLevelComment()));
+      },
+      body: (tester) async {
         await tester.emitEvent(
           CommentDeletedEvent(
             type: EventTypes.commentDeleted,
             createdAt: DateTime.timestamp(),
             custom: const {},
             fid: 'user:john',
-            comment: createDefaultCommentResponse(
-              id: commentId,
-              objectId: activityId,
-              objectType: 'activity',
-              userId: userId,
-            ),
+            comment: topLevelComment(),
           ),
         );
+
         expect(tester.activityCommentListState.topLevelCommentCount, 4);
+      },
+    );
+
+    activityCommentListTest(
+      'queryMoreComments - asks for the count on the first page only and keeps it',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          next: 'next-cursor',
+          topLevelCommentCount: 4,
+        ),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+          result: createDefaultCommentsResponse(),
+        );
+
+        final result = await tester.activityCommentList.queryMoreComments();
+
+        expect(result.isSuccess, isTrue);
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+        );
       },
     );
   });

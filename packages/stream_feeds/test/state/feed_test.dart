@@ -6154,6 +6154,39 @@ void main() {
     const targetFeedId = FeedId(group: 'group', id: 'target');
 
     feedTest(
+      'deleteFeed() - rejects purgeUserActivities without hardDelete',
+      build: (client) => client.feedFromId(feedId),
+      body: (tester) {
+        expect(
+          () => tester.feed.deleteFeed(purgeUserActivities: true),
+          throwsA(isA<AssertionError>()),
+        );
+      },
+    );
+
+    feedTest(
+      'follow() - rejects an activityCopyLimit above 1000',
+      build: (client) => client.feedFromId(feedId),
+      body: (tester) {
+        expect(
+          () => tester.feed.follow(targetFid: targetFeedId, activityCopyLimit: 1001),
+          throwsA(isA<AssertionError>()),
+        );
+      },
+    );
+
+    feedTest(
+      'follow() - rejects a negative activityCopyLimit',
+      build: (client) => client.feedFromId(feedId),
+      body: (tester) {
+        expect(
+          () => tester.feed.follow(targetFid: targetFeedId, activityCopyLimit: -1),
+          throwsA(isA<AssertionError>()),
+        );
+      },
+    );
+
+    feedTest(
       'getOrCreate() - sends activityIdAround, discardActors, friendReactionsOptions, '
       'overwriteInterestWeights and viewerLocation',
       build: (client) => client.feedFromQuery(
@@ -6474,38 +6507,52 @@ void main() {
   group('Feed - response fields', () {
     const feedId = FeedId(group: 'user', id: 'john');
 
+    ActivityResponse rankedActivity() {
+      return createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]).copyWith(
+        position: 3,
+        reasons: ['following'],
+        scoreVars: {'likes': 5},
+        selectorSource: 'following',
+        moderationAction: 'flag',
+      );
+    }
+
+    ActivityUpdatedEvent activityUpdated(ActivityResponse activity) {
+      return ActivityUpdatedEvent(
+        type: EventTypes.activityUpdated,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: feedId.rawValue,
+        activity: activity,
+      );
+    }
+
     feedTest(
-      'getOrCreate() - exposes ranking fields that an ActivityUpdatedEvent keeps',
+      'getOrCreate() - exposes the ranking fields and moderationAction',
       build: (client) => client.feedFromId(feedId),
       setUp: (tester) => tester.getOrCreate(
-        modifyResponse: (it) => it.copyWith(
-          activities: [
-            createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]).copyWith(
-              position: 3,
-              reasons: ['following'],
-              scoreVars: {'likes': 5},
-              selectorSource: 'following',
-              moderationAction: 'flag',
-            ),
-          ],
-        ),
+        modifyResponse: (it) => it.copyWith(activities: [rankedActivity()]),
       ),
-      body: (tester) async {
+      body: (tester) {
         final activity = tester.feedState.activities.single;
         expect(activity.position, 3);
         expect(activity.reasons, ['following']);
         expect(activity.scoreVars, {'likes': 5});
         expect(activity.selectorSource, 'following');
         expect(activity.moderationAction, 'flag');
+      },
+    );
 
-        // Events never carry the ranking fields.
+    feedTest(
+      'ActivityUpdatedEvent - keeps the ranking fields, which events do not carry',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(activities: [rankedActivity()]),
+      ),
+      body: (tester) async {
         await tester.emitEvent(
-          ActivityUpdatedEvent(
-            type: EventTypes.activityUpdated,
-            createdAt: DateTime.timestamp(),
-            custom: const {},
-            fid: feedId.rawValue,
-            activity: createDefaultActivityResponse(
+          activityUpdated(
+            createDefaultActivityResponse(
               id: 'activity-1',
               feeds: [feedId.rawValue],
             ).copyWith(text: 'edited'),
@@ -6518,6 +6565,79 @@ void main() {
         expect(updated.reasons, ['following']);
         expect(updated.scoreVars, {'likes': 5});
         expect(updated.selectorSource, 'following');
+      },
+    );
+
+    feedTest(
+      'ActivityUpdatedEvent - takes moderationAction from the event',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(activities: [rankedActivity()]),
+      ),
+      body: (tester) async {
+        await tester.emitEvent(
+          activityUpdated(
+            createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ).copyWith(moderationAction: 'remove'),
+          ),
+        );
+
+        expect(tester.feedState.activities.single.moderationAction, 'remove');
+      },
+    );
+
+    feedTest(
+      'ActivityUpdatedEvent - keeps the friend reactions, which events do not carry',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          activities: [
+            createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]).copyWith(
+              friendReactionCount: 1,
+              friendReactions: [
+                createDefaultReactionResponse(activityId: 'activity-1', userId: 'friend'),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        await tester.emitEvent(
+          activityUpdated(
+            createDefaultActivityResponse(
+              id: 'activity-1',
+              feeds: [feedId.rawValue],
+            ).copyWith(text: 'edited'),
+          ),
+        );
+
+        final updated = tester.feedState.activities.single;
+        expect(updated.friendReactionCount, 1);
+        expect(updated.friendReactions.map((it) => it.user.id), ['friend']);
+      },
+    );
+
+    feedTest(
+      'getOrCreate() - exposes blocklistsMatched on the activity moderation',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) => tester.getOrCreate(
+        modifyResponse: (it) => it.copyWith(
+          activities: [
+            createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]).copyWith(
+              moderation: const ModerationV2Response(
+                action: 'flag',
+                originalText: 'text',
+                blocklistsMatched: ['profanity'],
+              ),
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final moderation = tester.feedState.activities.single.moderation;
+        expect(moderation?.blocklistsMatched, ['profanity']);
       },
     );
 
@@ -6542,14 +6662,18 @@ void main() {
     );
   });
 
-  group('Feed - comment bookmarks and top-level comment count', () {
+  group('Feed - comment bookmarks', () {
     const feedId = FeedId(group: 'user', id: 'john');
     const userId = 'luke_skywalker';
 
-    feedTest(
-      'BookmarkAdded/DeletedEvent - a comment bookmark leaves the activity ownBookmarks alone',
-      build: (client) => client.feedFromId(feedId),
-      setUp: (tester) => tester.getOrCreate(
+    final commentBookmark = createDefaultBookmarkResponse(
+      userId: userId,
+      activityId: 'activity-1',
+      commentId: 'comment-1',
+    );
+
+    Future<Result<FeedData>> getOrCreateWithActivityBookmark(FeedTester tester) {
+      return tester.getOrCreate(
         modifyResponse: (it) => it.copyWith(
           activities: [
             createDefaultActivityResponse(
@@ -6561,14 +6685,14 @@ void main() {
             ),
           ],
         ),
-      ),
-      body: (tester) async {
-        final commentBookmark = createDefaultBookmarkResponse(
-          userId: userId,
-          activityId: 'activity-1',
-          commentId: 'comment-1',
-        );
+      );
+    }
 
+    feedTest(
+      'BookmarkAddedEvent - a comment bookmark leaves the activity ownBookmarks alone',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithActivityBookmark,
+      body: (tester) async {
         await tester.emitEvent(
           BookmarkAddedEvent(
             type: EventTypes.bookmarkAdded,
@@ -6578,9 +6702,16 @@ void main() {
           ),
         );
 
-        var ownBookmarks = tester.feedState.activities.single.ownBookmarks;
+        final ownBookmarks = tester.feedState.activities.single.ownBookmarks;
         expect(ownBookmarks.map((it) => it.objectType), ['activity']);
+      },
+    );
 
+    feedTest(
+      'BookmarkDeletedEvent - a comment bookmark leaves the activity bookmark in place',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithActivityBookmark,
+      body: (tester) async {
         await tester.emitEvent(
           BookmarkDeletedEvent(
             type: EventTypes.bookmarkDeleted,
@@ -6590,15 +6721,17 @@ void main() {
           ),
         );
 
-        ownBookmarks = tester.feedState.activities.single.ownBookmarks;
+        final ownBookmarks = tester.feedState.activities.single.ownBookmarks;
         expect(ownBookmarks.map((it) => it.objectType), ['activity']);
       },
     );
+  });
 
-    feedTest(
-      'topLevelCommentCount - kept by ActivityUpdatedEvent and moved by top-level comments only',
-      build: (client) => client.feedFromId(feedId),
-      setUp: (tester) => tester.getOrCreate(
+  group('Feed - top-level comment count', () {
+    const feedId = FeedId(group: 'user', id: 'john');
+
+    Future<Result<FeedData>> getOrCreateWithCount(FeedTester tester) {
+      return tester.getOrCreate(
         modifyResponse: (it) => it.copyWith(
           activities: [
             createDefaultActivityResponse(
@@ -6607,10 +6740,36 @@ void main() {
             ).copyWith(topLevelCommentCount: 2),
           ],
         ),
-      ),
-      body: (tester) async {
-        int? count() => tester.feedState.activities.single.topLevelCommentCount;
+      );
+    }
 
+    CommentResponse comment(String id, {String? parentId}) {
+      return createDefaultCommentResponse(
+        id: id,
+        objectId: 'activity-1',
+        objectType: 'activity',
+        parentId: parentId,
+      );
+    }
+
+    CommentAddedEvent commentAdded(CommentResponse comment) {
+      return CommentAddedEvent(
+        type: EventTypes.commentAdded,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: feedId.rawValue,
+        activity: createDefaultActivityResponse(id: 'activity-1', feeds: [feedId.rawValue]),
+        comment: comment,
+      );
+    }
+
+    int? count(FeedTester tester) => tester.feedState.activities.single.topLevelCommentCount;
+
+    feedTest(
+      'ActivityUpdatedEvent - keeps the count, which events do not carry',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithCount,
+      body: (tester) async {
         await tester.emitEvent(
           ActivityUpdatedEvent(
             type: EventTypes.activityUpdated,
@@ -6623,47 +6782,71 @@ void main() {
             ).copyWith(text: 'edited'),
           ),
         );
-        expect(count(), 2);
 
-        CommentAddedEvent commentAdded(String id, {String? parentId}) {
-          return CommentAddedEvent(
-            type: EventTypes.commentAdded,
+        expect(count(tester), 2);
+      },
+    );
+
+    feedTest(
+      'CommentAddedEvent - a top-level comment adds one',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithCount,
+      body: (tester) async {
+        await tester.emitEvent(commentAdded(comment('comment-1')));
+
+        expect(count(tester), 3);
+      },
+    );
+
+    feedTest(
+      'CommentAddedEvent - a reply leaves the count alone',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithCount,
+      body: (tester) async {
+        await tester.emitEvent(commentAdded(comment('reply-1', parentId: 'comment-1')));
+
+        expect(count(tester), 2);
+      },
+    );
+
+    feedTest(
+      'CommentUpdatedEvent - an edit leaves the count alone',
+      build: (client) => client.feedFromId(feedId),
+      setUp: getOrCreateWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentUpdatedEvent(
+            type: EventTypes.commentUpdated,
             createdAt: DateTime.timestamp(),
             custom: const {},
             fid: feedId.rawValue,
-            activity: createDefaultActivityResponse(
-              id: 'activity-1',
-              feeds: [feedId.rawValue],
-            ),
-            comment: createDefaultCommentResponse(
-              id: id,
-              objectId: 'activity-1',
-              objectType: 'activity',
-              parentId: parentId,
-            ),
-          );
-        }
+            comment: comment('comment-not-loaded'),
+          ),
+        );
 
-        await tester.emitEvent(commentAdded('comment-1'));
-        expect(count(), 3);
+        expect(count(tester), 2);
+      },
+    );
 
-        await tester.emitEvent(commentAdded('reply-1', parentId: 'comment-1'));
-        expect(count(), 3);
-
+    feedTest(
+      'CommentDeletedEvent - a loaded top-level comment takes one off',
+      build: (client) => client.feedFromId(feedId),
+      setUp: (tester) async {
+        await getOrCreateWithCount(tester);
+        await tester.emitEvent(commentAdded(comment('comment-1')));
+      },
+      body: (tester) async {
         await tester.emitEvent(
           CommentDeletedEvent(
             type: EventTypes.commentDeleted,
             createdAt: DateTime.timestamp(),
             custom: const {},
             fid: feedId.rawValue,
-            comment: createDefaultCommentResponse(
-              id: 'comment-1',
-              objectId: 'activity-1',
-              objectType: 'activity',
-            ),
+            comment: comment('comment-1'),
           ),
         );
-        expect(count(), 2);
+
+        expect(count(tester), 2);
       },
     );
   });

@@ -19,9 +19,9 @@ class BookmarkData with _$BookmarkData {
     required this.activity,
     this.comment,
     required this.createdAt,
+    this.folder,
     required this.objectId,
     required this.objectType,
-    this.folder,
     required this.updatedAt,
     required this.user,
     this.custom,
@@ -44,6 +44,15 @@ class BookmarkData with _$BookmarkData {
   @override
   final BookmarkFolderData? folder;
 
+  /// The ID of the bookmarked object: the comment ID for a comment bookmark,
+  /// otherwise the [activity] ID.
+  @override
+  final String objectId;
+
+  /// The type of the bookmarked object, such as `activity` or `comment`.
+  @override
+  final String objectType;
+
   /// The date and time when the bookmark was last updated.
   @override
   final DateTime updatedAt;
@@ -55,15 +64,6 @@ class BookmarkData with _$BookmarkData {
   /// Custom data associated with the bookmark.
   @override
   final Map<String, Object?>? custom;
-
-  /// The ID of the bookmarked object: the comment ID for a comment bookmark,
-  /// otherwise the [activity] ID.
-  @override
-  final String objectId;
-
-  /// The type of the bookmarked object, such as `activity` or `comment`.
-  @override
-  final String objectType;
 
   /// Unique identifier for the bookmark, generated from the [objectId] and the user ID.
   /// This identifier is used for simpler identification of bookmarks.

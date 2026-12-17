@@ -8,7 +8,10 @@ extension ActivityResponseCopyWith on ActivityResponse {
     FeedResponse? currentFeed,
     Map<String, Object?>? custom,
     List<String>? filterTags,
+    int? friendReactionCount,
+    List<FeedsReactionResponse>? friendReactions,
     bool? hidden,
+    ModerationV2Response? moderation,
     String? moderationAction,
     List<FeedsReactionResponse>? ownReactions,
     PollResponseData? poll,
@@ -35,8 +38,8 @@ extension ActivityResponseCopyWith on ActivityResponse {
       expiresAt: expiresAt,
       feeds: feeds,
       filterTags: filterTags ?? this.filterTags,
-      friendReactionCount: friendReactionCount,
-      friendReactions: friendReactions,
+      friendReactionCount: friendReactionCount ?? this.friendReactionCount,
+      friendReactions: friendReactions ?? this.friendReactions,
       hidden: hidden ?? this.hidden,
       i18n: i18n,
       id: id,
@@ -49,7 +52,7 @@ extension ActivityResponseCopyWith on ActivityResponse {
       location: location,
       mentionedUsers: mentionedUsers,
       metrics: metrics,
-      moderation: moderation,
+      moderation: moderation ?? this.moderation,
       moderationAction: moderationAction ?? this.moderationAction,
       notificationContext: notificationContext,
       ownBookmarks: ownBookmarks,
@@ -236,6 +239,7 @@ extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
 
 extension PollResponseDataCopyWith on PollResponseData {
   PollResponseData copyWith({
+    Map<String, String>? descriptionI18n,
     bool? isClosed,
     String? name,
     Map<String, String>? nameI18n,
@@ -249,7 +253,7 @@ extension PollResponseDataCopyWith on PollResponseData {
       createdById: createdById,
       custom: custom,
       description: description,
-      descriptionI18n: descriptionI18n,
+      descriptionI18n: descriptionI18n ?? this.descriptionI18n,
       enforceUniqueVote: enforceUniqueVote,
       id: id,
       isClosed: isClosed ?? this.isClosed,
@@ -270,11 +274,12 @@ extension PollResponseDataCopyWith on PollResponseData {
 
 extension PollVoteResponseDataCopyWith on PollVoteResponseData {
   PollVoteResponseData copyWith({
+    Map<String, String>? answerTextI18n,
     String? optionId,
   }) {
     return PollVoteResponseData(
       answerText: answerText,
-      answerTextI18n: answerTextI18n,
+      answerTextI18n: answerTextI18n ?? this.answerTextI18n,
       createdAt: createdAt,
       id: id,
       isAnswer: isAnswer,

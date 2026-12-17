@@ -123,7 +123,7 @@ class FeedEventHandler with FeedCapabilitiesMixin implements StateEventHandler {
 
     if (event is CommentUpdated) {
       if (!event.scope.matches(query.fid)) return;
-      return state.onCommentUpserted(event.comment);
+      return state.onCommentUpdated(event.comment);
     }
 
     if (event is CommentDeleted) {

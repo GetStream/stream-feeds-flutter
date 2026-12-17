@@ -17,11 +17,11 @@ mixin _$BookmarkData {
   CommentData? get comment;
   DateTime get createdAt;
   BookmarkFolderData? get folder;
+  String get objectId;
+  String get objectType;
   DateTime get updatedAt;
   UserData get user;
   Map<String, Object?>? get custom;
-  String get objectId;
-  String get objectType;
 
   /// Create a copy of BookmarkData
   /// with the given fields replaced by the non-null parameter values.
@@ -41,11 +41,11 @@ mixin _$BookmarkData {
             (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.folder, folder) || other.folder == folder) &&
+            (identical(other.objectId, objectId) || other.objectId == objectId) &&
+            (identical(other.objectType, objectType) || other.objectType == objectType) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.user, user) || other.user == user) &&
-            const DeepCollectionEquality().equals(other.custom, custom) &&
-            (identical(other.objectId, objectId) || other.objectId == objectId) &&
-            (identical(other.objectType, objectType) || other.objectType == objectType));
+            const DeepCollectionEquality().equals(other.custom, custom));
   }
 
   @override
@@ -55,16 +55,16 @@ mixin _$BookmarkData {
     comment,
     createdAt,
     folder,
+    objectId,
+    objectType,
     updatedAt,
     user,
     const DeepCollectionEquality().hash(custom),
-    objectId,
-    objectType,
   );
 
   @override
   String toString() {
-    return 'BookmarkData(activity: $activity, comment: $comment, createdAt: $createdAt, folder: $folder, updatedAt: $updatedAt, user: $user, custom: $custom, objectId: $objectId, objectType: $objectType)';
+    return 'BookmarkData(activity: $activity, comment: $comment, createdAt: $createdAt, folder: $folder, objectId: $objectId, objectType: $objectType, updatedAt: $updatedAt, user: $user, custom: $custom)';
   }
 }
 
@@ -79,9 +79,9 @@ abstract mixin class $BookmarkDataCopyWith<$Res> {
     ActivityData activity,
     CommentData? comment,
     DateTime createdAt,
+    BookmarkFolderData? folder,
     String objectId,
     String objectType,
-    BookmarkFolderData? folder,
     DateTime updatedAt,
     UserData user,
     Map<String, Object?>? custom,
@@ -103,9 +103,9 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
     Object? activity = null,
     Object? comment = freezed,
     Object? createdAt = null,
+    Object? folder = freezed,
     Object? objectId = null,
     Object? objectType = null,
-    Object? folder = freezed,
     Object? updatedAt = null,
     Object? user = null,
     Object? custom = freezed,
@@ -124,6 +124,10 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
             ? _self.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
                   as DateTime,
+        folder: freezed == folder
+            ? _self.folder
+            : folder // ignore: cast_nullable_to_non_nullable
+                  as BookmarkFolderData?,
         objectId: null == objectId
             ? _self.objectId
             : objectId // ignore: cast_nullable_to_non_nullable
@@ -132,10 +136,6 @@ class _$BookmarkDataCopyWithImpl<$Res> implements $BookmarkDataCopyWith<$Res> {
             ? _self.objectType
             : objectType // ignore: cast_nullable_to_non_nullable
                   as String,
-        folder: freezed == folder
-            ? _self.folder
-            : folder // ignore: cast_nullable_to_non_nullable
-                  as BookmarkFolderData?,
         updatedAt: null == updatedAt
             ? _self.updatedAt
             : updatedAt // ignore: cast_nullable_to_non_nullable

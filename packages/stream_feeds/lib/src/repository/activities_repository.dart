@@ -178,11 +178,15 @@ class ActivitiesRepository {
     FeedId fid, {
     bool? enrichOwnFields,
   }) async {
+    final request = enrichOwnFields?.let(
+      (it) => api.PinActivityRequest(enrichOwnFields: it),
+    );
+
     final result = await _api.pinActivity(
       activityId: activityId,
       feedGroupId: fid.group,
       feedId: fid.id,
-      pinActivityRequest: enrichOwnFields == null ? null : api.PinActivityRequest(enrichOwnFields: enrichOwnFields),
+      pinActivityRequest: request,
     );
 
     return result.map((response) => response.activity.toModel());

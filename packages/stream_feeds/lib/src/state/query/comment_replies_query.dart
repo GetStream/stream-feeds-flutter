@@ -80,6 +80,8 @@ class CommentRepliesQuery with _$CommentRepliesQuery {
   ///
   /// The response contains this reply together with the replies around it,
   /// for example to open a thread at a reply from a notification.
+  /// Only the first page is positioned this way; loading more continues
+  /// from the cursor of the page before.
   @override
   final String? idAround;
 

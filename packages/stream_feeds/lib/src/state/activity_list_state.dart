@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:state_notifier/state_notifier.dart';
 import 'package:stream_core/stream_core.dart';
@@ -60,10 +61,17 @@ class ActivityListStateNotifier extends StateNotifier<ActivityListState> {
     state = state.copyWith(activities: updatedActivities);
   }
 
-  /// Handles the update of an activity.
-  void onActivityUpdated(ActivityData activity) {
+  /// Handles the addition or update of an activity.
+  ///
+  /// An activity that is already in the list is merged with [activity], so
+  /// fields an event does not carry are kept. [hasOwnFields] says whether
+  /// [activity] carries the own fields; see [ActivityDataMutations.updateWith].
+  void onActivityUpdated(ActivityData activity, {bool hasOwnFields = false}) {
+    final existing = state.activities.firstWhereOrNull((it) => it.id == activity.id);
+    final merged = existing?.updateWith(activity, hasOwnFields: hasOwnFields) ?? activity;
+
     final updatedActivities = state.activities.sortedUpsert(
-      activity,
+      merged,
       key: (it) => it.id,
       compare: activitiesSort.compare,
     );
@@ -136,11 +144,21 @@ class ActivityListStateNotifier extends StateNotifier<ActivityListState> {
     state = state.copyWith(activities: updatedActivities);
   }
 
-  /// Handles the addition or update of a comment.
+  /// Handles the addition of a comment.
   void onCommentUpserted(CommentData comment) {
     final updatedActivities = state.activities.updateWhere(
       (it) => it.id == comment.objectId,
       update: (it) => it.upsertComment(comment),
+    );
+
+    state = state.copyWith(activities: updatedActivities);
+  }
+
+  /// Handles the edit of a comment.
+  void onCommentUpdated(CommentData comment) {
+    final updatedActivities = state.activities.updateWhere(
+      (it) => it.id == comment.objectId,
+      update: (it) => it.updateComment(comment),
     );
 
     state = state.copyWith(activities: updatedActivities);

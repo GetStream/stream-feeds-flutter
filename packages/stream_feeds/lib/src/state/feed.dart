@@ -180,12 +180,12 @@ class Feed with Disposable {
 
   /// Deletes the feed.
   ///
-  /// [hardDelete] If `true`, the feed will be permanently deleted. If `false`, it will be
-  /// soft deleted. (default is `false`).
-  /// [purgeUserActivities] If `true`, the activities the feed's owner posted
-  /// are also deleted from every other feed they were added to. Without it,
-  /// they are only removed from this feed. Only allowed together with
-  /// [hardDelete].
+  /// If [hardDelete] is true, the feed is permanently deleted; otherwise it is
+  /// soft deleted. If [purgeUserActivities] is true, the activities the feed's
+  /// owner posted are also deleted from every other feed they were added to;
+  /// otherwise they are only removed from this feed. [purgeUserActivities]
+  /// is only allowed together with [hardDelete].
+  ///
   /// Returns a [Result] indicating success or failure of the deletion operation.
   Future<Result<void>> deleteFeed({
     bool hardDelete = false,
@@ -193,7 +193,7 @@ class Feed with Disposable {
   }) async {
     assert(
       purgeUserActivities != true || hardDelete,
-      'purgeUserActivities requires hardDelete.',
+      'purgeUserActivities requires hardDelete',
     );
     final fid = query.fid;
     final result = await feedsRepository.deleteFeed(
@@ -523,10 +523,12 @@ class Feed with Disposable {
     return result;
   }
 
-  /// Removes a comment for id.
+  /// Deletes the comment [commentId].
   ///
-  /// The [commentId] is the unique identifier of the comment to remove.
-  /// When [hardDelete] is true, permanently deletes the comment; otherwise marks it as deleted.
+  /// If [hardDelete] is true, the comment is permanently deleted; otherwise it
+  /// is marked as deleted. If [deleteNotificationActivity] is true, the
+  /// notification activity created for the comment is deleted too.
+  ///
   /// Returns a [Result] indicating success or failure of the deletion operation.
   Future<Result<void>> deleteComment({
     required String commentId,
@@ -671,8 +673,7 @@ class Feed with Disposable {
 
     // Create a new query with the next page token. It asks to watch only while the feed
     // does, so a page fetched after stopWatching leaves it stopped.
-    // The page cursor replaces activityIdAround, which only positions the
-    // first page.
+    // The server rejects activityIdAround together with a page cursor.
     final nextQuery = query.copyWith(
       activityNext: next,
       activityIdAround: null,
@@ -715,24 +716,22 @@ class Feed with Disposable {
     );
   }
 
-  /// Follows another feed.
+  /// Follows the feed [targetFid].
   ///
-  /// [targetFid] The target feed identifier.
-  /// [createNotificationActivity] Whether the action is added to the notification feed.
-  /// [custom] Additional data for the request.
-  /// [pushPreference] Push notification preferences for the follow request.
-  /// [skipPush] Whether to skip the push notification for this follow.
-  /// [activityCopyLimit] The maximum number of existing activities copied
-  /// from the target feed when the follow is created. Copies all of them when
-  /// `null`, and none when `0`. Must be between 0 and 1000.
-  /// [activityCopyAfter] Only activities created at or after this time are
-  /// copied from the target feed when the follow is created. If both this
-  /// and [activityCopyLimit] are set, the later of the two cutoffs applies.
-  /// [enrichOwnFields] Whether the server includes the own fields (own
+  /// If [createNotificationActivity] is true, the follow is added to the
+  /// notification feed. [custom] holds additional data for the follow, and
+  /// [pushPreference] sets its push notification preferences. If [skipPush]
+  /// is true, no push notification is sent for this follow.
+  ///
+  /// When the follow is new, existing activities of [targetFid] are copied
+  /// into this feed. [activityCopyLimit] caps how many: all of them when it
+  /// is `null`, none when it is `0`, and it must be between 0 and 1000.
+  /// [activityCopyAfter] copies only activities created at or after that
+  /// time; if both are set, the later of the two cutoffs applies.
+  ///
+  /// If [enrichOwnFields] is true, the server includes the own fields (own
   /// follows, followings, capabilities and membership) on the source and
   /// target feeds of the returned follow.
-  ///
-  /// [activityCopyLimit] and [activityCopyAfter] only apply to new follows.
   Future<Result<FollowData>> follow({
     required FeedId targetFid,
     bool? createNotificationActivity,
@@ -768,13 +767,12 @@ class Feed with Disposable {
     return result;
   }
 
-  /// Unfollows another feed.
+  /// Unfollows the feed [targetFid].
   ///
-  /// [targetFid] The target feed identifier to unfollow.
-  /// [keepHistory] If `true`, the activities of the unfollowed feed stay in
-  /// this feed. Defaults to `false` on the server, which removes them.
-  /// [deleteNotificationActivity] Whether to also delete the notification
-  /// activity that was created for the follow.
+  /// If [keepHistory] is true, the activities of the unfollowed feed stay in
+  /// this feed; otherwise they are removed. If [deleteNotificationActivity] is
+  /// true, the notification activity created for the follow is deleted too.
+  ///
   /// Returns a [Result] indicating success or failure of the unfollow operation.
   Future<Result<void>> unfollow({
     required FeedId targetFid,

@@ -233,8 +233,14 @@ PollResponseData createDefaultPollResponse({
 PollOptionResponseData createDefaultPollOptionResponse({
   String id = 'option-id',
   String text = 'Option Text',
+  Map<String, String>? textI18n,
 }) {
-  return PollOptionResponseData(id: id, text: text, custom: const {});
+  return PollOptionResponseData(
+    id: id,
+    text: text,
+    textI18n: textI18n,
+    custom: const {},
+  );
 }
 
 GetOrCreateFeedResponse createDefaultGetOrCreateFeedResponse({

@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../stream_feeds.dart' as api;
+// Freezed writes the field type without the api prefix in the generated part.
 import '../../generated/api/models.dart' show Attachment;
 
 part 'activity_update_comment_request.freezed.dart';

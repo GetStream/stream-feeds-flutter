@@ -1573,4 +1573,87 @@ void main() {
       },
     );
   });
+
+  group('Activity List - top-level comment count', () {
+    Future<Result<List<ActivityData>>> getWithCount(ActivityListTester tester) {
+      return tester.get(
+        modifyResponse: (it) => createDefaultQueryActivitiesResponse(
+          activities: [
+            createDefaultActivityResponse(id: activityId).copyWith(topLevelCommentCount: 2),
+          ],
+        ),
+      );
+    }
+
+    CommentResponse comment(String id) {
+      return createDefaultCommentResponse(
+        id: id,
+        objectId: activityId,
+        objectType: 'activity',
+      );
+    }
+
+    int? count(ActivityListTester tester) {
+      return tester.activityListState.activities.single.topLevelCommentCount;
+    }
+
+    activityListTest(
+      'ActivityUpdatedEvent - keeps the count, which events do not carry',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId).copyWith(text: 'edited'),
+          ),
+        );
+
+        expect(tester.activityListState.activities.single.text, 'edited');
+        expect(count(tester), 2);
+      },
+    );
+
+    activityListTest(
+      'CommentAddedEvent - a top-level comment adds one',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId),
+            comment: comment('comment-1'),
+          ),
+        );
+
+        expect(count(tester), 3);
+      },
+    );
+
+    activityListTest(
+      'CommentUpdatedEvent - an edit leaves the count alone',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentUpdatedEvent(
+            type: EventTypes.commentUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            comment: comment('comment-not-loaded'),
+          ),
+        );
+
+        expect(count(tester), 2);
+      },
+    );
+  });
 }

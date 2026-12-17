@@ -62,6 +62,8 @@ class CommentsQuery with _$CommentsQuery {
   ///
   /// The response contains this comment together with the comments around
   /// it, for example to open a thread at a comment from a notification.
+  /// Only the first page is positioned this way; loading more continues
+  /// from the cursor of the page before.
   @override
   final String? idAround;
 

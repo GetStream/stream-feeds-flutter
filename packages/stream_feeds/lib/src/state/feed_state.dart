@@ -265,12 +265,20 @@ class FeedStateNotifier extends StateNotifier<FeedState> {
     );
   }
 
-  /// Handles updates to the feed state when a comment is added or updated.
+  /// Handles updates to the feed state when a comment is added.
   void onCommentUpserted(CommentData comment) {
     // Add or update the comment in the activity
     state = state.updateActivitiesWhere(
       (it) => it.id == comment.objectId,
       update: (it) => it.upsertComment(comment),
+    );
+  }
+
+  /// Handles updates to the feed state when a comment is edited.
+  void onCommentUpdated(CommentData comment) {
+    state = state.updateActivitiesWhere(
+      (it) => it.id == comment.objectId,
+      update: (it) => it.updateComment(comment),
     );
   }
 

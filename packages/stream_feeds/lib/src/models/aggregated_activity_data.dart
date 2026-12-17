@@ -58,6 +58,7 @@ class AggregatedActivityData with _$AggregatedActivityData {
   final bool? isSeen;
 
   /// Whether the activities in this group were watched by the current user.
+  ///
   /// Relevant for stories.
   @override
   final bool? isWatched;

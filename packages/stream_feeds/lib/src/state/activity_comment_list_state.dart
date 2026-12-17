@@ -72,10 +72,7 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
       final isNew = updatedComments.length > state.comments.length;
       state = state.copyWith(
         comments: updatedComments,
-        topLevelCommentCount: switch (state.topLevelCommentCount) {
-          final count? when isNew => count + 1,
-          final count => count,
-        },
+        topLevelCommentCount: isNew ? state.topLevelCommentCount?.let((it) => it + 1) : state.topLevelCommentCount,
       );
       return;
     }
@@ -201,9 +198,8 @@ class ActivityCommentListState with _$ActivityCommentListState {
 
   /// The number of comments directly on the activity, without replies.
   ///
-  /// Only set when the query has `includeTopLevelCommentCount`. Top-level
-  /// comments added to or removed from this list update it; a top-level
-  /// comment deleted before its page was loaded does not.
+  /// Only set when the query has `includeTopLevelCommentCount`. It may drift
+  /// from the server count as comments outside the loaded ones are deleted.
   @override
   final int? topLevelCommentCount;
 

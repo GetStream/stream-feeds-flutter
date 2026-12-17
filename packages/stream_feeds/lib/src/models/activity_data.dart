@@ -134,10 +134,14 @@ class ActivityData with _$ActivityData {
   final List<String> filterTags;
 
   /// The number of reactions from friends on this activity.
+  ///
+  /// Only set when the feed is read with `FeedQuery.friendReactionsOptions`.
   @override
   final int? friendReactionCount;
 
   /// The reactions from friends on this activity.
+  ///
+  /// Only filled when the feed is read with `FeedQuery.friendReactionsOptions`.
   @override
   final List<FeedsReactionData> friendReactions;
 
@@ -306,11 +310,10 @@ class ActivityData with _$ActivityData {
 
   /// The number of comments directly on the activity, without replies.
   ///
-  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. In a feed
-  /// or an activity list, top-level comments added or removed through events
-  /// update it; a removed comment that was not loaded into [comments] does
-  /// not. For a live count on a single activity, use
-  /// `ActivityCommentListState.topLevelCommentCount`.
+  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. It may
+  /// drift from the server count as comments outside the loaded ones are
+  /// deleted. For a live count on a single activity, use
+  /// `ActivityState.topLevelCommentCount`.
   @override
   final int? topLevelCommentCount;
 
@@ -451,6 +454,11 @@ extension ActivityDataMutations on ActivityData {
       poll: updated.poll?.let((it) => poll?.updateWith(it) ?? it),
       // Set only by some reads (a ranked feed, or getActivity), never by
       // events, so a missing value means "not part of this response".
+      friendReactionCount: updated.friendReactionCount ?? friendReactionCount,
+      friendReactions: switch (updated.friendReactionCount) {
+        null => friendReactions,
+        _ => updated.friendReactions,
+      },
       position: updated.position ?? position,
       reasons: updated.reasons ?? reasons,
       scoreVars: updated.scoreVars ?? scoreVars,
@@ -499,6 +507,22 @@ extension ActivityDataMutations on ActivityData {
       commentCount: updatedCommentCount,
       topLevelCommentCount: _topLevelCommentCountAfter(comment, difference),
     );
+  }
+
+  /// Updates a comment that is already in this activity.
+  ///
+  /// Replaces [comment] in the comments list when it is there, and leaves the
+  /// list and the comment counts as they are when it is not: an edit never
+  /// changes how many comments the activity has.
+  ///
+  /// Returns a new [ActivityData] instance with the updated comment.
+  ActivityData updateComment(CommentData comment) {
+    final updatedComments = comments.updateWhere(
+      (it) => it.id == comment.id,
+      update: (it) => it.updateWith(comment),
+    );
+
+    return copyWith(comments: updatedComments);
   }
 
   /// Removes a comment from this activity.
