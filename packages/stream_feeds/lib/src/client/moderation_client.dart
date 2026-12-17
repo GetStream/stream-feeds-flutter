@@ -82,7 +82,8 @@ class ModerationClient {
 
   /// Gets the list of blocked users.
   ///
-  /// Retrieves all users that have been blocked by the current user.
+  /// Retrieves the users blocked by the current user, oldest block first, up
+  /// to 500 users.
   ///
   /// Returns a [Result] containing a [api.GetBlockedUsersResponse] or an error.
   Future<Result<api.GetBlockedUsersResponse>> getBlockedUsers() {
