@@ -31,6 +31,6 @@ Future<void> overviewRead() async {
   // Count of reactions by type
   print(feed.state.activities[0].reactionGroups);
   // Reactions from people the current user follows, and their total
-  print(feed.state.activities[0].friendReactionCount);
   print(feed.state.activities[0].friendReactions);
+  print(feed.state.activities[0].friendReactionCount);
 }
