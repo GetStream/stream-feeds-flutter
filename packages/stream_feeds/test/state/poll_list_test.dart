@@ -556,4 +556,94 @@ void main() {
       },
     );
   });
+
+  group('Poll List - translations', () {
+    pollListTest(
+      'get - should expose the translated poll name',
+      build: (client) => client.pollList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => QueryPollsResponse(
+          duration: response.duration,
+          polls: [
+            createDefaultPollResponse(id: 'poll-1').copyWith(
+              nameI18n: const {'nl': 'Peiling'},
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        expect(tester.pollListState.polls.single.nameI18n, {'nl': 'Peiling'});
+      },
+    );
+
+    pollListTest(
+      'get - should expose the translated poll description',
+      build: (client) => client.pollList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => QueryPollsResponse(
+          duration: response.duration,
+          polls: [
+            createDefaultPollResponse(id: 'poll-1').copyWith(
+              descriptionI18n: const {'nl': 'Beschrijving'},
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        expect(
+          tester.pollListState.polls.single.descriptionI18n,
+          {'nl': 'Beschrijving'},
+        );
+      },
+    );
+
+    pollListTest(
+      'get - should expose the translated option text',
+      build: (client) => client.pollList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => QueryPollsResponse(
+          duration: response.duration,
+          polls: [
+            createDefaultPollResponse(
+              id: 'poll-1',
+              options: [
+                createDefaultPollOptionResponse(
+                  id: 'option-1',
+                  textI18n: const {'nl': 'Optie'},
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final option = tester.pollListState.polls.single.options.single;
+        expect(option.textI18n, {'nl': 'Optie'});
+      },
+    );
+
+    pollListTest(
+      'get - should expose the translated answer text',
+      build: (client) => client.pollList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => QueryPollsResponse(
+          duration: response.duration,
+          polls: [
+            createDefaultPollResponse(
+              id: 'poll-1',
+              latestVotesAndAnswers: [
+                createDefaultPollAnswerResponse(pollId: 'poll-1').copyWith(
+                  answerTextI18n: const {'nl': 'Mijn antwoord'},
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final answer = tester.pollListState.polls.single.latestAnswers.single;
+        expect(answer.answerTextI18n, {'nl': 'Mijn antwoord'});
+      },
+    );
+  });
 }

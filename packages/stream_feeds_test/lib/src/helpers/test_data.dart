@@ -233,8 +233,14 @@ PollResponseData createDefaultPollResponse({
 PollOptionResponseData createDefaultPollOptionResponse({
   String id = 'option-id',
   String text = 'Option Text',
+  Map<String, String>? textI18n,
 }) {
-  return PollOptionResponseData(id: id, text: text, custom: const {});
+  return PollOptionResponseData(
+    id: id,
+    text: text,
+    textI18n: textI18n,
+    custom: const {},
+  );
 }
 
 GetOrCreateFeedResponse createDefaultGetOrCreateFeedResponse({
@@ -550,14 +556,18 @@ BookmarkResponse createDefaultBookmarkResponse({
   String activityId = 'activity-id',
   String activityType = 'post',
   String folderId = 'folder-id',
+  String? commentId,
 }) {
   return BookmarkResponse(
     activity: createDefaultActivityResponse(id: activityId, type: activityType),
+    comment: commentId?.let(
+      (it) => createDefaultCommentResponse(id: it, objectId: activityId, objectType: 'activity'),
+    ),
     createdAt: DateTime(2021, 1, 1),
     custom: const {},
     folder: createDefaultBookmarkFolderResponse(id: folderId),
-    objectId: activityId,
-    objectType: activityType,
+    objectId: commentId ?? activityId,
+    objectType: commentId != null ? 'comment' : 'activity',
     updatedAt: DateTime(2021, 2, 1),
     user: createDefaultUserResponse(id: userId),
   );
@@ -718,10 +728,12 @@ FeedMemberResponse createDefaultFeedMemberResponse({
   String id = 'member-id',
   String role = 'member',
   FeedMemberStatus status = FeedMemberStatus.member,
+  MembershipLevelResponse? membershipLevel,
 }) {
   return FeedMemberResponse(
     createdAt: DateTime(2021, 1, 1),
     custom: const {},
+    membershipLevel: membershipLevel,
     role: role,
     status: status,
     updatedAt: DateTime(2021, 2, 1),
@@ -864,6 +876,8 @@ PollVoteResponseData createDefaultPollAnswerResponse({
 AggregatedActivityResponse createDefaultAggregatedActivityResponse({
   List<ActivityResponse>? activities,
   String group = 'group',
+  bool? isWatched,
+  bool userCountTruncated = false,
 }) {
   activities ??= [createDefaultActivityResponse()];
   return AggregatedActivityResponse(
@@ -871,10 +885,11 @@ AggregatedActivityResponse createDefaultAggregatedActivityResponse({
     activityCount: activities.length,
     createdAt: DateTime(2021, 2, 1),
     group: group,
+    isWatched: isWatched,
     score: 0,
     updatedAt: DateTime(2021, 2, 1),
     userCount: 1,
-    userCountTruncated: false,
+    userCountTruncated: userCountTruncated,
   );
 }
 

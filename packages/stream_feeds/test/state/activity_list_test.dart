@@ -1550,4 +1550,148 @@ void main() {
       },
     );
   });
+
+  group('Activity List - request parameters', () {
+    activityListTest(
+      'get - should send enrichOwnFields',
+      build: (client) => client.activityList(
+        const ActivitiesQuery(enrichOwnFields: true),
+      ),
+      body: (tester) async {
+        const request = QueryActivitiesRequest(enrichOwnFields: true);
+        tester.mockApi(
+          (api) => api.queryActivities(queryActivitiesRequest: request),
+          result: createDefaultQueryActivitiesResponse(),
+        );
+
+        final result = await tester.activityList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.queryActivities(queryActivitiesRequest: request),
+        );
+      },
+    );
+  });
+
+  group('Activity List - top-level comment count', () {
+    Future<Result<List<ActivityData>>> getWithCount(ActivityListTester tester) {
+      return tester.get(
+        modifyResponse: (it) => createDefaultQueryActivitiesResponse(
+          activities: [
+            createDefaultActivityResponse(id: activityId).copyWith(topLevelCommentCount: 2),
+          ],
+        ),
+      );
+    }
+
+    CommentResponse comment(String id) {
+      return createDefaultCommentResponse(
+        id: id,
+        objectId: activityId,
+        objectType: 'activity',
+      );
+    }
+
+    int? count(ActivityListTester tester) {
+      return tester.activityListState.activities.single.topLevelCommentCount;
+    }
+
+    activityListTest(
+      'ActivityUpdatedEvent - keeps the count, which events do not carry',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId).copyWith(text: 'edited'),
+          ),
+        );
+
+        expect(tester.activityListState.activities.single.text, 'edited');
+        expect(count(tester), 2);
+      },
+    );
+
+    activityListTest(
+      'CommentAddedEvent - a top-level comment adds one',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentAddedEvent(
+            type: EventTypes.commentAdded,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId),
+            comment: comment('comment-1'),
+          ),
+        );
+
+        expect(count(tester), 3);
+      },
+    );
+
+    activityListTest(
+      'CommentUpdatedEvent - an edit leaves the count alone',
+      build: (client) => client.activityList(query),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentUpdatedEvent(
+            type: EventTypes.commentUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            comment: comment('comment-not-loaded'),
+          ),
+        );
+
+        expect(count(tester), 2);
+      },
+    );
+  });
+
+  group('Activity List - activity updates', () {
+    activityListTest(
+      'ActivityUpdatedEvent - keeps the own reactions and bookmarks, which events do not carry',
+      build: (client) => client.activityList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (it) => createDefaultQueryActivitiesResponse(
+          activities: [
+            createDefaultActivityResponse(
+              id: activityId,
+              ownReactions: [
+                createDefaultReactionResponse(activityId: activityId, userId: userId),
+              ],
+              ownBookmarks: [
+                createDefaultBookmarkResponse(userId: userId, activityId: activityId),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        await tester.emitEvent(
+          ActivityUpdatedEvent(
+            type: EventTypes.activityUpdated,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            activity: createDefaultActivityResponse(id: activityId).copyWith(text: 'edited'),
+          ),
+        );
+
+        final activity = tester.activityListState.activities.single;
+        expect(activity.text, 'edited');
+        expect(activity.ownReactions, hasLength(1));
+        expect(activity.ownBookmarks, hasLength(1));
+      },
+    );
+  });
 }

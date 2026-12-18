@@ -28,6 +28,7 @@ class BookmarksQuery with _$BookmarksQuery {
     this.limit,
     this.next,
     this.previous,
+    this.enrichOwnFields,
   });
 
   /// The filter criteria for this query.
@@ -65,6 +66,13 @@ class BookmarksQuery with _$BookmarksQuery {
   /// and should be used to fetch earlier pages when paginating backwards.
   @override
   final String? previous;
+
+  /// Whether the server includes the own fields (own follows, followings,
+  /// capabilities and membership) on the feeds in the response.
+  ///
+  /// Off by default, because it makes the request slower.
+  @override
+  final bool? enrichOwnFields;
 }
 
 // region Filter
@@ -182,6 +190,7 @@ extension BookmarksQueryRequest on BookmarksQuery {
       limit: limit,
       next: next,
       prev: previous,
+      enrichOwnFields: enrichOwnFields,
     );
   }
 }

@@ -494,6 +494,34 @@ void main() {
 
   group('upsertActivities', () {
     feedsClientTest(
+      'should send enrichOwnFields',
+      body: (tester) async {
+        const activities = [
+          ActivityRequest(feeds: ['user:123'], id: '1', type: 'post'),
+        ];
+        const request = UpsertActivitiesRequest(
+          activities: activities,
+          enrichOwnFields: true,
+        );
+
+        tester.mockApi(
+          (api) => api.upsertActivities(upsertActivitiesRequest: request),
+          result: createDefaultUpsertActivitiesResponse(),
+        );
+
+        final result = await tester.client.upsertActivities(
+          activities: activities,
+          enrichOwnFields: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.upsertActivities(upsertActivitiesRequest: request),
+        );
+      },
+    );
+
+    feedsClientTest(
       'should upsert activities successfully',
       body: (tester) async {
         final activities = [
@@ -565,6 +593,31 @@ void main() {
   });
 
   group('deleteActivities', () {
+    feedsClientTest(
+      'should send deleteNotificationActivity',
+      body: (tester) async {
+        const request = DeleteActivitiesRequest(
+          ids: ['activity-1'],
+          deleteNotificationActivity: true,
+        );
+
+        tester.mockApi(
+          (api) => api.deleteActivities(deleteActivitiesRequest: request),
+          result: createDefaultDeleteActivitiesResponse(),
+        );
+
+        final result = await tester.client.deleteActivities(
+          ids: ['activity-1'],
+          deleteNotificationActivity: true,
+        );
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.deleteActivities(deleteActivitiesRequest: request),
+        );
+      },
+    );
+
     feedsClientTest(
       'should delete activities successfully',
       body: (tester) async {

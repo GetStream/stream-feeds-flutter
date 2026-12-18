@@ -18,6 +18,7 @@ mixin _$FeedInputData {
   FeedVisibility? get visibility;
   List<String> get filterTags;
   List<FeedMemberRequestData> get members;
+  Location? get location;
   Map<String, Object?>? get custom;
 
   /// Create a copy of FeedInputData
@@ -42,6 +43,7 @@ mixin _$FeedInputData {
               filterTags,
             ) &&
             const DeepCollectionEquality().equals(other.members, members) &&
+            (identical(other.location, location) || other.location == location) &&
             const DeepCollectionEquality().equals(other.custom, custom));
   }
 
@@ -53,12 +55,13 @@ mixin _$FeedInputData {
     visibility,
     const DeepCollectionEquality().hash(filterTags),
     const DeepCollectionEquality().hash(members),
+    location,
     const DeepCollectionEquality().hash(custom),
   );
 
   @override
   String toString() {
-    return 'FeedInputData(description: $description, name: $name, visibility: $visibility, filterTags: $filterTags, members: $members, custom: $custom)';
+    return 'FeedInputData(description: $description, name: $name, visibility: $visibility, filterTags: $filterTags, members: $members, location: $location, custom: $custom)';
   }
 }
 
@@ -75,6 +78,7 @@ abstract mixin class $FeedInputDataCopyWith<$Res> {
     FeedVisibility? visibility,
     List<String> filterTags,
     List<FeedMemberRequestData> members,
+    Location? location,
     Map<String, Object?>? custom,
   });
 }
@@ -96,6 +100,7 @@ class _$FeedInputDataCopyWithImpl<$Res> implements $FeedInputDataCopyWith<$Res> 
     Object? visibility = freezed,
     Object? filterTags = null,
     Object? members = null,
+    Object? location = freezed,
     Object? custom = freezed,
   }) {
     return _then(
@@ -120,6 +125,10 @@ class _$FeedInputDataCopyWithImpl<$Res> implements $FeedInputDataCopyWith<$Res> 
             ? _self.members
             : members // ignore: cast_nullable_to_non_nullable
                   as List<FeedMemberRequestData>,
+        location: freezed == location
+            ? _self.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as Location?,
         custom: freezed == custom
             ? _self.custom
             : custom // ignore: cast_nullable_to_non_nullable

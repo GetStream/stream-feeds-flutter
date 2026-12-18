@@ -18,6 +18,7 @@ mixin _$CommentRepliesQuery {
   int? get depth;
   int? get limit;
   int? get repliesLimit;
+  String? get idAround;
   String? get next;
   String? get previous;
 
@@ -41,6 +42,7 @@ mixin _$CommentRepliesQuery {
             (identical(other.depth, depth) || other.depth == depth) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.repliesLimit, repliesLimit) || other.repliesLimit == repliesLimit) &&
+            (identical(other.idAround, idAround) || other.idAround == idAround) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.previous, previous) || other.previous == previous));
   }
@@ -53,13 +55,14 @@ mixin _$CommentRepliesQuery {
     depth,
     limit,
     repliesLimit,
+    idAround,
     next,
     previous,
   );
 
   @override
   String toString() {
-    return 'CommentRepliesQuery(commentId: $commentId, sort: $sort, depth: $depth, limit: $limit, repliesLimit: $repliesLimit, next: $next, previous: $previous)';
+    return 'CommentRepliesQuery(commentId: $commentId, sort: $sort, depth: $depth, limit: $limit, repliesLimit: $repliesLimit, idAround: $idAround, next: $next, previous: $previous)';
   }
 }
 
@@ -76,6 +79,7 @@ abstract mixin class $CommentRepliesQueryCopyWith<$Res> {
     int? depth,
     int? limit,
     int? repliesLimit,
+    String? idAround,
     String? next,
     String? previous,
   });
@@ -98,6 +102,7 @@ class _$CommentRepliesQueryCopyWithImpl<$Res> implements $CommentRepliesQueryCop
     Object? depth = freezed,
     Object? limit = freezed,
     Object? repliesLimit = freezed,
+    Object? idAround = freezed,
     Object? next = freezed,
     Object? previous = freezed,
   }) {
@@ -123,6 +128,10 @@ class _$CommentRepliesQueryCopyWithImpl<$Res> implements $CommentRepliesQueryCop
             ? _self.repliesLimit
             : repliesLimit // ignore: cast_nullable_to_non_nullable
                   as int?,
+        idAround: freezed == idAround
+            ? _self.idAround
+            : idAround // ignore: cast_nullable_to_non_nullable
+                  as String?,
         next: freezed == next
             ? _self.next
             : next // ignore: cast_nullable_to_non_nullable

@@ -7,6 +7,7 @@ import '../models/feeds_reaction_data.dart';
 import '../models/pagination_data.dart';
 import '../models/request/feed_add_activity_request.dart';
 import '../state/query/activities_query.dart';
+import '../state/query/comments_query.dart';
 import '../utils/uploader.dart';
 
 /// Repository for managing activities and activity-related operations.
@@ -74,10 +75,30 @@ class ActivitiesRepository {
   /// Fetches the activity with the specified [activityId] from the server.
   ///
   /// Returns a [Result] containing the [ActivityData] or an error.
-  Future<Result<ActivityData>> getActivity(String activityId) async {
-    final result = await _api.getActivity(id: activityId);
+  Future<Result<ActivityData>> getActivity(
+    String activityId, {
+    int? commentLimit,
+    CommentsSort? commentSort,
+    bool? includeTopLevelCommentCount,
+    bool? skipOwnFollowings,
+  }) async {
+    final result = await _api.getActivity(
+      id: activityId,
+      commentLimit: commentLimit,
+      commentSort: commentSort,
+      includeTopLevelCommentCount: includeTopLevelCommentCount,
+      skipOwnFollowings: skipOwnFollowings,
+    );
 
-    return result.map((response) => response.activity.toModel());
+    return result.map((response) {
+      final activity = response.activity.toModel();
+      if (includeTopLevelCommentCount != true) return activity;
+
+      // The count is optional in the response, so a missing one means zero.
+      return activity.copyWith(
+        topLevelCommentCount: activity.topLevelCommentCount ?? 0,
+      );
+    });
   }
 
   /// Updates an existing activity.
@@ -126,9 +147,13 @@ class ActivitiesRepository {
   ///
   /// Returns a [Result] containing the list of upserted [ActivityData] or an error.
   Future<Result<List<ActivityData>>> upsertActivities(
-    List<api.ActivityRequest> activities,
-  ) async {
-    final request = api.UpsertActivitiesRequest(activities: activities);
+    List<api.ActivityRequest> activities, {
+    bool? enrichOwnFields,
+  }) async {
+    final request = api.UpsertActivitiesRequest(
+      activities: activities,
+      enrichOwnFields: enrichOwnFields,
+    );
     final result = await _api.upsertActivities(
       upsertActivitiesRequest: request,
     );
@@ -156,11 +181,20 @@ class ActivitiesRepository {
   /// Pins the activity with [activityId] to the specified [fid] feed.
   ///
   /// Returns a [Result] containing the pinned [ActivityData] or an error.
-  Future<Result<ActivityData>> pin(String activityId, FeedId fid) async {
+  Future<Result<ActivityData>> pin(
+    String activityId,
+    FeedId fid, {
+    bool? enrichOwnFields,
+  }) async {
+    final request = enrichOwnFields?.let(
+      (it) => api.PinActivityRequest(enrichOwnFields: it),
+    );
+
     final result = await _api.pinActivity(
       activityId: activityId,
       feedGroupId: fid.group,
       feedId: fid.id,
+      pinActivityRequest: request,
     );
 
     return result.map((response) => response.activity.toModel());
@@ -171,11 +205,16 @@ class ActivitiesRepository {
   /// Removes the pin for the activity with [activityId] from the specified [fid] feed.
   ///
   /// Returns a [Result] containing the unpinned [ActivityData] or an error.
-  Future<Result<ActivityData>> unpin(String activityId, FeedId fid) async {
+  Future<Result<ActivityData>> unpin(
+    String activityId,
+    FeedId fid, {
+    bool? enrichOwnFields,
+  }) async {
     final result = await _api.unpinActivity(
       activityId: activityId,
       feedGroupId: fid.group,
       feedId: fid.id,
+      enrichOwnFields: enrichOwnFields,
     );
 
     return result.map((response) => response.activity.toModel());

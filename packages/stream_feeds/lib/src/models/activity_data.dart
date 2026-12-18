@@ -52,22 +52,28 @@ class ActivityData with _$ActivityData {
     this.mentionedUsers = const [],
     this.metrics = const {},
     this.moderation,
+    this.moderationAction,
     this.notificationContext,
     this.ownBookmarks = const [],
     this.ownReactions = const [],
     this.parent,
     this.poll,
     this.popularity = 0,
+    this.position,
     this.hidden = false,
     this.preview = false,
     this.reactionCount = 0,
     this.reactionGroups = const {},
+    this.reasons,
     this.restrictReplies = RestrictReplies.everyone,
     this.score = 0.0,
+    this.scoreVars,
     this.searchData = const {},
+    this.selectorSource,
     this.latestShares = const [],
     this.shareCount = 0,
     this.text,
+    this.topLevelCommentCount,
     required this.type,
     required this.updatedAt,
     required this.user,
@@ -128,10 +134,14 @@ class ActivityData with _$ActivityData {
   final List<String> filterTags;
 
   /// The number of reactions from friends on this activity.
+  ///
+  /// Only set when the feed is read with `FeedQuery.friendReactionsOptions`.
   @override
   final int? friendReactionCount;
 
   /// The reactions from friends on this activity.
+  ///
+  /// Only filled when the feed is read with `FeedQuery.friendReactionsOptions`.
   @override
   final List<FeedsReactionData> friendReactions;
 
@@ -188,6 +198,10 @@ class ActivityData with _$ActivityData {
   @override
   final Moderation? moderation;
 
+  /// The latest moderation action taken on the activity, if any.
+  @override
+  final ModerationAction? moderationAction;
+
   /// Contextual data for notifications related to this activity.
   @override
   final NotificationContext? notificationContext;
@@ -212,6 +226,14 @@ class ActivityData with _$ActivityData {
   @override
   final int popularity;
 
+  /// The 1-based position of this activity in the feed.
+  ///
+  /// On ranked feeds this is the activity's place in the ranking, and it
+  /// continues across pages. Only set on feed reads for apps that use feed
+  /// impressions, such as For You feeds.
+  @override
+  final int? position;
+
   /// Whether the activity has been hidden by the current user.
   ///
   /// Hidden activities may be filtered from feed views depending on
@@ -234,6 +256,13 @@ class ActivityData with _$ActivityData {
   @override
   final Map<String, ReactionGroupData> reactionGroups;
 
+  /// Codes that explain why this activity was shown, for example
+  /// `following`, `popular` or `interest:nba`.
+  ///
+  /// Only set when [EnrichmentOptions.includeReasons] is enabled.
+  @override
+  final List<String>? reasons;
+
   /// Who is allowed to add comments/replies to this activity.
   ///
   /// Controls the comment restriction setting for this activity:
@@ -249,9 +278,23 @@ class ActivityData with _$ActivityData {
   @override
   final double score;
 
+  /// The values of the ranking variables used to compute [score].
+  ///
+  /// Only set when [EnrichmentOptions.includeScoreVars] is enabled.
+  @override
+  final Map<String, Object?>? scoreVars;
+
   /// Additional data used for search indexing and retrieval.
   @override
   final Map<String, Object?> searchData;
+
+  /// The activity selector that provided this activity, for example
+  /// `following`, `popular`, `interest`, or `exploration` for the For You
+  /// exploration slot.
+  ///
+  /// Only set on ranked feeds that use more than one activity selector.
+  @override
+  final ActivitySelectorType? selectorSource;
 
   /// The most recent shares of this activity.
   @override
@@ -264,6 +307,15 @@ class ActivityData with _$ActivityData {
   /// The text content of the activity.
   @override
   final String? text;
+
+  /// The number of comments directly on the activity, without replies.
+  ///
+  /// Only set by `Activity.get` with `includeTopLevelCommentCount`. It may
+  /// drift from the server count as comments outside the loaded ones are
+  /// deleted. For a live count on a single activity, use
+  /// `ActivityState.topLevelCommentCount`.
+  @override
+  final int? topLevelCommentCount;
 
   /// The type or category of the activity (e.g., "post", "share", "like").
   @override
@@ -341,24 +393,30 @@ extension ActivityResponseMapper on ActivityResponse {
       mentionedUsers: [...mentionedUsers.map((u) => u.toModel())],
       metrics: metrics ?? const {},
       moderation: moderation?.toModel(),
+      moderationAction: moderationAction?.let(ModerationAction.new),
       notificationContext: notificationContext,
       ownBookmarks: [...ownBookmarks.map((b) => b.toModel())],
       ownReactions: [...ownReactions.map((r) => r.toModel())],
       parent: parent?.toModel(),
       poll: poll?.toModel(),
       popularity: popularity,
+      position: position,
       hidden: hidden,
       preview: preview,
       reactionCount: reactionCount,
       reactionGroups: {
         for (final entry in reactionGroups.entries) entry.key: entry.value.toModel(),
       },
+      reasons: reasons,
       restrictReplies: restrictReplies,
       score: score,
+      scoreVars: scoreVars,
       searchData: searchData,
+      selectorSource: selectorSource?.let(ActivitySelectorType.new),
       latestShares: [...?latestShares?.map((s) => s.toModel())],
       shareCount: shareCount,
       text: text,
+      topLevelCommentCount: topLevelCommentCount,
       type: type,
       updatedAt: updatedAt,
       user: user.toModel(),
@@ -383,6 +441,10 @@ extension ActivityDataMutations on ActivityData {
   /// state we already know to be correct. [hasOwnFields] is forwarded to [currentFeed]'s own
   /// merge for the same reason.
   ///
+  /// The fields only some reads return ([friendReactions], [position], [reasons], [scoreVars],
+  /// [selectorSource] and [topLevelCommentCount]) keep their current value when [updated]
+  /// lacks them.
+  ///
   /// Returns a new [ActivityData] instance with the merged data.
   ActivityData updateWith(
     ActivityData updated, {
@@ -394,6 +456,21 @@ extension ActivityDataMutations on ActivityData {
       ownBookmarks: ownBookmarks ?? (hasOwnFields ? updated.ownBookmarks : this.ownBookmarks),
       ownReactions: ownReactions ?? (hasOwnFields ? updated.ownReactions : this.ownReactions),
       poll: updated.poll?.let((it) => poll?.updateWith(it) ?? it),
+      // Set only by some reads (a ranked feed, or getActivity), never by
+      // events, so a missing value means "not part of this response".
+      // The server omits a zero friendReactionCount, so an enriched read of an
+      // activity without friend reactions also keeps the old ones. That is
+      // rare enough not to need a nullable friendReactions.
+      friendReactionCount: updated.friendReactionCount ?? friendReactionCount,
+      friendReactions: switch (updated.friendReactionCount) {
+        null => friendReactions,
+        _ => updated.friendReactions,
+      },
+      position: updated.position ?? position,
+      reasons: updated.reasons ?? reasons,
+      scoreVars: updated.scoreVars ?? scoreVars,
+      selectorSource: updated.selectorSource ?? selectorSource,
+      topLevelCommentCount: updated.topLevelCommentCount ?? topLevelCommentCount,
       // Workaround until the backend fixes the issue with missing currentFeed
       // in some WS events
       currentFeed: switch (updated.currentFeed) {
@@ -435,7 +512,24 @@ extension ActivityDataMutations on ActivityData {
     return copyWith(
       comments: updatedComments,
       commentCount: updatedCommentCount,
+      topLevelCommentCount: _topLevelCommentCountAfter(comment, difference),
     );
+  }
+
+  /// Updates a comment that is already in this activity.
+  ///
+  /// Replaces [comment] in the comments list when it is there, and leaves the
+  /// list and the comment counts as they are when it is not: an edit never
+  /// changes how many comments the activity has.
+  ///
+  /// Returns a new [ActivityData] instance with the updated comment.
+  ActivityData updateComment(CommentData comment) {
+    final updatedComments = comments.updateWhere(
+      (it) => it.id == comment.id,
+      update: (it) => it.updateWith(comment),
+    );
+
+    return copyWith(comments: updatedComments);
   }
 
   /// Removes a comment from this activity.
@@ -456,7 +550,16 @@ extension ActivityDataMutations on ActivityData {
     return copyWith(
       comments: updatedComments,
       commentCount: updatedCommentCount,
+      topLevelCommentCount: _topLevelCommentCountAfter(comment, difference),
     );
+  }
+
+  // Applies a change of [difference] loaded comments to [topLevelCommentCount]
+  // when [comment] is a top-level comment and the count is known.
+  int? _topLevelCommentCountAfter(CommentData comment, int difference) {
+    final count = topLevelCommentCount;
+    if (count == null || comment.parentId != null) return count;
+    return math.max(0, count + difference);
   }
 
   /// Adds or updates a reaction in a comment within this activity with unique enforcement.
@@ -531,7 +634,8 @@ extension ActivityDataMutations on ActivityData {
   /// Adds or updates a bookmark in this activity.
   ///
   /// Updates the own bookmarks list by adding or updating [bookmark]. Only adds bookmarks
-  /// that belong to [currentUserId]. If the bookmark already exists, it will be updated.
+  /// that belong to [currentUserId] and are on this activity itself, not on one of its
+  /// comments. If the bookmark already exists, it will be updated.
   ///
   /// Returns a new [ActivityData] instance with the updated own bookmarks and bookmark count.
   ActivityData upsertBookmark(
@@ -540,6 +644,7 @@ extension ActivityDataMutations on ActivityData {
   ) {
     final updatedOwnBookmarks = ownBookmarks.let((it) {
       if (bookmark.user.id != currentUserId) return it;
+      if (bookmark.objectId != id) return it;
       return it.upsert(bookmark, key: (it) => it.id);
     });
 
@@ -549,7 +654,8 @@ extension ActivityDataMutations on ActivityData {
   /// Removes a bookmark from this activity.
   ///
   /// Updates the own bookmarks list by removing [bookmark]. Only removes bookmarks
-  /// that belong to [currentUserId].
+  /// that belong to [currentUserId] and are on this activity itself, not on one of its
+  /// comments.
   ///
   /// Returns a new [ActivityData] instance with the updated own bookmarks and bookmark count.
   ActivityData removeBookmark(
@@ -558,6 +664,7 @@ extension ActivityDataMutations on ActivityData {
   ) {
     final updatedOwnBookmarks = ownBookmarks.let((it) {
       if (bookmark.user.id != currentUserId) return it;
+      if (bookmark.objectId != id) return it;
       return it.where((it) => it.id != bookmark.id).toList();
     });
 

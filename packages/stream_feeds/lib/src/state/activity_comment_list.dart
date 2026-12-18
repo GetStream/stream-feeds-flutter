@@ -61,6 +61,13 @@ class ActivityCommentList extends Disposable {
   /// Returns a [Result] containing a list of [CommentData] or an error.
   Future<Result<List<CommentData>>> get() => _queryComments(query);
 
+  // Queries the initial list like [get], also asking for the top-level
+  // comment count.
+  @internal
+  Future<Result<List<CommentData>>> getWithTopLevelCommentCount() {
+    return _queryComments(query.copyWith(includeTopLevelCommentCount: true));
+  }
+
   /// Loads more activity comments based on the current pagination state.
   ///
   /// If there are no more comments available, it returns an empty list.
@@ -81,6 +88,10 @@ class ActivityCommentList extends Disposable {
       limit: limit ?? query.limit,
       next: next,
       previous: null,
+      // The server rejects idAround together with a page cursor.
+      idAround: null,
+      // The count is the same on every page.
+      includeTopLevelCommentCount: null,
     );
 
     return _queryComments(nextQuery);
@@ -94,12 +105,13 @@ class ActivityCommentList extends Disposable {
 
     result.onSuccess(
       (commentsData) => _stateNotifier.onQueryMoreComments(
-        commentsData,
+        commentsData.page,
         sort: query.sort,
+        topLevelCommentCount: commentsData.topLevelCommentCount,
       ),
     );
 
-    return result.map((commentsData) => commentsData.items);
+    return result.map((commentsData) => commentsData.page.items);
   }
 
   @override

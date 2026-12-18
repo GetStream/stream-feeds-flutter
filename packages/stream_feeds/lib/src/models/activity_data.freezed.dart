@@ -38,22 +38,28 @@ mixin _$ActivityData {
   List<UserData> get mentionedUsers;
   Map<String, int> get metrics;
   Moderation? get moderation;
+  ModerationAction? get moderationAction;
   NotificationContext? get notificationContext;
   List<BookmarkData> get ownBookmarks;
   List<FeedsReactionData> get ownReactions;
   ActivityData? get parent;
   PollData? get poll;
   int get popularity;
+  int? get position;
   bool get hidden;
   bool get preview;
   int get reactionCount;
   Map<String, ReactionGroupData> get reactionGroups;
+  List<String>? get reasons;
   RestrictReplies get restrictReplies;
   double get score;
+  Map<String, Object?>? get scoreVars;
   Map<String, Object?> get searchData;
+  ActivitySelectorType? get selectorSource;
   List<ShareData> get latestShares;
   int get shareCount;
   String? get text;
+  int? get topLevelCommentCount;
   String get type;
   DateTime get updatedAt;
   UserData get user;
@@ -122,6 +128,7 @@ mixin _$ActivityData {
             ) &&
             const DeepCollectionEquality().equals(other.metrics, metrics) &&
             (identical(other.moderation, moderation) || other.moderation == moderation) &&
+            (identical(other.moderationAction, moderationAction) || other.moderationAction == moderationAction) &&
             (identical(other.notificationContext, notificationContext) ||
                 other.notificationContext == notificationContext) &&
             const DeepCollectionEquality().equals(
@@ -135,6 +142,7 @@ mixin _$ActivityData {
             (identical(other.parent, parent) || other.parent == parent) &&
             (identical(other.poll, poll) || other.poll == poll) &&
             (identical(other.popularity, popularity) || other.popularity == popularity) &&
+            (identical(other.position, position) || other.position == position) &&
             (identical(other.hidden, hidden) || other.hidden == hidden) &&
             (identical(other.preview, preview) || other.preview == preview) &&
             (identical(other.reactionCount, reactionCount) || other.reactionCount == reactionCount) &&
@@ -142,18 +150,23 @@ mixin _$ActivityData {
               other.reactionGroups,
               reactionGroups,
             ) &&
+            const DeepCollectionEquality().equals(other.reasons, reasons) &&
             (identical(other.restrictReplies, restrictReplies) || other.restrictReplies == restrictReplies) &&
             (identical(other.score, score) || other.score == score) &&
+            const DeepCollectionEquality().equals(other.scoreVars, scoreVars) &&
             const DeepCollectionEquality().equals(
               other.searchData,
               searchData,
             ) &&
+            (identical(other.selectorSource, selectorSource) || other.selectorSource == selectorSource) &&
             const DeepCollectionEquality().equals(
               other.latestShares,
               latestShares,
             ) &&
             (identical(other.shareCount, shareCount) || other.shareCount == shareCount) &&
             (identical(other.text, text) || other.text == text) &&
+            (identical(other.topLevelCommentCount, topLevelCommentCount) ||
+                other.topLevelCommentCount == topLevelCommentCount) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.user, user) || other.user == user) &&
@@ -190,22 +203,28 @@ mixin _$ActivityData {
     const DeepCollectionEquality().hash(mentionedUsers),
     const DeepCollectionEquality().hash(metrics),
     moderation,
+    moderationAction,
     notificationContext,
     const DeepCollectionEquality().hash(ownBookmarks),
     const DeepCollectionEquality().hash(ownReactions),
     parent,
     poll,
     popularity,
+    position,
     hidden,
     preview,
     reactionCount,
     const DeepCollectionEquality().hash(reactionGroups),
+    const DeepCollectionEquality().hash(reasons),
     restrictReplies,
     score,
+    const DeepCollectionEquality().hash(scoreVars),
     const DeepCollectionEquality().hash(searchData),
+    selectorSource,
     const DeepCollectionEquality().hash(latestShares),
     shareCount,
     text,
+    topLevelCommentCount,
     type,
     updatedAt,
     user,
@@ -216,7 +235,7 @@ mixin _$ActivityData {
 
   @override
   String toString() {
-    return 'ActivityData(attachments: $attachments, bookmarkCount: $bookmarkCount, collections: $collections, commentCount: $commentCount, comments: $comments, createdAt: $createdAt, currentFeed: $currentFeed, deletedAt: $deletedAt, editedAt: $editedAt, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, friendReactionCount: $friendReactionCount, friendReactions: $friendReactions, i18n: $i18n, id: $id, interestTags: $interestTags, isRead: $isRead, isSeen: $isSeen, isWatched: $isWatched, latestReactions: $latestReactions, location: $location, mentionedUsers: $mentionedUsers, metrics: $metrics, moderation: $moderation, notificationContext: $notificationContext, ownBookmarks: $ownBookmarks, ownReactions: $ownReactions, parent: $parent, poll: $poll, popularity: $popularity, hidden: $hidden, preview: $preview, reactionCount: $reactionCount, reactionGroups: $reactionGroups, restrictReplies: $restrictReplies, score: $score, searchData: $searchData, latestShares: $latestShares, shareCount: $shareCount, text: $text, type: $type, updatedAt: $updatedAt, user: $user, visibility: $visibility, visibilityTag: $visibilityTag, custom: $custom)';
+    return 'ActivityData(attachments: $attachments, bookmarkCount: $bookmarkCount, collections: $collections, commentCount: $commentCount, comments: $comments, createdAt: $createdAt, currentFeed: $currentFeed, deletedAt: $deletedAt, editedAt: $editedAt, expiresAt: $expiresAt, feeds: $feeds, filterTags: $filterTags, friendReactionCount: $friendReactionCount, friendReactions: $friendReactions, i18n: $i18n, id: $id, interestTags: $interestTags, isRead: $isRead, isSeen: $isSeen, isWatched: $isWatched, latestReactions: $latestReactions, location: $location, mentionedUsers: $mentionedUsers, metrics: $metrics, moderation: $moderation, moderationAction: $moderationAction, notificationContext: $notificationContext, ownBookmarks: $ownBookmarks, ownReactions: $ownReactions, parent: $parent, poll: $poll, popularity: $popularity, position: $position, hidden: $hidden, preview: $preview, reactionCount: $reactionCount, reactionGroups: $reactionGroups, reasons: $reasons, restrictReplies: $restrictReplies, score: $score, scoreVars: $scoreVars, searchData: $searchData, selectorSource: $selectorSource, latestShares: $latestShares, shareCount: $shareCount, text: $text, topLevelCommentCount: $topLevelCommentCount, type: $type, updatedAt: $updatedAt, user: $user, visibility: $visibility, visibilityTag: $visibilityTag, custom: $custom)';
   }
 }
 
@@ -253,22 +272,28 @@ abstract mixin class $ActivityDataCopyWith<$Res> {
     List<UserData> mentionedUsers,
     Map<String, int> metrics,
     Moderation? moderation,
+    ModerationAction? moderationAction,
     NotificationContext? notificationContext,
     List<BookmarkData> ownBookmarks,
     List<FeedsReactionData> ownReactions,
     ActivityData? parent,
     PollData? poll,
     int popularity,
+    int? position,
     bool hidden,
     bool preview,
     int reactionCount,
     Map<String, ReactionGroupData> reactionGroups,
+    List<String>? reasons,
     RestrictReplies restrictReplies,
     double score,
+    Map<String, Object?>? scoreVars,
     Map<String, Object?> searchData,
+    ActivitySelectorType? selectorSource,
     List<ShareData> latestShares,
     int shareCount,
     String? text,
+    int? topLevelCommentCount,
     String type,
     DateTime updatedAt,
     UserData user,
@@ -315,22 +340,28 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
     Object? mentionedUsers = null,
     Object? metrics = null,
     Object? moderation = freezed,
+    Object? moderationAction = freezed,
     Object? notificationContext = freezed,
     Object? ownBookmarks = null,
     Object? ownReactions = null,
     Object? parent = freezed,
     Object? poll = freezed,
     Object? popularity = null,
+    Object? position = freezed,
     Object? hidden = null,
     Object? preview = null,
     Object? reactionCount = null,
     Object? reactionGroups = null,
+    Object? reasons = freezed,
     Object? restrictReplies = null,
     Object? score = null,
+    Object? scoreVars = freezed,
     Object? searchData = null,
+    Object? selectorSource = freezed,
     Object? latestShares = null,
     Object? shareCount = null,
     Object? text = freezed,
+    Object? topLevelCommentCount = freezed,
     Object? type = null,
     Object? updatedAt = null,
     Object? user = null,
@@ -440,6 +471,10 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
             ? _self.moderation
             : moderation // ignore: cast_nullable_to_non_nullable
                   as Moderation?,
+        moderationAction: freezed == moderationAction
+            ? _self.moderationAction
+            : moderationAction // ignore: cast_nullable_to_non_nullable
+                  as ModerationAction?,
         notificationContext: freezed == notificationContext
             ? _self.notificationContext
             : notificationContext // ignore: cast_nullable_to_non_nullable
@@ -464,6 +499,10 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
             ? _self.popularity
             : popularity // ignore: cast_nullable_to_non_nullable
                   as int,
+        position: freezed == position
+            ? _self.position
+            : position // ignore: cast_nullable_to_non_nullable
+                  as int?,
         hidden: null == hidden
             ? _self.hidden
             : hidden // ignore: cast_nullable_to_non_nullable
@@ -480,6 +519,10 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
             ? _self.reactionGroups
             : reactionGroups // ignore: cast_nullable_to_non_nullable
                   as Map<String, ReactionGroupData>,
+        reasons: freezed == reasons
+            ? _self.reasons
+            : reasons // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
         restrictReplies: null == restrictReplies
             ? _self.restrictReplies
             : restrictReplies // ignore: cast_nullable_to_non_nullable
@@ -488,10 +531,18 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
             ? _self.score
             : score // ignore: cast_nullable_to_non_nullable
                   as double,
+        scoreVars: freezed == scoreVars
+            ? _self.scoreVars
+            : scoreVars // ignore: cast_nullable_to_non_nullable
+                  as Map<String, Object?>?,
         searchData: null == searchData
             ? _self.searchData
             : searchData // ignore: cast_nullable_to_non_nullable
                   as Map<String, Object?>,
+        selectorSource: freezed == selectorSource
+            ? _self.selectorSource
+            : selectorSource // ignore: cast_nullable_to_non_nullable
+                  as ActivitySelectorType?,
         latestShares: null == latestShares
             ? _self.latestShares
             : latestShares // ignore: cast_nullable_to_non_nullable
@@ -504,6 +555,10 @@ class _$ActivityDataCopyWithImpl<$Res> implements $ActivityDataCopyWith<$Res> {
             ? _self.text
             : text // ignore: cast_nullable_to_non_nullable
                   as String?,
+        topLevelCommentCount: freezed == topLevelCommentCount
+            ? _self.topLevelCommentCount
+            : topLevelCommentCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
         type: null == type
             ? _self.type
             : type // ignore: cast_nullable_to_non_nullable

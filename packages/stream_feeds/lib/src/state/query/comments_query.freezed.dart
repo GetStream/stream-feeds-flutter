@@ -16,6 +16,7 @@ mixin _$CommentsQuery {
   CommentsFilter? get filter;
   CommentsSort? get sort;
   int? get limit;
+  String? get idAround;
   String? get next;
   String? get previous;
 
@@ -36,16 +37,17 @@ mixin _$CommentsQuery {
             (identical(other.filter, filter) || other.filter == filter) &&
             (identical(other.sort, sort) || other.sort == sort) &&
             (identical(other.limit, limit) || other.limit == limit) &&
+            (identical(other.idAround, idAround) || other.idAround == idAround) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.previous, previous) || other.previous == previous));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, filter, sort, limit, next, previous);
+  int get hashCode => Object.hash(runtimeType, filter, sort, limit, idAround, next, previous);
 
   @override
   String toString() {
-    return 'CommentsQuery(filter: $filter, sort: $sort, limit: $limit, next: $next, previous: $previous)';
+    return 'CommentsQuery(filter: $filter, sort: $sort, limit: $limit, idAround: $idAround, next: $next, previous: $previous)';
   }
 }
 
@@ -60,6 +62,7 @@ abstract mixin class $CommentsQueryCopyWith<$Res> {
     Filter<CommentData>? filter,
     CommentsSort? sort,
     int? limit,
+    String? idAround,
     String? next,
     String? previous,
   });
@@ -80,6 +83,7 @@ class _$CommentsQueryCopyWithImpl<$Res> implements $CommentsQueryCopyWith<$Res> 
     Object? filter = freezed,
     Object? sort = freezed,
     Object? limit = freezed,
+    Object? idAround = freezed,
     Object? next = freezed,
     Object? previous = freezed,
   }) {
@@ -97,6 +101,10 @@ class _$CommentsQueryCopyWithImpl<$Res> implements $CommentsQueryCopyWith<$Res> 
             ? _self.limit
             : limit // ignore: cast_nullable_to_non_nullable
                   as int?,
+        idAround: freezed == idAround
+            ? _self.idAround
+            : idAround // ignore: cast_nullable_to_non_nullable
+                  as String?,
         next: freezed == next
             ? _self.next
             : next // ignore: cast_nullable_to_non_nullable

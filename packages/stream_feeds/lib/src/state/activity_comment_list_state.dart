@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:state_notifier/state_notifier.dart';
 import 'package:stream_core/stream_core.dart';
@@ -22,12 +24,17 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
   final String currentUserId;
 
   CommentsSort? _commentSort;
+
+  // Top-level comments already removed, so a repeated delete event (the
+  // local one and the WebSocket one) lowers the count only once.
+  final _removedTopLevelCommentIds = <String>{};
   CommentsSort get commentSort => _commentSort ?? CommentsSort.last;
 
   /// Handles the result of a query for more comments.
   void onQueryMoreComments(
     PaginationResult<CommentData> result, {
     CommentsSort? sort,
+    int? topLevelCommentCount,
   }) {
     _commentSort = sort;
 
@@ -41,7 +48,14 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
     state = state.copyWith(
       comments: updatedComments,
       pagination: result.pagination,
+      topLevelCommentCount: topLevelCommentCount ?? state.topLevelCommentCount,
     );
+  }
+
+  /// Replaces the top-level comment count with a freshly loaded one, which
+  /// comment events keep up to date from then on.
+  void onTopLevelCommentCountLoaded(int count) {
+    state = state.copyWith(topLevelCommentCount: count);
   }
 
   /// Handles the deletion of the activity.
@@ -49,6 +63,7 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
     state = state.copyWith(
       comments: [], // Clear all comments when the activity is deleted
       pagination: null,
+      topLevelCommentCount: null,
     );
   }
 
@@ -65,7 +80,14 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
         update: (existing, updated) => existing.updateWith(updated),
       );
 
-      state = state.copyWith(comments: updatedComments);
+      final isNew = updatedComments.length > state.comments.length;
+      state = state.copyWith(
+        comments: updatedComments,
+        topLevelCommentCount: switch (state.topLevelCommentCount) {
+          final count? when isNew => count + 1,
+          final count => count,
+        },
+      );
       return;
     }
 
@@ -104,7 +126,21 @@ class ActivityCommentListStateNotifier extends StateNotifier<ActivityCommentList
         (it) => it.removeAt(removeIndex),
       );
 
-      state = state.copyWith(comments: updatedComments);
+      _removedTopLevelCommentIds.add(comment.id);
+      state = state.copyWith(
+        comments: updatedComments,
+        topLevelCommentCount: state.topLevelCommentCount?.let((it) => math.max(0, it - 1)),
+      );
+      return;
+    }
+
+    // A top-level comment that was not loaded still lowers the count.
+    if (comment.parentId == null) {
+      if (!_removedTopLevelCommentIds.add(comment.id)) return;
+
+      state = state.copyWith(
+        topLevelCommentCount: state.topLevelCommentCount?.let((it) => math.max(0, it - 1)),
+      );
       return;
     }
 
@@ -167,6 +203,7 @@ class ActivityCommentListState with _$ActivityCommentListState {
   const ActivityCommentListState({
     this.comments = const [],
     this.pagination,
+    this.topLevelCommentCount,
   });
 
   /// All the paginated activity comments currently loaded.
@@ -183,6 +220,13 @@ class ActivityCommentListState with _$ActivityCommentListState {
   /// to fetch additional pages of activity comments.
   @override
   final PaginationData? pagination;
+
+  /// The number of comments directly on the activity, without replies.
+  ///
+  /// Only set when the query has `includeTopLevelCommentCount`. It may drift
+  /// from the server count as comments outside the loaded ones are deleted.
+  @override
+  final int? topLevelCommentCount;
 
   /// Indicates whether there are more comments available to load.
   bool get canLoadMore => pagination?.next != null;

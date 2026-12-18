@@ -20,9 +20,11 @@ class AggregatedActivityData with _$AggregatedActivityData {
     required this.group,
     this.isRead,
     this.isSeen,
+    this.isWatched,
     required this.score,
     required this.updatedAt,
     required this.userCount,
+    this.userCountTruncated = false,
   });
 
   /// The list of individual activities that make up this aggregated group.
@@ -55,6 +57,12 @@ class AggregatedActivityData with _$AggregatedActivityData {
   @override
   final bool? isSeen;
 
+  /// Whether the activities in this group were watched by the current user.
+  ///
+  /// Relevant for stories.
+  @override
+  final bool? isWatched;
+
   /// A relevance or ranking score for this aggregated group.
   @override
   final double score;
@@ -66,6 +74,11 @@ class AggregatedActivityData with _$AggregatedActivityData {
   /// The number of unique users involved in this aggregated group.
   @override
   final int userCount;
+
+  /// Whether this group was truncated because it exceeded the group size
+  /// limit.
+  @override
+  final bool userCountTruncated;
 
   /// Unique identifier for the aggregated activity.
   ///
@@ -91,9 +104,11 @@ extension AggregatedActivityResponseMapper on AggregatedActivityResponse {
       group: group,
       isRead: isRead,
       isSeen: isSeen,
+      isWatched: isWatched,
       score: score,
       updatedAt: updatedAt,
       userCount: userCount,
+      userCountTruncated: userCountTruncated,
     );
   }
 }

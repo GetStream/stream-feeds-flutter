@@ -315,4 +315,33 @@ void main() {
       },
     );
   });
+
+  group('Member List - membership level', () {
+    memberListTest(
+      'get - should expose the membership level',
+      build: (client) => client.memberList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          members: [
+            createDefaultFeedMemberResponse(
+              id: 'leia',
+              membershipLevel: MembershipLevelResponse(
+                createdAt: DateTime(2021),
+                id: 'gold',
+                name: 'Gold',
+                priority: 1,
+                tags: const ['premium'],
+                updatedAt: DateTime(2021),
+              ),
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final member = tester.memberListState.members.single;
+        expect(member.membershipLevel?.id, 'gold');
+        expect(member.membershipLevel?.tags, ['premium']);
+      },
+    );
+  });
 }

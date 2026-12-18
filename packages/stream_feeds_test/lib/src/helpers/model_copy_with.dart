@@ -8,11 +8,20 @@ extension ActivityResponseCopyWith on ActivityResponse {
     FeedResponse? currentFeed,
     Map<String, Object?>? custom,
     List<String>? filterTags,
+    int? friendReactionCount,
+    List<FeedsReactionResponse>? friendReactions,
     bool? hidden,
+    ModerationV2Response? moderation,
+    String? moderationAction,
     List<FeedsReactionResponse>? ownReactions,
     PollResponseData? poll,
+    int? position,
     Map<String, FeedsReactionGroupResponse>? reactionGroups,
+    List<String>? reasons,
+    Map<String, Object?>? scoreVars,
+    String? selectorSource,
     String? text,
+    int? topLevelCommentCount,
     String? type,
   }) {
     return ActivityResponse(
@@ -29,8 +38,8 @@ extension ActivityResponseCopyWith on ActivityResponse {
       expiresAt: expiresAt,
       feeds: feeds,
       filterTags: filterTags ?? this.filterTags,
-      friendReactionCount: friendReactionCount,
-      friendReactions: friendReactions,
+      friendReactionCount: friendReactionCount ?? this.friendReactionCount,
+      friendReactions: friendReactions ?? this.friendReactions,
       hidden: hidden ?? this.hidden,
       i18n: i18n,
       id: id,
@@ -43,27 +52,27 @@ extension ActivityResponseCopyWith on ActivityResponse {
       location: location,
       mentionedUsers: mentionedUsers,
       metrics: metrics,
-      moderation: moderation,
-      moderationAction: moderationAction,
+      moderation: moderation ?? this.moderation,
+      moderationAction: moderationAction ?? this.moderationAction,
       notificationContext: notificationContext,
       ownBookmarks: ownBookmarks,
       ownReactions: ownReactions ?? this.ownReactions,
       parent: parent,
       poll: poll ?? this.poll,
       popularity: popularity,
-      position: position,
+      position: position ?? this.position,
       preview: preview,
       reactionCount: reactionCount,
       reactionGroups: reactionGroups ?? this.reactionGroups,
-      reasons: reasons,
+      reasons: reasons ?? this.reasons,
       restrictReplies: restrictReplies,
       score: score,
-      scoreVars: scoreVars,
+      scoreVars: scoreVars ?? this.scoreVars,
       searchData: searchData,
-      selectorSource: selectorSource,
+      selectorSource: selectorSource ?? this.selectorSource,
       shareCount: shareCount,
       text: text ?? this.text,
-      topLevelCommentCount: topLevelCommentCount,
+      topLevelCommentCount: topLevelCommentCount ?? this.topLevelCommentCount,
       type: type ?? this.type,
       updatedAt: updatedAt,
       user: user,
@@ -109,6 +118,7 @@ extension BookmarkResponseCopyWith on BookmarkResponse {
 
 extension CommentResponseCopyWith on CommentResponse {
   CommentResponse copyWith({
+    bool? hidden,
     String? parentId,
     CommentStatus? status,
     String? text,
@@ -123,7 +133,7 @@ extension CommentResponseCopyWith on CommentResponse {
       deletedAt: deletedAt,
       downvoteCount: downvoteCount,
       editedAt: editedAt,
-      hidden: hidden,
+      hidden: hidden ?? this.hidden,
       i18n: i18n,
       id: id,
       latestReactions: latestReactions,
@@ -181,6 +191,7 @@ extension GetCommentsResponseCopyWith on GetCommentsResponse {
   GetCommentsResponse copyWith({
     List<ThreadedCommentResponse>? comments,
     String? next,
+    int? topLevelCommentCount,
   }) {
     return GetCommentsResponse(
       commentCount: commentCount,
@@ -189,7 +200,7 @@ extension GetCommentsResponseCopyWith on GetCommentsResponse {
       next: next ?? this.next,
       prev: prev,
       sort: sort,
-      topLevelCommentCount: topLevelCommentCount,
+      topLevelCommentCount: topLevelCommentCount ?? this.topLevelCommentCount,
     );
   }
 }
@@ -228,8 +239,10 @@ extension GetOrCreateFeedResponseCopyWith on GetOrCreateFeedResponse {
 
 extension PollResponseDataCopyWith on PollResponseData {
   PollResponseData copyWith({
+    Map<String, String>? descriptionI18n,
     bool? isClosed,
     String? name,
+    Map<String, String>? nameI18n,
   }) {
     return PollResponseData(
       allowAnswers: allowAnswers,
@@ -240,7 +253,7 @@ extension PollResponseDataCopyWith on PollResponseData {
       createdById: createdById,
       custom: custom,
       description: description,
-      descriptionI18n: descriptionI18n,
+      descriptionI18n: descriptionI18n ?? this.descriptionI18n,
       enforceUniqueVote: enforceUniqueVote,
       id: id,
       isClosed: isClosed ?? this.isClosed,
@@ -248,7 +261,7 @@ extension PollResponseDataCopyWith on PollResponseData {
       latestVotesByOption: latestVotesByOption,
       maxVotesAllowed: maxVotesAllowed,
       name: name ?? this.name,
-      nameI18n: nameI18n,
+      nameI18n: nameI18n ?? this.nameI18n,
       options: options,
       ownVotes: ownVotes,
       updatedAt: updatedAt,
@@ -261,11 +274,12 @@ extension PollResponseDataCopyWith on PollResponseData {
 
 extension PollVoteResponseDataCopyWith on PollVoteResponseData {
   PollVoteResponseData copyWith({
+    Map<String, String>? answerTextI18n,
     String? optionId,
   }) {
     return PollVoteResponseData(
       answerText: answerText,
-      answerTextI18n: answerTextI18n,
+      answerTextI18n: answerTextI18n ?? this.answerTextI18n,
       createdAt: createdAt,
       id: id,
       isAnswer: isAnswer,

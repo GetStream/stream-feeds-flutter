@@ -491,4 +491,72 @@ void main() {
       },
     );
   });
+
+  group('Comment List - idAround and hidden comments', () {
+    const firstPageRequest = QueryCommentsRequest(filter: {}, idAround: 'comment-5');
+    const nextPageRequest = QueryCommentsRequest(filter: {}, next: 'next-cursor');
+
+    void mockFirstPage(CommentListTester tester) {
+      tester.mockApi(
+        (api) => api.queryComments(queryCommentsRequest: firstPageRequest),
+        result: createDefaultQueryCommentsResponse(next: 'next-cursor'),
+      );
+    }
+
+    commentListTest(
+      'get - should send idAround',
+      build: (client) => client.commentList(
+        const CommentsQuery(idAround: 'comment-5'),
+      ),
+      body: (tester) async {
+        mockFirstPage(tester);
+
+        await tester.commentList.get();
+
+        tester.verifyApi(
+          (api) => api.queryComments(queryCommentsRequest: firstPageRequest),
+        );
+      },
+    );
+
+    commentListTest(
+      'queryMoreComments - should not send idAround for later pages',
+      build: (client) => client.commentList(
+        const CommentsQuery(idAround: 'comment-5'),
+      ),
+      setUp: (tester) async {
+        mockFirstPage(tester);
+        await tester.commentList.get();
+      },
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.queryComments(queryCommentsRequest: nextPageRequest),
+          result: createDefaultQueryCommentsResponse(),
+        );
+
+        await tester.commentList.queryMoreComments();
+
+        tester.verifyApi(
+          (api) => api.queryComments(queryCommentsRequest: nextPageRequest),
+        );
+      },
+    );
+
+    commentListTest(
+      'get - should expose hidden',
+      build: (client) => client.commentList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          comments: [
+            createDefaultCommentResponse(id: 'comment-1', objectId: 'activity-1').copyWith(
+              hidden: true,
+            ),
+          ],
+        ),
+      ),
+      body: (tester) {
+        expect(tester.commentListState.comments.single.hidden, isTrue);
+      },
+    );
+  });
 }

@@ -77,6 +77,7 @@ class CommentList extends Disposable {
       limit: limit ?? query.limit,
       next: next,
       previous: null,
+      idAround: null,
     );
 
     return _queryComments(nextQuery);

@@ -26,6 +26,7 @@ class CommentRepliesQuery with _$CommentRepliesQuery {
     this.depth,
     this.limit,
     this.repliesLimit,
+    this.idAround,
     this.next,
     this.previous,
   });
@@ -74,6 +75,15 @@ class CommentRepliesQuery with _$CommentRepliesQuery {
   /// threaded reply structures.
   @override
   final int? repliesLimit;
+
+  /// The id of a reply to load the page around.
+  ///
+  /// The response contains this reply together with the replies around it,
+  /// for example to open a thread at a reply from a notification.
+  /// Only the first page is positioned this way; loading more continues
+  /// from the cursor of the page before.
+  @override
+  final String? idAround;
 
   /// The pagination cursor for fetching the next page of replies.
   ///

@@ -19,6 +19,7 @@ mixin _$FeedsQuery {
   String? get next;
   String? get previous;
   bool get watch;
+  bool? get enrichOwnFields;
 
   /// Create a copy of FeedsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -36,7 +37,8 @@ mixin _$FeedsQuery {
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.previous, previous) || other.previous == previous) &&
-            (identical(other.watch, watch) || other.watch == watch));
+            (identical(other.watch, watch) || other.watch == watch) &&
+            (identical(other.enrichOwnFields, enrichOwnFields) || other.enrichOwnFields == enrichOwnFields));
   }
 
   @override
@@ -48,11 +50,12 @@ mixin _$FeedsQuery {
     next,
     previous,
     watch,
+    enrichOwnFields,
   );
 
   @override
   String toString() {
-    return 'FeedsQuery(filter: $filter, sort: $sort, limit: $limit, next: $next, previous: $previous, watch: $watch)';
+    return 'FeedsQuery(filter: $filter, sort: $sort, limit: $limit, next: $next, previous: $previous, watch: $watch, enrichOwnFields: $enrichOwnFields)';
   }
 }
 
@@ -70,6 +73,7 @@ abstract mixin class $FeedsQueryCopyWith<$Res> {
     String? next,
     String? previous,
     bool watch,
+    bool? enrichOwnFields,
   });
 }
 
@@ -91,6 +95,7 @@ class _$FeedsQueryCopyWithImpl<$Res> implements $FeedsQueryCopyWith<$Res> {
     Object? next = freezed,
     Object? previous = freezed,
     Object? watch = null,
+    Object? enrichOwnFields = freezed,
   }) {
     return _then(
       FeedsQuery(
@@ -118,6 +123,10 @@ class _$FeedsQueryCopyWithImpl<$Res> implements $FeedsQueryCopyWith<$Res> {
             ? _self.watch
             : watch // ignore: cast_nullable_to_non_nullable
                   as bool,
+        enrichOwnFields: freezed == enrichOwnFields
+            ? _self.enrichOwnFields
+            : enrichOwnFields // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }

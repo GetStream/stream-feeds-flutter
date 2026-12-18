@@ -14,6 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PollVoteData {
   String? get answerText;
+  Map<String, String>? get answerTextI18n;
   DateTime get createdAt;
   String get id;
   String get optionId;
@@ -37,6 +38,10 @@ mixin _$PollVoteData {
         (other.runtimeType == runtimeType &&
             other is PollVoteData &&
             (identical(other.answerText, answerText) || other.answerText == answerText) &&
+            const DeepCollectionEquality().equals(
+              other.answerTextI18n,
+              answerTextI18n,
+            ) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.optionId, optionId) || other.optionId == optionId) &&
@@ -50,6 +55,7 @@ mixin _$PollVoteData {
   int get hashCode => Object.hash(
     runtimeType,
     answerText,
+    const DeepCollectionEquality().hash(answerTextI18n),
     createdAt,
     id,
     optionId,
@@ -61,7 +67,7 @@ mixin _$PollVoteData {
 
   @override
   String toString() {
-    return 'PollVoteData(answerText: $answerText, createdAt: $createdAt, id: $id, optionId: $optionId, pollId: $pollId, updatedAt: $updatedAt, user: $user, userId: $userId)';
+    return 'PollVoteData(answerText: $answerText, answerTextI18n: $answerTextI18n, createdAt: $createdAt, id: $id, optionId: $optionId, pollId: $pollId, updatedAt: $updatedAt, user: $user, userId: $userId)';
   }
 }
 
@@ -79,6 +85,7 @@ abstract mixin class $PollVoteDataCopyWith<$Res> {
     String pollId,
     DateTime updatedAt,
     String? answerText,
+    Map<String, String>? answerTextI18n,
     UserData? user,
     String? userId,
   });
@@ -102,6 +109,7 @@ class _$PollVoteDataCopyWithImpl<$Res> implements $PollVoteDataCopyWith<$Res> {
     Object? pollId = null,
     Object? updatedAt = null,
     Object? answerText = freezed,
+    Object? answerTextI18n = freezed,
     Object? user = freezed,
     Object? userId = freezed,
   }) {
@@ -131,6 +139,10 @@ class _$PollVoteDataCopyWithImpl<$Res> implements $PollVoteDataCopyWith<$Res> {
             ? _self.answerText
             : answerText // ignore: cast_nullable_to_non_nullable
                   as String?,
+        answerTextI18n: freezed == answerTextI18n
+            ? _self.answerTextI18n
+            : answerTextI18n // ignore: cast_nullable_to_non_nullable
+                  as Map<String, String>?,
         user: freezed == user
             ? _self.user
             : user // ignore: cast_nullable_to_non_nullable

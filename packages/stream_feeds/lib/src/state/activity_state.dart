@@ -10,6 +10,7 @@ import '../models/pagination_data.dart';
 import '../models/poll_data.dart';
 import '../models/poll_vote_data.dart';
 import 'activity_comment_list_state.dart';
+import 'state_notifier_extension.dart';
 
 part 'activity_state.freezed.dart';
 
@@ -37,8 +38,15 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
       state = state.copyWith(
         comments: commentListState.comments,
         commentsPagination: commentListState.pagination,
+        topLevelCommentCount: _topLevelCommentCountFor(state.activity),
       );
     });
+  }
+
+  // The comment list keeps its count up to date, so it wins over the count
+  // the activity was loaded with.
+  int? _topLevelCommentCountFor(ActivityData? activity) {
+    return commentList.value.topLevelCommentCount ?? activity?.topLevelCommentCount;
   }
 
   /// Handles the deletion of the activity.
@@ -47,15 +55,19 @@ class ActivityStateNotifier extends StateNotifier<ActivityState> {
       activity: null,
       comments: [], // Clear all comments when the activity is deleted
       commentsPagination: null,
+      topLevelCommentCount: null,
     );
   }
 
   /// Handles the update of an activity.
-  void onActivityUpdated(ActivityData activity) {
+  void onActivityUpdated(ActivityData activity, {bool hasOwnFields = false}) {
     final currentActivity = state.activity;
-    final updatedActivity = currentActivity?.updateWith(activity) ?? activity;
+    final updatedActivity = currentActivity?.updateWith(activity, hasOwnFields: hasOwnFields) ?? activity;
 
-    state = state.copyWith(activity: updatedActivity);
+    state = state.copyWith(
+      activity: updatedActivity,
+      topLevelCommentCount: _topLevelCommentCountFor(updatedActivity),
+    );
   }
 
   /// Handles updates to the activity's hidden status.
@@ -185,6 +197,7 @@ class ActivityState with _$ActivityState {
     this.activity,
     this.comments = const [],
     this.commentsPagination,
+    this.topLevelCommentCount,
   });
 
   /// The current activity data.
@@ -209,6 +222,15 @@ class ActivityState with _$ActivityState {
   /// Pagination information for [comments].
   @override
   final PaginationData? commentsPagination;
+
+  /// The number of comments directly on the activity, without replies.
+  ///
+  /// Only set when the activity is loaded with `Activity.get` and
+  /// `includeTopLevelCommentCount`. Comments added to or deleted from the
+  /// activity keep it up to date while [comments] are loaded; it may drift
+  /// from the server count as comments outside the loaded ones are deleted.
+  @override
+  final int? topLevelCommentCount;
 
   /// Indicates whether there are more [comments] available to load.
   ///

@@ -17,6 +17,7 @@ class Moderation with _$Moderation {
     required this.imageHarms,
     required this.textHarms,
     this.blocklistMatched,
+    this.blocklistsMatched,
     this.platformCircumvented,
     this.semanticFilterMatched,
   });
@@ -28,6 +29,10 @@ class Moderation with _$Moderation {
   /// The name of the blocklist that was matched during moderation, if any.
   @override
   final String? blocklistMatched;
+
+  /// The names of all the blocklists that the content matched.
+  @override
+  final List<String>? blocklistsMatched;
 
   /// A list of image-related harms that were detected in the content.
   @override
@@ -60,6 +65,7 @@ extension ModerationResponseMapper on ModerationV2Response {
       imageHarms: [...?imageHarms],
       textHarms: [...?textHarms],
       blocklistMatched: blocklistMatched,
+      blocklistsMatched: blocklistsMatched,
       platformCircumvented: platformCircumvented,
       semanticFilterMatched: semanticFilterMatched,
     );

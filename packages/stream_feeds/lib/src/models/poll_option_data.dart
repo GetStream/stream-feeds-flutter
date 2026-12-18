@@ -14,6 +14,7 @@ class PollOptionData with _$PollOptionData {
   const PollOptionData({
     required this.id,
     required this.text,
+    this.textI18n,
     this.custom,
   });
 
@@ -24,6 +25,10 @@ class PollOptionData with _$PollOptionData {
   /// The text of the poll option.
   @override
   final String text;
+
+  /// Translations of [text], keyed by language code.
+  @override
+  final Map<String, String>? textI18n;
 
   /// Custom data as a map.
   @override
@@ -40,6 +45,7 @@ extension PollOptionResponseMapper on PollOptionResponseData {
     return PollOptionData(
       id: id,
       text: text,
+      textI18n: textI18n,
       custom: custom,
     );
   }

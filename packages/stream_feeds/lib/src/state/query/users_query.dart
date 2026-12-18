@@ -33,6 +33,10 @@ class UsersQuery with _$UsersQuery {
     this.limit,
     this.offset,
     this.includeDeactivatedUsers,
+    this.idGt,
+    this.idGte,
+    this.idLt,
+    this.idLte,
   }) : assert(
          limit == null || (limit > 0 && limit <= maxLimit),
          'limit must be between 1 and $maxLimit',
@@ -91,6 +95,22 @@ class UsersQuery with _$UsersQuery {
   /// Deactivated users are excluded by default.
   @override
   final bool? includeDeactivatedUsers;
+
+  /// Only return users whose id is greater than this id.
+  @override
+  final String? idGt;
+
+  /// Only return users whose id is greater than or equal to this id.
+  @override
+  final String? idGte;
+
+  /// Only return users whose id is less than this id.
+  @override
+  final String? idLt;
+
+  /// Only return users whose id is less than or equal to this id.
+  @override
+  final String? idLte;
 }
 
 // region Filter
@@ -272,6 +292,10 @@ extension UsersQueryRequest on UsersQuery {
       limit: limit,
       offset: offset,
       includeDeactivatedUsers: includeDeactivatedUsers,
+      idGt: idGt,
+      idGte: idGte,
+      idLt: idLt,
+      idLte: idLte,
     );
   }
 }

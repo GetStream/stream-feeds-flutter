@@ -12,10 +12,39 @@
 - `CommentResponse` and `ThreadedCommentResponse` take a required `hidden`, and `OwnUserResponse` a required `blockedUserIds`
 - `PushPreferenceInput.callLevel`, `PushPreferenceInputCallLevel`, `UserResponse.revokeTokensIssuedBefore` and the `importBlockList` endpoint are removed
 - `UserData.revokeTokensIssuedBefore` and the three `automod*Config` fields on `ModerationConfigData` are deprecated and always `null`
+- `BookmarkData` takes the required `objectId` and `objectType` of the bookmarked object
+- A comment bookmark's `BookmarkData.id` is now different from the id of the bookmark on its activity
+- `StreamFeedsClient.upsertActivities` and `deleteActivities` take new named parameters; classes that implement `StreamFeedsClient` must add them
 
 ### ✨ Features
 
 - `FeedQuery` takes `skipFeedCreation`; pass `true` and `Feed.getOrCreate()` fails with a not-found error instead of creating a feed that doesn't exist
+- `FeedQuery` takes `activityIdAround`, `discardActors`, `friendReactionsOptions`, `overwriteInterestWeights` and `viewerLocation`
+- `ActivityCommentsQuery`, `CommentsQuery` and `CommentRepliesQuery` take `idAround`
+- `ActivityCommentsQuery` takes `includeTopLevelCommentCount`, which fills `ActivityCommentListState.topLevelCommentCount`
+- `ActivitiesQuery`, `BookmarksQuery` and `FeedsQuery` take `enrichOwnFields`
+- `UsersQuery` takes `idGt`, `idGte`, `idLt` and `idLte`
+- `Feed.follow()` takes `skipPush`, `activityCopyLimit`, `activityCopyAfter` and `enrichOwnFields`
+- `Feed.unfollow()` takes `keepHistory` and `deleteNotificationActivity`
+- `Feed.deleteFeed()` takes `purgeUserActivities`, and `Feed.deleteComment()` takes `hardDelete`
+- `Activity.get()` takes `commentLimit`, `commentSort`, `includeTopLevelCommentCount` and `skipOwnFollowings`; with `includeTopLevelCommentCount`, `ActivityState.topLevelCommentCount` holds the count and follows new and deleted comments
+- `Activity.pin()` and `unpin()` take `enrichOwnFields`
+- `StreamFeedsClient.upsertActivities()` takes `enrichOwnFields`, and `StreamFeedsClient.deleteActivities()` takes `deleteNotificationActivity`
+- `FeedAddActivityRequest` takes `collections`; `ActivityAddCommentRequest` takes `id` and `skipPush`; `ActivityUpdateCommentRequest` takes `attachments`, `mentionedUserIds` and `handleMentionNotifications`; `FeedInputData` takes `location`; `FeedMemberRequestData` takes `membershipLevel`
+- `ActivityData` has `position`, `reasons`, `scoreVars`, `selectorSource`, `moderationAction` and `topLevelCommentCount`; activity events keep all of these except `moderationAction`, which events carry
+- `AggregatedActivityData` has `isWatched` and `userCountTruncated`; marking every activity of a group watched sets the group's `isWatched` too
+- `BookmarkData` has `comment`, `objectId` and `objectType`, to tell comment bookmarks from activity bookmarks
+- `CommentData.hidden`, `FeedMemberData.membershipLevel` and `Moderation.blocklistsMatched`
+- Polls have translations: `PollData.nameI18n` and `descriptionI18n`, `PollOptionData.textI18n` and `PollVoteData.answerTextI18n`
+
+### 🐞 Bug Fixes
+
+- `ActivityCommentsQuery.repliesLimit` is sent to the API; it was ignored before
+- A comment bookmark no longer shows up in its activity's `ownBookmarks`
+- Activity events no longer clear `ActivityData.friendReactions` and `friendReactionCount`
+- In an `ActivityList`, an activity event no longer drops the fields events do not carry, such as the own reactions and bookmarks
+- Editing or fetching a comment no longer adds it to `ActivityData.comments` or changes the comment counts
+- `Activity.state` now takes the own fields of the current feed from an update made with `enrichOwnFields`, as feeds already did
 
 ### 🔄 Changed
 

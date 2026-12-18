@@ -19,6 +19,8 @@ mixin _$ActivityCommentsQuery {
   int? get depth;
   int? get limit;
   int? get repliesLimit;
+  String? get idAround;
+  bool? get includeTopLevelCommentCount;
   String? get next;
   String? get previous;
 
@@ -43,6 +45,12 @@ mixin _$ActivityCommentsQuery {
             (identical(other.depth, depth) || other.depth == depth) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.repliesLimit, repliesLimit) || other.repliesLimit == repliesLimit) &&
+            (identical(other.idAround, idAround) || other.idAround == idAround) &&
+            (identical(
+                  other.includeTopLevelCommentCount,
+                  includeTopLevelCommentCount,
+                ) ||
+                other.includeTopLevelCommentCount == includeTopLevelCommentCount) &&
             (identical(other.next, next) || other.next == next) &&
             (identical(other.previous, previous) || other.previous == previous));
   }
@@ -56,13 +64,15 @@ mixin _$ActivityCommentsQuery {
     depth,
     limit,
     repliesLimit,
+    idAround,
+    includeTopLevelCommentCount,
     next,
     previous,
   );
 
   @override
   String toString() {
-    return 'ActivityCommentsQuery(objectId: $objectId, objectType: $objectType, sort: $sort, depth: $depth, limit: $limit, repliesLimit: $repliesLimit, next: $next, previous: $previous)';
+    return 'ActivityCommentsQuery(objectId: $objectId, objectType: $objectType, sort: $sort, depth: $depth, limit: $limit, repliesLimit: $repliesLimit, idAround: $idAround, includeTopLevelCommentCount: $includeTopLevelCommentCount, next: $next, previous: $previous)';
   }
 }
 
@@ -80,6 +90,8 @@ abstract mixin class $ActivityCommentsQueryCopyWith<$Res> {
     int? depth,
     int? limit,
     int? repliesLimit,
+    String? idAround,
+    bool? includeTopLevelCommentCount,
     String? next,
     String? previous,
   });
@@ -103,6 +115,8 @@ class _$ActivityCommentsQueryCopyWithImpl<$Res> implements $ActivityCommentsQuer
     Object? depth = freezed,
     Object? limit = freezed,
     Object? repliesLimit = freezed,
+    Object? idAround = freezed,
+    Object? includeTopLevelCommentCount = freezed,
     Object? next = freezed,
     Object? previous = freezed,
   }) {
@@ -132,6 +146,14 @@ class _$ActivityCommentsQueryCopyWithImpl<$Res> implements $ActivityCommentsQuer
             ? _self.repliesLimit
             : repliesLimit // ignore: cast_nullable_to_non_nullable
                   as int?,
+        idAround: freezed == idAround
+            ? _self.idAround
+            : idAround // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        includeTopLevelCommentCount: freezed == includeTopLevelCommentCount
+            ? _self.includeTopLevelCommentCount
+            : includeTopLevelCommentCount // ignore: cast_nullable_to_non_nullable
+                  as bool?,
         next: freezed == next
             ? _self.next
             : next // ignore: cast_nullable_to_non_nullable

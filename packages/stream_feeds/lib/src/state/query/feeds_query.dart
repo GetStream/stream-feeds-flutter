@@ -31,6 +31,7 @@ class FeedsQuery with _$FeedsQuery {
     this.next,
     this.previous,
     this.watch = false,
+    this.enrichOwnFields,
   });
 
   /// The filter criteria for this query.
@@ -58,6 +59,13 @@ class FeedsQuery with _$FeedsQuery {
   /// Whether to subscribe to real-time updates for the query results.
   @override
   final bool watch;
+
+  /// Whether the server includes the own fields (own follows, followings,
+  /// capabilities and membership) on the feeds in the response.
+  ///
+  /// Off by default, because it makes the request slower.
+  @override
+  final bool? enrichOwnFields;
 }
 
 // region Filter
@@ -302,6 +310,7 @@ extension FeedsQueryRequest on FeedsQuery {
       watch: watch,
       sort: sort?.map((s) => s.toRequest()).toList(),
       filter: filter?.toRequest(),
+      enrichOwnFields: enrichOwnFields,
     );
   }
 }

@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ActivityCommentListState {
   List<CommentData> get comments;
   PaginationData? get pagination;
+  int? get topLevelCommentCount;
 
   /// Create a copy of ActivityCommentListState
   /// with the given fields replaced by the non-null parameter values.
@@ -32,7 +33,9 @@ mixin _$ActivityCommentListState {
         (other.runtimeType == runtimeType &&
             other is ActivityCommentListState &&
             const DeepCollectionEquality().equals(other.comments, comments) &&
-            (identical(other.pagination, pagination) || other.pagination == pagination));
+            (identical(other.pagination, pagination) || other.pagination == pagination) &&
+            (identical(other.topLevelCommentCount, topLevelCommentCount) ||
+                other.topLevelCommentCount == topLevelCommentCount));
   }
 
   @override
@@ -40,11 +43,12 @@ mixin _$ActivityCommentListState {
     runtimeType,
     const DeepCollectionEquality().hash(comments),
     pagination,
+    topLevelCommentCount,
   );
 
   @override
   String toString() {
-    return 'ActivityCommentListState(comments: $comments, pagination: $pagination)';
+    return 'ActivityCommentListState(comments: $comments, pagination: $pagination, topLevelCommentCount: $topLevelCommentCount)';
   }
 }
 
@@ -55,7 +59,11 @@ abstract mixin class $ActivityCommentListStateCopyWith<$Res> {
     $Res Function(ActivityCommentListState) _then,
   ) = _$ActivityCommentListStateCopyWithImpl;
   @useResult
-  $Res call({List<CommentData> comments, PaginationData? pagination});
+  $Res call({
+    List<CommentData> comments,
+    PaginationData? pagination,
+    int? topLevelCommentCount,
+  });
 }
 
 /// @nodoc
@@ -69,7 +77,11 @@ class _$ActivityCommentListStateCopyWithImpl<$Res> implements $ActivityCommentLi
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? comments = null, Object? pagination = freezed}) {
+  $Res call({
+    Object? comments = null,
+    Object? pagination = freezed,
+    Object? topLevelCommentCount = freezed,
+  }) {
     return _then(
       ActivityCommentListState(
         comments: null == comments
@@ -80,6 +92,10 @@ class _$ActivityCommentListStateCopyWithImpl<$Res> implements $ActivityCommentLi
             ? _self.pagination
             : pagination // ignore: cast_nullable_to_non_nullable
                   as PaginationData?,
+        topLevelCommentCount: freezed == topLevelCommentCount
+            ? _self.topLevelCommentCount
+            : topLevelCommentCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
       ),
     );
   }

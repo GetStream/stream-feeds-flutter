@@ -56,8 +56,9 @@ class CommentsRepository {
   ///
   /// Fetches threaded comments for an activity using the specified [query] parameters.
   ///
-  /// Returns a [Result] containing a [PaginationResult] of [CommentData] or an error.
-  Future<Result<PaginationResult<CommentData>>> getComments(
+  /// Returns a [Result] containing the [PaginationResult] of [CommentData] and the top-level
+  /// comment count, when the query asked for it, or an error.
+  Future<Result<({PaginationResult<CommentData> page, int? topLevelCommentCount})>> getComments(
     ActivityCommentsQuery query,
   ) async {
     final result = await _api.getComments(
@@ -65,9 +66,12 @@ class CommentsRepository {
       objectType: query.objectType,
       depth: query.depth,
       sort: query.sort,
+      repliesLimit: query.repliesLimit,
+      idAround: query.idAround,
       limit: query.limit,
       next: query.next,
       prev: query.previous,
+      includeTopLevelCommentCount: query.includeTopLevelCommentCount,
     );
 
     return result.map((response) {
@@ -77,7 +81,15 @@ class CommentsRepository {
         previous: response.prev,
       );
 
-      return PaginationResult(items: comments, pagination: pagination);
+      return (
+        page: PaginationResult(items: comments, pagination: pagination),
+        // The count is optional in the response, so a missing one means zero
+        // when it was asked for.
+        topLevelCommentCount: switch (query.includeTopLevelCommentCount) {
+          true => response.topLevelCommentCount ?? 0,
+          _ => response.topLevelCommentCount,
+        },
+      );
     });
   }
 
@@ -268,6 +280,7 @@ class CommentsRepository {
       next: query.next,
       prev: query.previous,
       repliesLimit: query.repliesLimit,
+      idAround: query.idAround,
       sort: query.sort,
     );
 

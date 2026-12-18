@@ -16,6 +16,7 @@ mixin _$FeedMemberData {
   DateTime get createdAt;
   DateTime? get inviteAcceptedAt;
   DateTime? get inviteRejectedAt;
+  MembershipLevelResponse? get membershipLevel;
   String get role;
   FeedMemberStatus get status;
   DateTime get updatedAt;
@@ -39,6 +40,7 @@ mixin _$FeedMemberData {
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.inviteAcceptedAt, inviteAcceptedAt) || other.inviteAcceptedAt == inviteAcceptedAt) &&
             (identical(other.inviteRejectedAt, inviteRejectedAt) || other.inviteRejectedAt == inviteRejectedAt) &&
+            (identical(other.membershipLevel, membershipLevel) || other.membershipLevel == membershipLevel) &&
             (identical(other.role, role) || other.role == role) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
@@ -52,6 +54,7 @@ mixin _$FeedMemberData {
     createdAt,
     inviteAcceptedAt,
     inviteRejectedAt,
+    membershipLevel,
     role,
     status,
     updatedAt,
@@ -61,7 +64,7 @@ mixin _$FeedMemberData {
 
   @override
   String toString() {
-    return 'FeedMemberData(createdAt: $createdAt, inviteAcceptedAt: $inviteAcceptedAt, inviteRejectedAt: $inviteRejectedAt, role: $role, status: $status, updatedAt: $updatedAt, user: $user, custom: $custom)';
+    return 'FeedMemberData(createdAt: $createdAt, inviteAcceptedAt: $inviteAcceptedAt, inviteRejectedAt: $inviteRejectedAt, membershipLevel: $membershipLevel, role: $role, status: $status, updatedAt: $updatedAt, user: $user, custom: $custom)';
   }
 }
 
@@ -76,6 +79,7 @@ abstract mixin class $FeedMemberDataCopyWith<$Res> {
     DateTime createdAt,
     DateTime? inviteAcceptedAt,
     DateTime? inviteRejectedAt,
+    MembershipLevelResponse? membershipLevel,
     String role,
     FeedMemberStatus status,
     DateTime updatedAt,
@@ -99,6 +103,7 @@ class _$FeedMemberDataCopyWithImpl<$Res> implements $FeedMemberDataCopyWith<$Res
     Object? createdAt = null,
     Object? inviteAcceptedAt = freezed,
     Object? inviteRejectedAt = freezed,
+    Object? membershipLevel = freezed,
     Object? role = null,
     Object? status = null,
     Object? updatedAt = null,
@@ -119,6 +124,10 @@ class _$FeedMemberDataCopyWithImpl<$Res> implements $FeedMemberDataCopyWith<$Res
             ? _self.inviteRejectedAt
             : inviteRejectedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        membershipLevel: freezed == membershipLevel
+            ? _self.membershipLevel
+            : membershipLevel // ignore: cast_nullable_to_non_nullable
+                  as MembershipLevelResponse?,
         role: null == role
             ? _self.role
             : role // ignore: cast_nullable_to_non_nullable

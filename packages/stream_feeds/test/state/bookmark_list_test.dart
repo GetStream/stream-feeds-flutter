@@ -412,4 +412,88 @@ void main() {
       },
     );
   });
+
+  group('Bookmark List - request parameters and comment bookmarks', () {
+    bookmarkListTest(
+      'get - should send enrichOwnFields',
+      build: (client) => client.bookmarkList(
+        const BookmarksQuery(enrichOwnFields: true),
+      ),
+      body: (tester) async {
+        const request = QueryBookmarksRequest(enrichOwnFields: true);
+        tester.mockApi(
+          (api) => api.queryBookmarks(queryBookmarksRequest: request),
+          result: createDefaultQueryBookmarksResponse(),
+        );
+
+        final result = await tester.bookmarkList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.queryBookmarks(queryBookmarksRequest: request),
+        );
+      },
+    );
+
+    bookmarkListTest(
+      'get - keeps an activity bookmark and a comment bookmark on that activity apart',
+      build: (client) => client.bookmarkList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          bookmarks: [
+            createDefaultBookmarkResponse(activityId: activityId),
+            createDefaultBookmarkResponse(activityId: activityId, commentId: 'comment-1'),
+          ],
+        ),
+      ),
+      body: (tester) {
+        final bookmarks = tester.bookmarkListState.bookmarks;
+        expect(bookmarks, hasLength(2));
+
+        final activityBookmark = bookmarks.firstWhere((it) => it.comment == null);
+        expect(activityBookmark.objectType, 'activity');
+        expect(activityBookmark.objectId, activityId);
+
+        final commentBookmark = bookmarks.firstWhere((it) => it.comment != null);
+        expect(commentBookmark.objectType, 'comment');
+        expect(commentBookmark.objectId, 'comment-1');
+        expect(commentBookmark.comment?.id, 'comment-1');
+        expect(commentBookmark.id, isNot(activityBookmark.id));
+      },
+    );
+  });
+
+  group('Bookmark List - comment bookmark events', () {
+    bookmarkListTest(
+      'BookmarkDeletedEvent - deleting a comment bookmark keeps the activity bookmark',
+      build: (client) => client.bookmarkList(query),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(
+          bookmarks: [
+            createDefaultBookmarkResponse(activityId: activityId),
+            createDefaultBookmarkResponse(activityId: activityId, commentId: 'comment-1'),
+          ],
+        ),
+      ),
+      body: (tester) async {
+        expect(tester.bookmarkListState.bookmarks, hasLength(2));
+
+        await tester.emitEvent(
+          BookmarkDeletedEvent(
+            type: EventTypes.bookmarkDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            bookmark: createDefaultBookmarkResponse(
+              activityId: activityId,
+              commentId: 'comment-1',
+            ),
+          ),
+        );
+
+        final remaining = tester.bookmarkListState.bookmarks.single;
+        expect(remaining.objectType, 'activity');
+        expect(remaining.objectId, activityId);
+      },
+    );
+  });
 }

@@ -44,10 +44,18 @@ class ActivityListEventHandler with FeedCapabilitiesMixin implements StateEventH
         return state.onActivityRemoved(event.activity.id);
       }
 
-      state.onActivityUpdated(event.activity);
+      state.onActivityUpdated(
+        event.activity,
+        hasOwnFields: event.hasOwnFields,
+      );
 
       final updatedActivity = await withUpdatedFeedCapabilities(event.activity);
-      if (updatedActivity != null) state.onActivityUpdated(updatedActivity);
+      if (updatedActivity != null) {
+        state.onActivityUpdated(
+          updatedActivity,
+          hasOwnFields: event.hasOwnFields,
+        );
+      }
 
       return;
     }
@@ -94,7 +102,7 @@ class ActivityListEventHandler with FeedCapabilitiesMixin implements StateEventH
     }
 
     if (event is CommentUpdated) {
-      return state.onCommentUpserted(event.comment);
+      return state.onCommentUpdated(event.comment);
     }
 
     if (event is CommentDeleted) {

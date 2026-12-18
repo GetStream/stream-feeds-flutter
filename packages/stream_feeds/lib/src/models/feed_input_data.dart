@@ -19,6 +19,7 @@ class FeedInputData with _$FeedInputData {
     this.visibility,
     this.filterTags = const [],
     this.members = const [],
+    this.location,
     this.custom,
   });
 
@@ -51,6 +52,10 @@ class FeedInputData with _$FeedInputData {
   @override
   final List<FeedMemberRequestData> members;
 
+  /// The geographic location of the feed, if any.
+  @override
+  final Location? location;
+
   /// Custom data associated with the feed. This property allows for storing
   /// additional metadata or custom fields specific to your application's needs.
   /// An empty map means no custom data is associated with the feed.
@@ -67,6 +72,7 @@ extension FeedInputMapper on FeedInput {
       visibility: visibility,
       filterTags: [...?filterTags],
       members: [...?members?.map((e) => e.toModel())],
+      location: location,
       custom: custom,
     );
   }
@@ -81,6 +87,7 @@ extension FeedInputDataMapper on FeedInputData {
       visibility: visibility,
       filterTags: filterTags.takeIf((it) => it.isNotEmpty),
       members: members.takeIf((it) => it.isNotEmpty)?.map((e) => e.toRequest()).toList(),
+      location: location,
       custom: custom,
     );
   }

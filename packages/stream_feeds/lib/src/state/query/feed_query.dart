@@ -33,15 +33,20 @@ class FeedQuery with _$FeedQuery {
     this.activityLimit,
     this.activityNext,
     this.activityPrevious,
+    this.activityIdAround,
     this.data,
+    this.discardActors,
     this.enrichmentOptions,
     this.externalRanking,
     this.followerLimit,
     this.followingLimit,
+    this.friendReactionsOptions,
     this.interestWeights,
     this.memberLimit,
+    this.overwriteInterestWeights,
     this.skipFeedCreation,
     this.view,
+    this.viewerLocation,
     this.watch = true,
   }) : assert(
          skipFeedCreation != true || data == null,
@@ -70,9 +75,25 @@ class FeedQuery with _$FeedQuery {
   @override
   final String? activityPrevious;
 
+  /// The id of an activity to load the first page around.
+  ///
+  /// The response contains this activity together with the activities around
+  /// it, for example to open a feed at an activity from a notification.
+  /// Only the first page is positioned this way; `Feed.queryMoreActivities`
+  /// continues from the cursor of the page before.
+  @override
+  final String? activityIdAround;
+
   /// Additional data to associate with the feed.
   @override
   final FeedInputData? data;
+
+  /// The ids of users whose activities are left out of this response.
+  ///
+  /// Applies to this request only, and is not stored as a block. At most
+  /// 1000 ids. This option is not available for all apps.
+  @override
+  final List<String>? discardActors;
 
   /// Controls which optional fields the server enriches the response with.
   ///
@@ -105,6 +126,13 @@ class FeedQuery with _$FeedQuery {
   @override
   final int? followingLimit;
 
+  /// Controls whether the response includes reactions from friends.
+  ///
+  /// Friends are the users the current user follows, or the users with a
+  /// mutual follow, depending on [FriendReactionsOptions.type].
+  @override
+  final FriendReactionsOptions? friendReactionsOptions;
+
   /// Weights for different interests to influence activity ranking.
   @override
   final Map<String, double>? interestWeights;
@@ -112,6 +140,14 @@ class FeedQuery with _$FeedQuery {
   /// The maximum number of feed members to retrieve.
   @override
   final int? memberLimit;
+
+  /// Whether [interestWeights] replace the interest weights the server
+  /// computes for the user.
+  ///
+  /// By default the server merges [interestWeights] with the weights it
+  /// computes.
+  @override
+  final bool? overwriteInterestWeights;
 
   /// Whether to read the feed only if it already exists, without creating it.
   ///
@@ -136,6 +172,14 @@ class FeedQuery with _$FeedQuery {
   @override
   final String? view;
 
+  /// The location of the viewer, used by the proximity activity selector.
+  ///
+  /// Overrides the location stored on the user for this request. A `near` or
+  /// `withinBounds` filter, in the selector config or in [activityFilter],
+  /// takes precedence.
+  @override
+  final Location? viewerLocation;
+
   /// Whether to subscribe to web-socket events for this feed.
   @override
   final bool watch;
@@ -159,6 +203,11 @@ extension FeedQueryRequest on FeedQuery {
       interestWeights: interestWeights,
       memberPagination: memberLimit?.let((it) => PagerRequest(limit: it)),
       skipFeedCreation: skipFeedCreation,
+      idAround: activityIdAround,
+      discardActors: discardActors,
+      friendReactionsOptions: friendReactionsOptions,
+      overwriteInterestWeights: overwriteInterestWeights,
+      viewerLocation: viewerLocation,
     );
   }
 }

@@ -19,9 +19,11 @@ mixin _$AggregatedActivityData {
   String get group;
   bool? get isRead;
   bool? get isSeen;
+  bool? get isWatched;
   double get score;
   DateTime get updatedAt;
   int get userCount;
+  bool get userCountTruncated;
 
   /// Create a copy of AggregatedActivityData
   /// with the given fields replaced by the non-null parameter values.
@@ -47,9 +49,12 @@ mixin _$AggregatedActivityData {
             (identical(other.group, group) || other.group == group) &&
             (identical(other.isRead, isRead) || other.isRead == isRead) &&
             (identical(other.isSeen, isSeen) || other.isSeen == isSeen) &&
+            (identical(other.isWatched, isWatched) || other.isWatched == isWatched) &&
             (identical(other.score, score) || other.score == score) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
-            (identical(other.userCount, userCount) || other.userCount == userCount));
+            (identical(other.userCount, userCount) || other.userCount == userCount) &&
+            (identical(other.userCountTruncated, userCountTruncated) ||
+                other.userCountTruncated == userCountTruncated));
   }
 
   @override
@@ -61,14 +66,16 @@ mixin _$AggregatedActivityData {
     group,
     isRead,
     isSeen,
+    isWatched,
     score,
     updatedAt,
     userCount,
+    userCountTruncated,
   );
 
   @override
   String toString() {
-    return 'AggregatedActivityData(activities: $activities, activityCount: $activityCount, createdAt: $createdAt, group: $group, isRead: $isRead, isSeen: $isSeen, score: $score, updatedAt: $updatedAt, userCount: $userCount)';
+    return 'AggregatedActivityData(activities: $activities, activityCount: $activityCount, createdAt: $createdAt, group: $group, isRead: $isRead, isSeen: $isSeen, isWatched: $isWatched, score: $score, updatedAt: $updatedAt, userCount: $userCount, userCountTruncated: $userCountTruncated)';
   }
 }
 
@@ -86,9 +93,11 @@ abstract mixin class $AggregatedActivityDataCopyWith<$Res> {
     String group,
     bool? isRead,
     bool? isSeen,
+    bool? isWatched,
     double score,
     DateTime updatedAt,
     int userCount,
+    bool userCountTruncated,
   });
 }
 
@@ -110,9 +119,11 @@ class _$AggregatedActivityDataCopyWithImpl<$Res> implements $AggregatedActivityD
     Object? group = null,
     Object? isRead = freezed,
     Object? isSeen = freezed,
+    Object? isWatched = freezed,
     Object? score = null,
     Object? updatedAt = null,
     Object? userCount = null,
+    Object? userCountTruncated = null,
   }) {
     return _then(
       AggregatedActivityData(
@@ -140,6 +151,10 @@ class _$AggregatedActivityDataCopyWithImpl<$Res> implements $AggregatedActivityD
             ? _self.isSeen
             : isSeen // ignore: cast_nullable_to_non_nullable
                   as bool?,
+        isWatched: freezed == isWatched
+            ? _self.isWatched
+            : isWatched // ignore: cast_nullable_to_non_nullable
+                  as bool?,
         score: null == score
             ? _self.score
             : score // ignore: cast_nullable_to_non_nullable
@@ -152,6 +167,10 @@ class _$AggregatedActivityDataCopyWithImpl<$Res> implements $AggregatedActivityD
             ? _self.userCount
             : userCount // ignore: cast_nullable_to_non_nullable
                   as int,
+        userCountTruncated: null == userCountTruncated
+            ? _self.userCountTruncated
+            : userCountTruncated // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }

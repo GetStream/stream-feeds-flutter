@@ -143,6 +143,73 @@ void main() {
         expect(tester.activityCommentListState.comments, hasLength(1));
       },
     );
+
+    activityCommentListTest(
+      'get - should send repliesLimit, idAround and includeTopLevelCommentCount',
+      build: (client) => client.activityCommentList(
+        query.copyWith(
+          repliesLimit: 2,
+          idAround: commentId,
+          includeTopLevelCommentCount: true,
+        ),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            repliesLimit: 2,
+            idAround: commentId,
+            includeTopLevelCommentCount: true,
+          ),
+          result: createDefaultCommentsResponse(),
+        );
+
+        final result = await tester.activityCommentList.get();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            repliesLimit: 2,
+            idAround: commentId,
+            includeTopLevelCommentCount: true,
+          ),
+        );
+      },
+    );
+
+    activityCommentListTest(
+      'queryMoreComments - should not send idAround for later pages',
+      build: (client) => client.activityCommentList(
+        query.copyWith(idAround: commentId),
+      ),
+      setUp: (tester) => tester.get(
+        modifyResponse: (response) => response.copyWith(next: 'next-cursor'),
+      ),
+      body: (tester) async {
+        tester.mockApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+          result: createDefaultCommentsResponse(),
+        );
+
+        final result = await tester.activityCommentList.queryMoreComments();
+
+        expect(result.isSuccess, isTrue);
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+        );
+      },
+    );
   });
 
   // ============================================================
@@ -872,6 +939,139 @@ void main() {
         // Verify state was not changed (still has comment)
         expect(tester.activityCommentListState.comments, hasLength(1));
         expect(tester.activityCommentListState.comments.first.id, commentId);
+      },
+    );
+  });
+
+  group('Activity Comment List - top-level comment count', () {
+    final countQuery = query.copyWith(includeTopLevelCommentCount: true);
+
+    Future<Result<List<CommentData>>> getWithCount(ActivityCommentListTester tester) {
+      return tester.get(
+        modifyResponse: (response) => response.copyWith(topLevelCommentCount: 4),
+      );
+    }
+
+    CommentResponse topLevelComment() {
+      return createDefaultCommentResponse(
+        id: commentId,
+        objectId: activityId,
+        objectType: 'activity',
+        userId: userId,
+      );
+    }
+
+    CommentAddedEvent commentAdded(CommentResponse comment) {
+      return CommentAddedEvent(
+        type: EventTypes.commentAdded,
+        createdAt: DateTime.timestamp(),
+        custom: const {},
+        fid: 'user:john',
+        activity: createDefaultActivityResponse(id: activityId),
+        comment: comment,
+      );
+    }
+
+    activityCommentListTest(
+      'get - sets topLevelCommentCount from the response',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getWithCount,
+      body: (tester) {
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
+      },
+    );
+
+    activityCommentListTest(
+      'get - a count missing from the response counts as zero',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: (tester) => tester.get(),
+      body: (tester) {
+        expect(tester.activityCommentListState.topLevelCommentCount, 0);
+      },
+    );
+
+    activityCommentListTest(
+      'CommentAddedEvent - a top-level comment adds one',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getWithCount,
+      body: (tester) async {
+        await tester.emitEvent(commentAdded(topLevelComment()));
+
+        expect(tester.activityCommentListState.topLevelCommentCount, 5);
+      },
+    );
+
+    activityCommentListTest(
+      'CommentDeletedEvent - a loaded top-level comment takes one off',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: (tester) async {
+        await getWithCount(tester);
+        await tester.emitEvent(commentAdded(topLevelComment()));
+      },
+      body: (tester) async {
+        await tester.emitEvent(
+          CommentDeletedEvent(
+            type: EventTypes.commentDeleted,
+            createdAt: DateTime.timestamp(),
+            custom: const {},
+            fid: 'user:john',
+            comment: topLevelComment(),
+          ),
+        );
+
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
+      },
+    );
+
+    Future<Result<List<CommentData>>> getFirstPageWithCount(ActivityCommentListTester tester) {
+      return tester.get(
+        modifyResponse: (response) => response.copyWith(
+          next: 'next-cursor',
+          topLevelCommentCount: 4,
+        ),
+      );
+    }
+
+    void mockNextPage(ActivityCommentListTester tester) {
+      tester.mockApi(
+        (api) => api.getComments(
+          objectId: activityId,
+          objectType: 'activity',
+          next: 'next-cursor',
+        ),
+        result: createDefaultCommentsResponse(),
+      );
+    }
+
+    activityCommentListTest(
+      'queryMoreComments - does not ask for the count on later pages',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getFirstPageWithCount,
+      body: (tester) async {
+        mockNextPage(tester);
+
+        await tester.activityCommentList.queryMoreComments();
+
+        tester.verifyApi(
+          (api) => api.getComments(
+            objectId: activityId,
+            objectType: 'activity',
+            next: 'next-cursor',
+          ),
+        );
+      },
+    );
+
+    activityCommentListTest(
+      'queryMoreComments - keeps the count from the first page',
+      build: (client) => client.activityCommentList(countQuery),
+      setUp: getFirstPageWithCount,
+      body: (tester) async {
+        mockNextPage(tester);
+
+        await tester.activityCommentList.queryMoreComments();
+
+        expect(tester.activityCommentListState.topLevelCommentCount, 4);
       },
     );
   });
