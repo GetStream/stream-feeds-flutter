@@ -7,12 +7,14 @@ Future<void> addingComments() async {
   // Adding a comment to an activity
   final comment = await feed.addComment(
     request: const ActivityAddCommentRequest(
+      id: 'comment_123', // id is optional, but must be unique. will be auto-generated if not provided
       comment: 'So great!',
       custom: {'sentiment': 'positive'},
       activityId: 'activity_123',
       activityType: 'activity',
     ),
   );
+
   // Adding a reply to a comment
   final reply = await feed.addComment(
     request: const ActivityAddCommentRequest(
@@ -20,6 +22,32 @@ Future<void> addingComments() async {
       activityId: 'activity_123',
       activityType: 'activity',
       parentId: 'comment_456',
+    ),
+  );
+
+  // Adding a comment without triggering push notifications
+  final silentComment = await feed.addComment(
+    request: const ActivityAddCommentRequest(
+      comment: 'Silent comment',
+      activityId: 'activity_123',
+      activityType: 'activity',
+      skipPush: true,
+    ),
+  );
+
+  // Adding a comment with attachments
+  final commentWithAttachment = await feed.addComment(
+    request: const ActivityAddCommentRequest(
+      comment: 'Check out this image!',
+      activityId: 'activity_123',
+      activityType: 'activity',
+      attachments: [
+        Attachment(
+          imageUrl: 'https://example.com/image.jpg',
+          type: 'image',
+          custom: {'width': 600, 'height': 400},
+        ),
+      ],
     ),
   );
 }
@@ -182,9 +210,10 @@ Future<void> commentCounts() async {
     fid: const FeedId(group: 'user', id: 'john'),
   );
   await activity.get(includeTopLevelCommentCount: true);
-  print('${activity.state.activity?.commentCount} ${activity.state.topLevelCommentCount}');
+  print(activity.state.activity?.commentCount); // every comment, replies included
+  print(activity.state.topLevelCommentCount); // comments made directly on the activity
 
-  // Both counts on the first page of comments
+  // Top-level count with the first page of comments
   final commentList = client.activityCommentList(
     const ActivityCommentsQuery(
       objectId: 'activity_123',
@@ -193,6 +222,6 @@ Future<void> commentCounts() async {
       includeTopLevelCommentCount: true,
     ),
   );
-  await commentList.get();
+  final comments = await commentList.get();
   print(commentList.state.topLevelCommentCount);
 }

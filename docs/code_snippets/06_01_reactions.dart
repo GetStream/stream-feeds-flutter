@@ -19,9 +19,18 @@ Future<void> overview() async {
 }
 
 Future<void> overviewRead() async {
+  final feed = client.feedFromQuery(
+    const FeedQuery(
+      fid: FeedId(group: 'user', id: 'sara'),
+      friendReactionsOptions: FriendReactionsOptions(enabled: true),
+    ),
+  );
   final feedData = await feed.getOrCreate();
   // Last 15 reactions on the first activity
   print(feed.state.activities[0].latestReactions);
   // Count of reactions by type
   print(feed.state.activities[0].reactionGroups);
+  // Reactions from people the current user follows, and their total
+  print(feed.state.activities[0].friendReactionCount);
+  print(feed.state.activities[0].friendReactions);
 }
