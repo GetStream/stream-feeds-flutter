@@ -67,3 +67,57 @@ Future<void> followRequests() async {
   // or rejecting the request
   await saraFeed.rejectFollow(sourceFid: adamTimeline.fid); // timeline:adam
 }
+
+Future<void> limitingCopiedActivities() async {
+  final timeline = client.feed(group: 'timeline', id: 'alice');
+
+  // Follow without adding existing activities
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'bob'),
+    activityCopyLimit: 0,
+  );
+
+  // Add only the 20 most recent activities
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'charlie'),
+    activityCopyLimit: 20,
+  );
+}
+
+Future<void> pushPreferencesOnFollow() async {
+  final timeline = client.feed(group: 'timeline', id: 'john');
+
+  // Scenario 1: Follow a user and receive notifications for their future activities
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'alice'),
+    pushPreference: FollowPushPreference.all, // You'll get push notifications for Alice's future posts
+  );
+
+  // Scenario 2: Follow a user but don't get notifications for their activities
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'bob'),
+    pushPreference: FollowPushPreference.none, // You won't get push notifications for Bob's future posts
+  );
+
+  // Scenario 3: Follow a user silently
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'charlie'),
+    skipPush: true, // Charlie won't get a "you have a new follower" notification
+    pushPreference: FollowPushPreference.all, // But you'll still get notifications for Charlie's future posts
+  );
+
+  // Scenario 4: Silent follow with no future notifications
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'diana'),
+    skipPush: true, // Diana won't know you followed her
+    pushPreference: FollowPushPreference.none, // And you won't get notifications for her posts
+  );
+
+  // Scenario 5: Follow a user and create notification activity for Charlie
+  await timeline.follow(
+    targetFid: const FeedId(group: 'user', id: 'charlie'),
+    skipPush: true, // Charlie won't get a "you have a new follower" notification
+    createNotificationActivity: true, // Charlie's notification feed will have a new activity
+    pushPreference: FollowPushPreference.all, // But you'll still get notifications for Charlie's future posts
+  );
+}
