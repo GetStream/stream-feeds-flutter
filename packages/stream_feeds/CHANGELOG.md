@@ -16,6 +16,8 @@
 - A comment bookmark's `BookmarkData.id` is now different from the id of the bookmark on its activity
 - `StreamFeedsClient.upsertActivities` and `deleteActivities` take new named parameters; classes that implement `StreamFeedsClient` must add them
 
+For more details, please refer to the [migration guide](https://github.com/GetStream/stream-feeds-flutter/blob/main/migrations/v0.7-migration.md).
+
 ### ✨ Features
 
 - `FeedQuery` takes `skipFeedCreation`; pass `true` and `Feed.getOrCreate()` fails with a not-found error instead of creating a feed that doesn't exist
