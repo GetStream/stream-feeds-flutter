@@ -1,4 +1,4 @@
-## Upcoming
+## 0.7.0
 
 ### 💥 BREAKING CHANGES
 
