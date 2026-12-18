@@ -174,3 +174,25 @@ Future<void> updateRestrictReplies() async {
     ),
   );
 }
+
+Future<void> commentCounts() async {
+  // Top-level count on a single activity
+  final activity = client.activity(
+    activityId: 'activity_123',
+    fid: const FeedId(group: 'user', id: 'john'),
+  );
+  await activity.get(includeTopLevelCommentCount: true);
+  print('${activity.state.activity?.commentCount} ${activity.state.topLevelCommentCount}');
+
+  // Both counts on the first page of comments
+  final commentList = client.activityCommentList(
+    const ActivityCommentsQuery(
+      objectId: 'activity_123',
+      objectType: 'activity',
+      limit: 20,
+      includeTopLevelCommentCount: true,
+    ),
+  );
+  await commentList.get();
+  print(commentList.state.topLevelCommentCount);
+}
